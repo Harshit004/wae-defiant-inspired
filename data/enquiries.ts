@@ -6426,5 +6426,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiA8aTYBhCvARIsAJFINlf1a8q7jvZ-mopYLmTcWksooYf228EaTyc26vnu4Bui1_VUu0BK2vsaAgRJEALw_wcB",
     "type": "contact-us",
     "createdAt": "2026-11-28T07:45:33.796Z"
+  },
+  "781ebeba-2a81-44ac-98d9-275cec569500": {
+    "id": "781ebeba-2a81-44ac-98d9-275cec569500",
+    "fullName": "Navraj Singh",
+    "companyName": "Markfed",
+    "email": "navrajsingh1558@gmail.com",
+    "phone": "9592678921",
+    "city": "Barnala",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-11-28T18:49:06.560Z"
   }
 };
