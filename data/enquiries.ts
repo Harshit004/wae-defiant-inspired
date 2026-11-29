@@ -6503,5 +6503,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934532&gad_source=5&gad_campaignid=23735506714&gclid=CjwKCAiAt6_YBhA7EiwAeGntHN6zv6xRfwxn-ul-1mE9nVwCbSTBPDWFdXww6lHvpSdUB5GQi2zwExoCL7MQAvD_BwE",
     "type": "product",
     "createdAt": "2026-11-29T13:05:38.473Z"
+  },
+  "fe141f81-d17f-4f26-907f-a939f504ddbf": {
+    "id": "fe141f81-d17f-4f26-907f-a939f504ddbf",
+    "fullName": "JAYANT TUKARAM BHONGALE",
+    "companyName": "BHONGALE",
+    "email": "bhongalem54@gmail.com",
+    "phone": "8275087781",
+    "city": "PHATNA",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Good morning",
+    "type": "contact-us",
+    "createdAt": "2026-11-29T13:52:25.285Z"
   }
 };
