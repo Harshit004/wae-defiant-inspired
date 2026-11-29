@@ -6492,5 +6492,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo3jxFvt0NOc-jb5zryCbga4Lz7uqyCcwRXM-ycQ-cfDmrJJ2HXLbJhoC3c4QAvD_BwE#product-showcase",
     "type": "product",
     "createdAt": "2026-11-29T06:11:25.541Z"
+  },
+  "d807fb62-d2c1-4ae2-a075-c0b22e8286b9": {
+    "id": "d807fb62-d2c1-4ae2-a075-c0b22e8286b9",
+    "fullName": "Jagdish Banjara",
+    "companyName": "Davidg",
+    "email": "jagdishbanjara880@gmail.com",
+    "phone": "9784865354",
+    "city": "pali",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934532&gad_source=5&gad_campaignid=23735506714&gclid=CjwKCAiAt6_YBhA7EiwAeGntHN6zv6xRfwxn-ul-1mE9nVwCbSTBPDWFdXww6lHvpSdUB5GQi2zwExoCL7MQAvD_BwE",
+    "type": "product",
+    "createdAt": "2026-11-29T13:05:38.473Z"
   }
 };
