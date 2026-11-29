@@ -6459,5 +6459,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934526&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMIzKq8sYCsmAMVmcWEAB3MdAklEAEYASAAEgKjYfD_BwE",
     "type": "product",
     "createdAt": "2026-11-29T01:16:33.304Z"
+  },
+  "08ec64ad-4f26-4514-b4be-bdefd9a8d387": {
+    "id": "08ec64ad-4f26-4514-b4be-bdefd9a8d387",
+    "fullName": "Baba",
+    "companyName": "दिवाकर",
+    "email": "shivamdiwakar8454@gmail.com",
+    "phone": "9019005316",
+    "city": "",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-11-29T04:24:37.601Z"
   }
 };
