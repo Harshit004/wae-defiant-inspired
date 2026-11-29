@@ -6470,5 +6470,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-11-29T04:24:37.601Z"
+  },
+  "5afc8b44-fb9c-4cd8-8b74-5c9238166b7f": {
+    "id": "5afc8b44-fb9c-4cd8-8b74-5c9238166b7f",
+    "fullName": "Khushbu yadav",
+    "companyName": "Acer",
+    "email": "vineetyadav48544@gmail.com",
+    "phone": "9336052229",
+    "city": "Khwajgipur pahalvan",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo3jxFvt0NOc-jb5zryCbga4Lz7uqyCcwRXM-ycQ-cfDmrJJ2HXLbJhoC3c4QAvD_BwE#product-showcase",
+    "type": "product",
+    "createdAt": "2026-11-29T06:11:01.281Z"
   }
 };
