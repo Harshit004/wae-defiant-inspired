@@ -6582,5 +6582,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-11-30T16:11:15.670Z"
+  },
+  "391c07c2-ec86-4280-82bc-e26a2ee05d01": {
+    "id": "391c07c2-ec86-4280-82bc-e26a2ee05d01",
+    "fullName": "Girraj Prasad",
+    "companyName": "Girraj Prasad",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Alwar",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934526&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMIiZGcve-wmAMVf9WgAh2Pfj05EAEYASAAEgJKAfD_BwE",
+    "type": "product",
+    "createdAt": "2026-11-30T23:44:12.615Z"
   }
 };
