@@ -192,7 +192,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Links */}
         <div className="flex justify-start items-center w-full">
           <div className="flex flex-wrap items-center gap-1 font-[Manrope] text-[3vw] text-white">
-            <span>&copy; 2026 WAE. All Rights Reserved. &nbsp;|&nbsp; <Link href="/sitemap" className="hover:opacity-80 transition-opacity">Sitemap</Link> &nbsp;|&nbsp; FAQ &nbsp;|&nbsp; <Link href="/compliance" className="hover:opacity-80 transition-opacity">Compliance</Link></span>
+            <span>&copy; 2026 WAE. All Rights Reserved. &nbsp;|&nbsp; <Link href="/sitemap" className="hover:opacity-80 transition-opacity">Sitemap</Link> &nbsp;|&nbsp; FAQ</span>
           </div>
         </div>
       </div>
@@ -416,7 +416,7 @@ export default function Footer() {
           }}
           className="flex justify-between items-center font-[Manrope] text-[10px] text-white"
         >
-          <span>&copy; 2026 WAE. All Rights Reserved. &nbsp;|&nbsp; <Link href="/sitemap" className="hover:opacity-80 transition-opacity">Sitemap</Link> &nbsp;|&nbsp; FAQ &nbsp;|&nbsp; <Link href="/compliance" className="hover:opacity-80 transition-opacity">Compliance</Link></span>
+          <span>&copy; 2026 WAE. All Rights Reserved. &nbsp;|&nbsp; <Link href="/sitemap" className="hover:opacity-80 transition-opacity">Sitemap</Link> &nbsp;|&nbsp; FAQ</span>
         </div>
       </div>
     </footer>

@@ -24,7 +24,7 @@ const productsItems: MenuItem[] = [
 const blueprintItems: MenuItem[] = [
     { text: "Sustainability", href: "/sustainability" },
     { text: "Activism", href: "/activism" },
-    { text: "Philanthropy", href: "#", isDeadLink: true },
+    { text: "Compliance", href: "/compliance" },
 ]
 const etceteraItems: MenuItem[] = [
     { text: "Perspectives", href: "/perspectives" },
@@ -46,7 +46,7 @@ const mobileMenuSections: { category: string; items: MenuItem[] }[] = [
         items: [
             { text: "Sustainability", href: "/sustainability" },
             { text: "Activism", href: "/activism" },
-            { text: "Philanthropy", href: "#", isDeadLink: true },
+            { text: "Compliance", href: "/compliance" },
         ],
     },
     {

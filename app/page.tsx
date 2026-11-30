@@ -214,42 +214,42 @@ const figmaProducts: {
   },
   {
     id: "watermatic",
-    category: "Drinking Water Faucets",
-    name: "WATERMATIC",
+    category: "WATERMATIC",
+    name: "Drinking Water Faucets",
     image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/44d78286-f6ee-43a3-4b07-0107e6796400/public",
     href: "/portfolio/watermatic",
   },
   {
-    id: "quantm",
-    category: "Glass Bottling Plants",
-    name: "Quantm",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
-    href: "/portfolio/glass-bottling",
-  },
-  {
-    id: "aquasmith",
-    category: "Air to Water Generators",
-    name: "Aquasmith",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
-  },
-  {
     id: "bluwae",
-    category: "Hydration Systems",
-    name: "Bluwae",
+    category: "Bluwae",
+    name: "Hydration Systems",
     image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/aff0b296-99ba-4ed0-4bd4-919c3e20b200/public",
     href: "/portfolio/bluwae",
   },
   {
     id: "zvr",
-    category: "Public Utility Systems",
-    name: "ZVR",
+    category: "ZVR",
+    name: "Public Utility Systems",
     image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8b279fd6-4db8-4ae9-67f3-b87880c53600/public",
     href: "/portfolio/zvr",
   },
   {
+    id: "aquasmith",
+    category: "Aquasmith",
+    name: "Air to Water Generators",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
+  },
+  {
+    id: "quantm",
+    category: "Quantm",
+    name: "Glass Bottling Plants",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
+    href: "/portfolio/glass-bottling",
+  },
+  {
     id: "hydroscience",
-    category: "Filters & Membrane",
-    name: "Hydroscience",
+    category: "Hydroscience",
+    name: "Filters & Membrane",
     image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10e0c9db-97fd-4c60-7506-53a46620a700/public",
   },
 ]
@@ -401,6 +401,12 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     isFirst: true,
   },
   {
+    id: 4,
+    image: "/hero/hero-slide-4.webp",
+    headline: "Blugrids",
+    subhead: "One intelligent Platform -\nInfinite water Intelligence",
+  },
+  {
     id: 2,
     image: "/hero/hero-slide-2.webp",
     headline: "Carbon\nneutral water",
@@ -424,12 +430,6 @@ const HERO_SLIDES: HeroBannerSlide[] = [
       lines: ["Not charity.", "Not CSR", "Responsibility"],
       hashtag: "#GiveBackToWater",
     },
-  },
-  {
-    id: 4,
-    image: "/hero/hero-slide-4.webp",
-    headline: "Blugrids",
-    subhead: "One intelligent Platform -\nInfinite water Intelligence",
   },
 ]
 
@@ -741,6 +741,26 @@ export default function Home() {
                         : "object-center"
                     }`}
                   />
+
+                  {/* Top and bottom gradients for Carbon Neutral Water banner */}
+                  {HERO_SLIDES[currentSlide].id === 2 && (
+                    <>
+                      <div
+                        className="absolute inset-x-0 top-0 h-[35%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
+                        }}
+                      />
+                      <div
+                        className="absolute inset-x-0 bottom-0 h-[35%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
+                        }}
+                      />
+                    </>
+                  )}
 
                   {/* Subtle mobile gradient for text legibility */}
                   <div
@@ -1313,7 +1333,6 @@ export default function Home() {
                         lineHeight: "110%",
                         letterSpacing: "0px",
                         verticalAlign: "middle",
-                        textTransform: "capitalize",
                         color: "#AEAEAE",
                       }}
                     >
@@ -1328,7 +1347,6 @@ export default function Home() {
                         lineHeight: "110%",
                         letterSpacing: "0px",
                         verticalAlign: "middle",
-                        textTransform: "uppercase",
                         color: "#FFFFFF",
                       }}
                     >
@@ -1582,8 +1600,16 @@ export default function Home() {
                 {figmaSolutions.map((sol) => (
                   <div
                     key={sol.id}
-                    aria-disabled="true"
-                    className="group flex-shrink-0 w-[clamp(260px,29.72vw,520px)] aspect-[428/690] snap-start relative rounded-sm overflow-hidden block cursor-default"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSolutionsModalOpen(true)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault()
+                        setSolutionsModalOpen(true)
+                      }
+                    }}
+                    className="group flex-shrink-0 w-[clamp(260px,29.72vw,520px)] aspect-[428/690] snap-start relative rounded-sm overflow-hidden block cursor-pointer"
                   >
                     {/* Background Photography */}
                     <Image
@@ -1639,175 +1665,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTORS WE SERVE SECTION (FIGMA NODE 12854:13637) ── */}
-      <section className="bg-[#0F0F0F] text-white border-b border-[#FFFFFF33] py-[clamp(60px,7.5vw,108px)]">
-        <div className={containerClass}>
-          {/* Header Row */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-[clamp(48px,6.94vw,100px)]">
-            <div>
-              <h2
-                style={{
-                  fontFamily: "'Inter Tight', sans-serif",
-                  fontSize: "40px",
-                  lineHeight: "100%",
-                  fontWeight: 400,
-                  fontStyle: "normal",
-                  letterSpacing: "0px",
-                  verticalAlign: "middle",
-                  color: "#FFFFFF",
-                }}
-              >
-                Sectors we serve
-              </h2>
-              <p
-                style={{
-                  fontFamily: "'Manrope', sans-serif",
-                  fontSize: "14px",
-                  lineHeight: "19.1px",
-                  color: "#AEAEAE",
-                  marginTop: "32px",
-                }}
-              >
-                Water engineered for the way each sector works.
-              </p>
-            </div>
-
-            <div className="flex-shrink-0">
-              <HoverButton theme="transparent-white" disabled>
-                {(hovered) => (
-                  <>
-                    Know More
-                    <div className="relative inline-block w-4 h-4 ml-2">
-                      <Image
-                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
-                        width={16}
-                        height={16}
-                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                      />
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: hovered ? 1 : 0 }}
-                        transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                        className="absolute top-0 left-0"
-                      >
-                        <Image
-                          src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt="icon hover"
-                          width={16}
-                          height={16}
-                          className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                        />
-                      </motion.div>
-                    </div>
-                  </>
-                )}
-              </HoverButton>
-            </div>
-          </div>
-
-          {/* 7 Sectors Grid: 4 Columns x 2 Rows with internal divider lines only */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ...figmaSectors,
-              {
-                id: "empty-slot",
-                title: "",
-                description: "",
-                icon: "",
-                isEmpty: true,
-              },
-            ].map((sec, idx) => {
-              if (sec.isEmpty) {
-                return (
-                  <div
-                    key="empty-slot"
-                    className="hidden sm:block lg:block sm:pt-8 sm:pl-6 sm:pr-0 lg:pt-10 lg:pl-8 lg:pr-0"
-                  />
-                )
-              }
-
-              // Desktop (lg: 4 cols x 2 rows):
-              // Col 0: pl-0 pr-8 border-r
-              // Col 1, 2: px-8 border-r
-              // Col 3: pl-8 pr-0 (no border-r)
-              const lgColClass =
-                idx % 4 === 0
-                  ? "lg:pl-0 lg:pr-8 lg:border-r"
-                  : idx % 4 === 3
-                  ? "lg:pl-8 lg:pr-0 lg:border-r-0"
-                  : "lg:px-8 lg:border-r"
-
-              // Desktop Row:
-              // Row 1 (idx 0..3): pt-0 pb-10 border-b
-              // Row 2 (idx 4..7): pt-10 pb-0 border-b-0
-              const lgRowClass = idx < 4 ? "lg:pt-0 lg:pb-10 lg:border-b" : "lg:pt-10 lg:pb-0 lg:border-b-0"
-
-              // Tablet (sm: 2 cols x 4 rows):
-              // Col 0: pl-0 pr-6 border-r
-              // Col 1: pl-6 pr-0 border-r-0
-              const smColClass = idx % 2 === 0 ? "sm:pl-0 sm:pr-6 sm:border-r" : "sm:pl-6 sm:pr-0 sm:border-r-0"
-
-              // Tablet Row:
-              // Top row: pt-0
-              // Subsequent rows: pt-8
-              // Bottom row: pb-0 border-b-0
-              // Rows 1-3: pb-8 border-b
-              const smRowClass = `${idx < 2 ? "sm:pt-0" : "sm:pt-8"} ${idx < 6 ? "sm:pb-8 sm:border-b" : "sm:pb-0 sm:border-b-0"}`
-
-              // Mobile (1 col):
-              // idx 0: pt-0 pb-6 border-b
-              // idx 1..5: py-6 border-b
-              // idx 6: pt-6 pb-0 border-b-0
-              const mobileClass = `${idx === 0 ? "pt-0 pb-6" : idx === 6 ? "pt-6 pb-0" : "py-6"} ${idx < 6 ? "border-b" : "border-b-0"}`
-
-              return (
-                <div
-                  key={sec.id}
-                  className={`flex flex-col justify-start border-[#FFFFFF26] ${mobileClass} ${smColClass} ${smRowClass} ${lgColClass} ${lgRowClass}`}
-                >
-                  <div>
-                    <div className="mb-5 flex items-center gap-4">
-                      <div className="w-[30px] h-[30px] relative flex-shrink-0 flex items-center justify-center">
-                        <Image
-                          src={sec.icon}
-                          alt={sec.title}
-                          width={30}
-                          height={30}
-                          className="w-[30px] h-[30px] object-contain"
-                        />
-                      </div>
-                      <h3
-                        style={{
-                          fontFamily: "'Inter Tight', sans-serif",
-                          fontSize: "20px",
-                          lineHeight: "120%",
-                          fontWeight: 400,
-                          color: "#FFFFFF",
-                        }}
-                      >
-                        {sec.title}
-                      </h3>
-                    </div>
-
-                    <p
-                      style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: "14px",
-                        lineHeight: "19.1px",
-                        color: "#AEAEAE",
-                      }}
-                    >
-                      {sec.description}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
           </div>
         </div>
       </section>
