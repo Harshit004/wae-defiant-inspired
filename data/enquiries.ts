@@ -6527,5 +6527,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "My three water dispensers not working  serial number ,Wae23112729,WAE23123033,WAE23112744",
     "type": "contact-us",
     "createdAt": "2026-11-30T07:39:16.849Z"
+  },
+  "db064cb4-e8b1-409d-ac50-2b43f1a740f2": {
+    "id": "db064cb4-e8b1-409d-ac50-2b43f1a740f2",
+    "fullName": "ABDUL",
+    "companyName": "EXOTIC INNOVATIONS",
+    "email": "abdul.muqtadeer@exoticinnovation.com",
+    "phone": "8553589455",
+    "city": "HYDERABAD",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?utm_source=chatgpt.com",
+    "type": "product",
+    "createdAt": "2026-11-30T07:43:16.024Z"
   }
 };
