@@ -308,14 +308,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 6
       },
       {
-        "id": "piper",
-        "name": "PIPER",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/339bfbc9-12b2-439f-4946-6b3415666500/public",
-        "hoverImage": null,
-        "displayOrder": 6
-      },
-      {
         "id": "moses",
         "name": "MOSES",
         "category": "counter-top",
@@ -328,6 +320,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "name": "LED UV-C",
         "category": "counter-top",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/77f76b7e-5c0b-4d34-2961-ee630bfe1500/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "piper",
+        "name": "PIPER",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/339bfbc9-12b2-439f-4946-6b3415666500/public",
         "hoverImage": null,
         "displayOrder": 6
       }
@@ -2026,7 +2026,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/PIPER.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029045900_PIPER.pdf",
     "variants": {
       "hot": true,
       "cold": true,
