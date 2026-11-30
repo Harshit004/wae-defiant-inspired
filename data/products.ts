@@ -231,7 +231,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "zvr": {
     "id": "zvr",
-    "title": "ZVR - Public Utility Systems",
+    "title": "Public Utility Systems - ZVR",
     "description": "Engineered for modern public spaces, ZVR combines touchless convenience, inclusive ADA-compliant design, and refined wall-mounted drinking water solutions.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/74579c8e-a7e1-4b0a-a14b-f83ab6e5d800/public",
     "paragraphs": [
@@ -267,7 +267,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "watermatic": {
     "id": "watermatic",
-    "title": "Drinking water faucets - WATERMATIC",
+    "title": "WATERMATIC - Drinking water faucets",
     "description": "Drinking water taps featuring sensor touch or push operation for hygienic dispensing, effortless usability, and seamless modern hydration experiences.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
     "paragraphs": [
