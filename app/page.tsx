@@ -78,9 +78,10 @@ interface HoverButtonProps {
   href?: string
   theme?: "light" | "dark" | "transparent-white" | "transparent-white-black-hover"
   disabled?: boolean
+  onClick?: () => void
 }
 
-const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", disabled = false }) => {
+const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", disabled = false, onClick }) => {
   const [hovered, setHovered] = useState<boolean>(false)
 
   const isHovered = !disabled && hovered
@@ -89,6 +90,7 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", di
     <button
       type="button"
       disabled={disabled}
+      onClick={!disabled ? onClick : undefined}
       onMouseEnter={() => {
         if (!disabled) setHovered(true)
       }}
@@ -437,6 +439,7 @@ export default function Home() {
   // Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0)
   const [autoScrollStopped, setAutoScrollStopped] = useState(false)
+  const [solutionsModalOpen, setSolutionsModalOpen] = useState(false)
   const heroTouchStartX = useRef<number | null>(null)
 
   useEffect(() => {
@@ -1433,9 +1436,9 @@ export default function Home() {
                   Engineered as One System.
                 </h2>
 
-                {/* Know More Button (Disabled) */}
+                {/* Know More Button (Opens Solutions Popup) */}
                 <div className="mb-8">
-                  <HoverButton theme="transparent-white" disabled>
+                  <HoverButton theme="transparent-white" onClick={() => setSolutionsModalOpen(true)}>
                     {(hovered) => (
                       <>
                         Know More
@@ -3472,6 +3475,113 @@ export default function Home() {
           animation-play-state: paused;
         }
       `}</style>
+
+      {/* Solutions "Know More" Modal Popup */}
+      <AnimatePresence>
+        {solutionsModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setSolutionsModalOpen(false)}
+            className="fixed inset-0 z-[100] bg-black/75 flex items-center justify-center px-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[clamp(320px,46vw,680px)] bg-[#094063] p-6 sm:p-10 md:p-12 shadow-[0_12px_48px_rgba(0,0,0,0.5)]"
+            >
+              {/* Top-right Close Cross */}
+              <button
+                type="button"
+                onClick={() => setSolutionsModalOpen(false)}
+                aria-label="Close popup"
+                className="absolute top-5 right-5 text-white hover:opacity-75 transition-opacity p-1 cursor-pointer focus:outline-none"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 2L14 14M2 14L14 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              <div className="flex items-start gap-5 md:gap-7">
+                {/* Left Info Icon Badge */}
+                <div className="w-[36px] h-[36px] md:w-[40px] md:h-[40px] rounded-full bg-[#1D668F] flex items-center justify-center shrink-0 mt-0.5">
+                  <Image
+                    src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7e9a75c2-ffd4-400a-08c0-a54aac4a4200/public"
+                    alt="Status Quo Info"
+                    width={24}
+                    height={24}
+                    className="w-[22px] h-[22px] md:w-[24px] md:h-[24px] object-contain"
+                  />
+                </div>
+
+                {/* Right Text Column */}
+                <div className="flex-1 min-w-0 pr-4">
+                  <h3
+                    style={{
+                      fontFamily: "'Inter Tight', sans-serif",
+                      fontWeight: 400,
+                      fontStyle: "normal",
+                      fontSize: "clamp(22px, 2.22vw, 32px)",
+                      lineHeight: "105%",
+                      letterSpacing: "0%",
+                      verticalAlign: "middle",
+                      color: "#FFFFFF",
+                      margin: 0,
+                    }}
+                  >
+                    We’re here to disrupt the status quo !
+                  </h3>
+
+                  <div className="h-[clamp(22px,2.5vw,36px)]" />
+
+                  <p
+                    style={{
+                      fontFamily: "'Manrope', sans-serif",
+                      fontWeight: 400,
+                      fontStyle: "normal",
+                      fontSize: "clamp(14px, 1.11vw, 16px)",
+                      lineHeight: "130%",
+                      letterSpacing: "0%",
+                      verticalAlign: "middle",
+                      color: "#AEAEAE",
+                      margin: 0,
+                    }}
+                  >
+                    Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three.
+                    <br />
+                    Feel free to look around while we put the finishing touches on new features and content.
+                  </p>
+
+                  <div className="mt-6 md:mt-7">
+                    <button
+                      type="button"
+                      onClick={() => setSolutionsModalOpen(false)}
+                      style={{
+                        fontFamily: "'Manrope', sans-serif",
+                        fontWeight: 500,
+                        fontStyle: "normal",
+                        fontSize: "clamp(14px, 1.11vw, 16px)",
+                        lineHeight: "100%",
+                        letterSpacing: "0%",
+                        verticalAlign: "middle",
+                        color: "#FFFFFF",
+                      }}
+                      className="hover:underline underline-offset-4 transition-all cursor-pointer p-0 bg-transparent border-0 focus:outline-none"
+                    >
+                      Continue browsing...
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Global Styles */}
       <style jsx global>{`
