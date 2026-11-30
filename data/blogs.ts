@@ -7273,9 +7273,7 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "A tower should not chase a higher CoC if doing so causes scaling, corrosion, biological growth, or reduced heat-transfer performance. For sustainable industrial water management, the better objective is the highest stable CoC the specific system can operate at safely and economically."
-        }
-      ],
-      [
+        },
         {
           "type": "heading",
           "text": "Water Chemistry Sets the Practical Limit"
@@ -7287,7 +7285,9 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "That is why blowdown shouldn't rely solely on a fixed timer when better control is available. Conductivity-based control can discharge concentrated water when a defined set point is reached, rather than bleeding water regardless of actual chemistry. Better cooling tower water chemistry management can therefore support industrial freshwater conservation without pushing the system beyond safe operating limits."
-        },
+        }
+      ],
+      [
         {
           "type": "paragraph",
           "text": "Indian guidance supports the same discipline. The Bureau of Energy Efficiency’s Energy Conservation Guidelines for the MSME Sector recommend maintaining cycles of concentration within appropriate limits to minimize make-up water demand, using online monitoring for large centralized cooling systems, and measuring make-up water used to replace losses from evaporation, drift, blowdown, and other sources."
@@ -7331,9 +7331,7 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "That makes treated wastewater reuse a fit-for-purpose decision. The question is not simply whether reclaimed water is available, but what treatment and monitoring would make it compatible with the cooling system. When technically justified, this can reduce dependence on freshwater."
-        }
-      ],
-      [
+        },
         {
           "type": "heading",
           "text": "The Water-Energy-Treatment Trade-off"
@@ -7353,7 +7351,9 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "For sustainable cooling systems, the optimum operating point is therefore a system-level decision, not necessarily the point of maximum water recovery."
-        },
+        }
+      ],
+      [
         {
           "type": "heading",
           "text": "What Cooling Tower Performance Means for ESG"
