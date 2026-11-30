@@ -85,11 +85,11 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "enki-ct",
-        "name": "ENKI.CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fbf516d7-077e-47f3-6aed-895881ab0c00/public",
-        "displayOrder": 5
+        "id": "gsp",
+        "name": "GSP",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/062c00fb-5b0a-4167-2d2b-120af5406e00/public",
+        "displayOrder": 4
       },
       {
         "id": "var-ct",
@@ -130,6 +130,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 10
       },
       {
+        "id": "pos",
+        "name": "POS",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d750f7b0-5ed6-442f-d370-6c66f6b79700/public",
+        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f56d1bb2-8196-4815-7449-5a9481526600/public",
+        "displayOrder": 3
+      },
+      {
         "id": "reva",
         "name": "REVA",
         "category": "free-standing",
@@ -154,20 +162,12 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 2
       },
       {
-        "id": "pos",
-        "name": "POS",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d750f7b0-5ed6-442f-d370-6c66f6b79700/public",
-        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f56d1bb2-8196-4815-7449-5a9481526600/public",
-        "displayOrder": 3
-      },
-      {
-        "id": "gsp",
-        "name": "GSP",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/062c00fb-5b0a-4167-2d2b-120af5406e00/public",
+        "id": "enki-ct",
+        "name": "ENKI.CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fbf516d7-077e-47f3-6aed-895881ab0c00/public",
         "hoverImage": null,
-        "displayOrder": 4
+        "displayOrder": 5
       }
     ],
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9dac2dbe-676f-4f2b-b09f-cc64cd253700/public"
@@ -665,7 +665,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017818703_POS.pdf",
+    "brochurePdf": "file:///C:/Users/WAE/Downloads/POS.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -936,15 +936,14 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017876498_Grand_Slam_Pro.pdf",
+    "brochurePdf": "file:///C:/Users/WAE/Downloads/Grand%20Slam%20Pro.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": false
     },
     "displayImageIndex": 0,
-    "displayOrder": 4,
-    "hoverImageIndex": null
+    "displayOrder": 4
   },
   "assistflow": {
     "id": "assistflow",
@@ -1194,8 +1193,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 LPM",
       "dripTray": "500 ml",
@@ -1229,14 +1227,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ENKI.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017951739_ENKI.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": false
     },
     "displayImageIndex": 0,
-    "displayOrder": 5
+    "displayOrder": 5,
+    "hoverImageIndex": null
   },
   "eno-ct": {
     "id": "eno-ct",
