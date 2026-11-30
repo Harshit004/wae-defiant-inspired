@@ -385,6 +385,16 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 0
       }
     ]
+  },
+  "aquasmith-water-from-air": {
+    "id": "aquasmith-water-from-air",
+    "title": "AquaSmith – Water from Air",
+    "description": "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. AquaSmith offers water on demand via its integrated standalone system, and is fitted with advanced condensation technology, multi-stage purification and UV-C sterilisation. The standalone and DUO versions provide a intelligent and eco-friendly supply for households, workspaces, commercial kitchens, hospitality facilities and off grid uses, thereby avoiding an extra power connection.\n",
+    "imageUrl": "",
+    "paragraphs": [
+      "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. AquaSmith offers water on demand via its integrated standalone system, and is fitted with advanced condensation technology, multi-stage purification and UV-C sterilisation. The standalone and DUO versions provide a intelligent and eco-friendly supply for households, workspaces, commercial kitchens, hospitality facilities and off grid uses, thereby avoiding an extra power connection.\n"
+    ],
+    "products": []
   }
 };
 
