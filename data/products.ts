@@ -76,7 +76,7 @@ export interface ProductDetails {
 export const CATEGORIES: Record<string, CategoryData> = {
   "bluwae": {
     "id": "bluwae",
-    "title": "Drinking water station - BLUWAE",
+    "title": "BLUWAE - Drinking water station ",
     "description": "A sophisticated drinking water solution engineered with advanced purification technologies to provide reliable hydration, enhanced hygiene, and long-term sustainability.",
     "paragraphs": [
       "BLUWAE™ Series is a next-generation Drinking Water Station designed to deliver safe, accessible, and sustainable hydration across workplaces and public environments. Combining advanced Reverse Osmosis (RO) purification with intelligent dispensing technology, it provides Purified Drinking Water directly at the point of consumption, reducing dependence on packaged bottled water.",
