@@ -292,14 +292,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cb10bd85-a816-46df-920e-1def61c6d200/public"
       },
       {
-        "id": "hkn",
-        "name": "HKN",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/507bd5b2-141e-4c7d-0825-7819dd2aa500/public",
-        "hoverImage": null,
-        "displayOrder": 6
-      },
-      {
         "id": "indus",
         "name": "INDUS",
         "category": "free-standing",
@@ -328,6 +320,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "name": "MOSES",
         "category": "counter-top",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/17d98d5a-8865-49ad-ef19-b98391dd0d00/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "hkn",
+        "name": "HKN",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/507bd5b2-141e-4c7d-0825-7819dd2aa500/public",
         "hoverImage": null,
         "displayOrder": 6
       }
@@ -2191,7 +2191,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/HKN.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029618594_HKN.pdf",
     "variants": {
       "hot": true,
       "cold": true,
