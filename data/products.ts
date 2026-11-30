@@ -172,7 +172,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "trublu": {
     "id": "trublu",
-    "title": "TRUBLU - Water dispenser & cooler",
+    "title": "Water dispenser & cooler - TRUBLU",
     "description": "Crafted for contemporary environments, bottleless dispensers combines touchless convenience, stainless steel aesthetics, and purified hot, cold, and ambient hydration.",
     "paragraphs": [
       "TRUBLU™ Series offers advanced and reliable Point-of-Use water dispensers designed to meet the highest standards of safety, quality, and style. Ideal for active corporate and commercial environments.",
@@ -231,7 +231,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "zvr": {
     "id": "zvr",
-    "title": "Public Utility Systems - ZVR",
+    "title": "ZVR - Public Utility Systems",
     "description": "Engineered for modern public spaces, ZVR combines touchless convenience, inclusive ADA-compliant design, and refined wall-mounted drinking water solutions.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/74579c8e-a7e1-4b0a-a14b-f83ab6e5d800/public",
     "paragraphs": [
