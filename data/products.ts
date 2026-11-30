@@ -191,12 +191,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public"
       },
       {
-        "id": "epsilon",
-        "name": "EPSILON",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public"
-      },
-      {
         "id": "yami",
         "name": "YAMI",
         "category": "free-standing",
@@ -208,6 +202,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "category": "free-standing",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8ea2eecd-b9d8-4a38-399b-12ce2375a200/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d2a8c834-89a8-4c73-69dc-fdd420f94d00/public",
+        "displayOrder": 7
+      },
+      {
+        "id": "lagoon",
+        "name": "LAGOON",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b8150df9-f454-4a9c-b016-16beb5b67400/public",
+        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10cd053e-9886-4481-d631-b1b873810100/public",
         "displayOrder": 7
       },
       {
@@ -227,11 +229,11 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 7
       },
       {
-        "id": "lagoon",
-        "name": "LAGOON",
+        "id": "epsilon",
+        "name": "EPSILON",
         "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b8150df9-f454-4a9c-b016-16beb5b67400/public",
-        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10cd053e-9886-4481-d631-b1b873810100/public",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public",
+        "hoverImage": null,
         "displayOrder": 7
       }
     ],
@@ -248,12 +250,12 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "aquallence",
-        "name": "AQUALLENCE",
-        "category": "on-wall",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47aae745-afd9-4564-a658-fb4fa35db800/public",
+        "id": "nt01",
+        "name": "NT01",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/38c9fced-8646-4593-4809-11cd8c068000/public",
         "hoverImage": null,
-        "displayOrder": 1
+        "displayOrder": 0
       },
       {
         "id": "plusultra",
@@ -264,12 +266,12 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 2
       },
       {
-        "id": "nt01",
-        "name": "NT01",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/38c9fced-8646-4593-4809-11cd8c068000/public",
+        "id": "aquallence",
+        "name": "AQUALLENCE",
+        "category": "on-wall",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47aae745-afd9-4564-a658-fb4fa35db800/public",
         "hoverImage": null,
-        "displayOrder": 0
+        "displayOrder": 1
       }
     ]
   },
@@ -1847,7 +1849,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019542804_Lagoon.pdf",
+    "brochurePdf": "file:///C:/Users/WAE/Downloads/Lagoon.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2349,8 +2351,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 - 2 LPM",
       "dripTray": "1000ml",
@@ -2377,13 +2378,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/Epsilon.pd",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019455719_EPSILON.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   },
   "indus": {
     "id": "indus",
@@ -2736,7 +2739,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019601449_NT01_.pdf",
+    "brochurePdf": "file:///C:/Users/WAE/Downloads/NT01%20.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2831,7 +2834,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/AQUALLENCE.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019645944_AQUALLENCE.pdf",
     "variants": {
       "hot": true,
       "cold": true,
