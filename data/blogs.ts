@@ -7492,7 +7492,9 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "AI and high-performance computing can increase rack density and heat generation per unit of floor area. The IEA reports that the power density of AI servers increased roughly elevenfold globally between 2020 and 2025."
-        },
+        }
+      ],
+      [
         {
           "type": "paragraph",
           "text": "Higher heat loads change cooling requirements. Conventional air cooling may remain suitable for some facilities, while higher-density deployments may shift toward direct-to-chip liquid cooling in data centers, immersion cooling, or hybrid architectures. Indian research from the Alliance for an Energy Efficient Economy similarly identifies AI and high-performance computing as drivers of higher rack densities and changing cooling requirements."
@@ -7504,9 +7506,7 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "The relevant water-energy nexus is therefore not “AI equals water use.” It is:\nhigher computing density → greater heat load → cooling architecture → water and energy trade-offs\n\nNo single cooling technology is automatically the most sustainable in every Indian location."
-        }
-      ],
-      [
+        },
         {
           "type": "heading",
           "text": "WUE: Useful, but Not the Whole Water Story"
@@ -7532,12 +7532,12 @@ export const BLOGS: Record<string, BlogPost> = {
           "text": "NITI Aayog’s 2026 Data Center Evaluation Framework reflects this limitation. It recommends standardized PUE and WUE measurement, as well as source-wise WUE reporting and long-term seasonal catchment water balances covering surface water, groundwater, municipal supply, treated wastewater, and competing demand. A stronger corporate water stewardship dashboard therefore separates four questions:"
         },
         {
-          "type": "paragraph",
-          "text": "WUE: How efficiently is water used?\n\nTotal consumption: How much water is consumed?\n\nFreshwater share: How dependent is the facility on freshwater?\n\nBasin stress: What does that demand mean in this location?"
-        },
-        {
           "type": "heading",
           "text": "Cooling Technology Creates a Water-Energy Trade-off"
+        },
+        {
+          "type": "paragraph",
+          "text": "WUE: How efficiently is water used?\n\nTotal consumption: How much water is consumed?\n\nFreshwater share: How dependent is the facility on freshwater?\n\nBasin stress: What does that demand mean in this location?"
         },
         {
           "type": "paragraph",
@@ -7574,7 +7574,9 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "This makes data center water recycling, treated wastewater reuse, and other alternative water sources serious infrastructure options."
-        },
+        }
+      ],
+      [
         {
           "type": "paragraph",
           "text": "Potential sources include reclaimed municipal wastewater, rainwater, condensate recovery, and recycled process water. But “treated” does not automatically mean suitable. Hardness, silica, total dissolved solids, microbial quality, corrosion potential, and scaling risk can determine what additional treatment is required."
@@ -7610,9 +7612,7 @@ export const BLOGS: Record<string, BlogPost> = {
         {
           "type": "paragraph",
           "text": "Efficiency, absolute consumption, and local water risk are related but not interchangeable."
-        }
-      ],
-      [
+        },
         {
           "type": "heading",
           "text": "What Should ESG Teams Actually Measure?"
@@ -7667,11 +7667,15 @@ export const BLOGS: Record<string, BlogPost> = {
         },
         {
           "type": "paragraph",
-          "text": "The same management principle applies here: understand the source, define the required water quality, measure demand, identify appropriate alternative supplies, and verify whether freshwater dependence is genuinely falling. That is the foundation of sustainable water management for rapidly expanding digital infrastructure."
+          "text": "India’s data-center boom does not automatically have to deepen water stress. But avoiding that outcome requires water to become a design, siting, and operating parameter before capacity is built, not a sustainability problem to solve afterward."
         },
         {
           "type": "paragraph",
-          "text": "India’s data-center boom does not automatically have to deepen water stress. But avoiding that outcome requires water to become a design, siting, and operating parameter before capacity is built, not a sustainability problem to solve afterward."
+          "text": "The same management principle applies here: understand the source, define the required water quality, measure demand, identify appropriate alternative supplies, and verify whether freshwater dependence is genuinely falling. That is the foundation of sustainable water management for rapidly expanding digital infrastructure."
+        },
+        {
+          "type": "heading",
+          "text": "CEEW’s 2026 assessment argues that water availability should be considered in data-center siting, particularly as high-capacity facilities expand. NITI Aayog goes further, recommending 20–30-year seasonal catchment water balances that cover surface water, groundwater, municipal supply, treated wastewater, and competing demand. "
         }
       ]
     ]
