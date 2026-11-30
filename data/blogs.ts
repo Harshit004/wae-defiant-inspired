@@ -7532,12 +7532,12 @@ export const BLOGS: Record<string, BlogPost> = {
           "text": "NITI Aayog’s 2026 Data Center Evaluation Framework reflects this limitation. It recommends standardized PUE and WUE measurement, as well as source-wise WUE reporting and long-term seasonal catchment water balances covering surface water, groundwater, municipal supply, treated wastewater, and competing demand. A stronger corporate water stewardship dashboard therefore separates four questions:"
         },
         {
-          "type": "heading",
-          "text": "Cooling Technology Creates a Water-Energy Trade-off"
-        },
-        {
           "type": "paragraph",
           "text": "WUE: How efficiently is water used?\n\nTotal consumption: How much water is consumed?\n\nFreshwater share: How dependent is the facility on freshwater?\n\nBasin stress: What does that demand mean in this location?"
+        },
+        {
+          "type": "heading",
+          "text": "Cooling Technology Creates a Water-Energy Trade-off"
         },
         {
           "type": "paragraph",
@@ -7667,15 +7667,11 @@ export const BLOGS: Record<string, BlogPost> = {
         },
         {
           "type": "paragraph",
-          "text": "India’s data-center boom does not automatically have to deepen water stress. But avoiding that outcome requires water to become a design, siting, and operating parameter before capacity is built, not a sustainability problem to solve afterward."
-        },
-        {
-          "type": "paragraph",
           "text": "The same management principle applies here: understand the source, define the required water quality, measure demand, identify appropriate alternative supplies, and verify whether freshwater dependence is genuinely falling. That is the foundation of sustainable water management for rapidly expanding digital infrastructure."
         },
         {
-          "type": "heading",
-          "text": "CEEW’s 2026 assessment argues that water availability should be considered in data-center siting, particularly as high-capacity facilities expand. NITI Aayog goes further, recommending 20–30-year seasonal catchment water balances that cover surface water, groundwater, municipal supply, treated wastewater, and competing demand. "
+          "type": "paragraph",
+          "text": "India’s data-center boom does not automatically have to deepen water stress. But avoiding that outcome requires water to become a design, siting, and operating parameter before capacity is built, not a sustainability problem to solve afterward."
         }
       ]
     ]
