@@ -3552,9 +3552,7 @@ export default function Home() {
                       margin: 0,
                     }}
                   >
-                    Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three.
-                    <br />
-                    Feel free to look around while we put the finishing touches on new features and content.
+                    Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three. Feel free to look around while we put the finishing touches on new features and content.
                   </p>
 
                   <div className="mt-6 md:mt-7">
