@@ -3493,7 +3493,7 @@ export default function Home() {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[clamp(320px,65vw,780px)] bg-[#094063] p-6 sm:p-10 md:p-12 shadow-[0_12px_48px_rgba(0,0,0,0.5)]"
+              className="relative w-fit max-w-[min(92vw,780px)] bg-[#094063] p-6 sm:p-10 md:p-12 shadow-[0_12px_48px_rgba(0,0,0,0.5)]"
             >
               {/* Top-right Close Cross */}
               <button
@@ -3521,39 +3521,42 @@ export default function Home() {
 
                 {/* Right Text Column */}
                 <div className="flex-1 min-w-0 pr-4">
-                  <h3
-                    style={{
-                      fontFamily: "'Inter Tight', sans-serif",
-                      fontWeight: 400,
-                      fontStyle: "normal",
-                      fontSize: "clamp(22px, 2.22vw, 32px)",
-                      lineHeight: "105%",
-                      letterSpacing: "0%",
-                      verticalAlign: "middle",
-                      color: "#FFFFFF",
-                      margin: 0,
-                    }}
-                  >
-                    We’re here to disrupt the status quo !
-                  </h3>
+                  <div className="w-fit max-w-full">
+                    <h3
+                      style={{
+                        fontFamily: "'Inter Tight', sans-serif",
+                        fontWeight: 400,
+                        fontStyle: "normal",
+                        fontSize: "clamp(22px, 2.22vw, 32px)",
+                        lineHeight: "105%",
+                        letterSpacing: "0%",
+                        verticalAlign: "middle",
+                        color: "#FFFFFF",
+                        margin: 0,
+                      }}
+                    >
+                      We’re here to disrupt the status quo !
+                    </h3>
 
-                  <div className="h-[clamp(22px,2.5vw,36px)]" />
+                    <div className="h-[clamp(22px,2.5vw,36px)]" />
 
-                  <p
-                    style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 400,
-                      fontStyle: "normal",
-                      fontSize: "clamp(14px, 1.11vw, 16px)",
-                      lineHeight: "130%",
-                      letterSpacing: "0%",
-                      verticalAlign: "middle",
-                      color: "#AEAEAE",
-                      margin: 0,
-                    }}
-                  >
-                    Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three. Feel free to look around while we put the finishing touches on new features and content.
-                  </p>
+                    <p
+                      className="w-0 min-w-full"
+                      style={{
+                        fontFamily: "'Manrope', sans-serif",
+                        fontWeight: 400,
+                        fontStyle: "normal",
+                        fontSize: "clamp(14px, 1.11vw, 16px)",
+                        lineHeight: "130%",
+                        letterSpacing: "0%",
+                        verticalAlign: "middle",
+                        color: "#AEAEAE",
+                        margin: 0,
+                      }}
+                    >
+                      Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three. Feel free to look around while we put the finishing touches on new features and content.
+                    </p>
+                  </div>
 
                   <div className="mt-6 md:mt-7">
                     <button
