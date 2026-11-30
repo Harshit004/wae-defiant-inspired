@@ -286,12 +286,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "touch",
-        "name": "TOUCH",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cb10bd85-a816-46df-920e-1def61c6d200/public"
-      },
-      {
         "id": "piper",
         "name": "PIPER",
         "category": "counter-top",
@@ -328,6 +322,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "name": "LED UV-C",
         "category": "counter-top",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/77f76b7e-5c0b-4d34-2961-ee630bfe1500/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "touch",
+        "name": "TOUCH",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cb10bd85-a816-46df-920e-1def61c6d200/public",
         "hoverImage": null,
         "displayOrder": 6
       }
@@ -2553,13 +2555,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/TOUCH.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029742389_AQUATAP_TOUCH.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 6
   },
   "led-uv-c": {
     "id": "led-uv-c",
