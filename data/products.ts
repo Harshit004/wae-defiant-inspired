@@ -92,13 +92,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 4
       },
       {
-        "id": "var-ct",
-        "name": "VAR.CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb19ce92-40b9-42d4-cb63-f3cc053edc00/public",
-        "displayOrder": 6
-      },
-      {
         "id": "rom-ct",
         "name": "ROM.CT",
         "category": "counter-top",
@@ -168,6 +161,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fbf516d7-077e-47f3-6aed-895881ab0c00/public",
         "hoverImage": null,
         "displayOrder": 5
+      },
+      {
+        "id": "var-ct",
+        "name": "VAR.CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb19ce92-40b9-42d4-cb63-f3cc053edc00/public",
+        "hoverImage": null,
+        "displayOrder": 6
       }
     ],
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9dac2dbe-676f-4f2b-b09f-cc64cd253700/public"
@@ -1405,14 +1406,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/VAR.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017990971_VAR.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
     "displayImageIndex": 0,
-    "displayOrder": 6
+    "displayOrder": 6,
+    "hoverImageIndex": null
   },
   "rom-ct": {
     "id": "rom-ct",
