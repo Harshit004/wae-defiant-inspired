@@ -248,14 +248,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "nt01",
-        "name": "NT01",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/38c9fced-8646-4593-4809-11cd8c068000/public",
-        "hoverImage": null,
-        "displayOrder": 0
-      },
-      {
         "id": "aquallence",
         "name": "AQUALLENCE",
         "category": "on-wall",
@@ -270,6 +262,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d7a9d8ba-fd3f-4567-216d-2fed8628b900/public",
         "hoverImage": null,
         "displayOrder": 2
+      },
+      {
+        "id": "nt01",
+        "name": "NT01",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/38c9fced-8646-4593-4809-11cd8c068000/public",
+        "hoverImage": null,
+        "displayOrder": 0
       }
     ]
   },
@@ -2736,7 +2736,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/NT01%20.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019601449_NT01_.pdf",
     "variants": {
       "hot": true,
       "cold": true,
