@@ -6538,5 +6538,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?utm_source=chatgpt.com",
     "type": "product",
     "createdAt": "2026-11-30T07:43:16.024Z"
+  },
+  "4b68b296-d7f9-4be9-9f67-ecec97e08ef3": {
+    "id": "4b68b296-d7f9-4be9-9f67-ecec97e08ef3",
+    "fullName": "Pragya Agrahari",
+    "companyName": "No company",
+    "email": "pragyaagrahari1311@gmail.com",
+    "phone": "8115019284",
+    "city": "Sonbhadra up",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=Cj0KCQiA2rTYBhDKARIsAG12Uan3UCYj1f79QVDf47r-PgIrQCvl8iTPRIGSHjBpreVfo7BeoNZrzGsaAp0LEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-11-30T09:46:29.963Z"
   }
 };
