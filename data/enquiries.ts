@@ -6549,5 +6549,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=Cj0KCQiA2rTYBhDKARIsAG12Uan3UCYj1f79QVDf47r-PgIrQCvl8iTPRIGSHjBpreVfo7BeoNZrzGsaAp0LEALw_wcB",
     "type": "product",
     "createdAt": "2026-11-30T09:46:29.963Z"
+  },
+  "0d28a074-d437-4427-944d-09750a7d1881": {
+    "id": "0d28a074-d437-4427-944d-09750a7d1881",
+    "fullName": "Pragya Agrahari",
+    "companyName": "",
+    "email": "pragyaagrahari1311@gmail.com",
+    "phone": "8115019284",
+    "city": "Sonbhadra up",
+    "pageLink": "https://www.waecorp.com/",
+    "type": "general",
+    "createdAt": "2026-11-30T09:49:05.165Z"
   }
 };
