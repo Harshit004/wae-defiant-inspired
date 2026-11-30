@@ -258,20 +258,20 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 0
       },
       {
-        "id": "plusultra",
-        "name": "PLUS ULTRA",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d7a9d8ba-fd3f-4567-216d-2fed8628b900/public",
-        "hoverImage": null,
-        "displayOrder": 2
-      },
-      {
         "id": "aquallence",
         "name": "AQUALLENCE",
         "category": "on-wall",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47aae745-afd9-4564-a658-fb4fa35db800/public",
         "hoverImage": null,
         "displayOrder": 1
+      },
+      {
+        "id": "plusultra",
+        "name": "PLUS ULTRA",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d7a9d8ba-fd3f-4567-216d-2fed8628b900/public",
+        "hoverImage": null,
+        "displayOrder": 2
       }
     ]
   },
@@ -2938,7 +2938,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/PLUS%20ULTRA.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019668704_PLUS_ULTRA.pdf",
     "variants": {
       "hot": true,
       "cold": true,
