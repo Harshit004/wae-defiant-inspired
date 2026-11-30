@@ -6571,5 +6571,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/",
     "type": "general",
     "createdAt": "2026-11-30T09:49:06.875Z"
+  },
+  "d4f46ded-dd1e-4cfc-ace8-f3e2e23253dc": {
+    "id": "d4f46ded-dd1e-4cfc-ace8-f3e2e23253dc",
+    "fullName": "DEVA RAM",
+    "companyName": "Kisan rojgar",
+    "email": "gudadevaram903@gmail.com",
+    "phone": "7878806192",
+    "city": "Sivana",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-11-30T16:11:15.670Z"
   }
 };
