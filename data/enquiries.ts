@@ -6560,5 +6560,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/",
     "type": "general",
     "createdAt": "2026-11-30T09:49:05.165Z"
+  },
+  "bc172f23-5c16-4e38-b2ba-401014ef796c": {
+    "id": "bc172f23-5c16-4e38-b2ba-401014ef796c",
+    "fullName": "Pragya Agrahari",
+    "companyName": "",
+    "email": "pragyaagrahari1311@gmail.com",
+    "phone": "8115019284",
+    "city": "Sonbhadra up",
+    "pageLink": "https://www.waecorp.com/",
+    "type": "general",
+    "createdAt": "2026-11-30T09:49:06.875Z"
   }
 };
