@@ -108,14 +108,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 9
       },
       {
-        "id": "pos",
-        "name": "POS",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d750f7b0-5ed6-442f-d370-6c66f6b79700/public",
-        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f56d1bb2-8196-4815-7449-5a9481526600/public",
-        "displayOrder": 3
-      },
-      {
         "id": "reva",
         "name": "REVA",
         "category": "free-standing",
@@ -170,6 +162,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/92e20429-ff63-410f-9494-62ebbb2e0b00/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb143bac-b20b-46ce-ff64-3dfd59dde000/public",
         "displayOrder": 10
+      },
+      {
+        "id": "pos",
+        "name": "POS",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d750f7b0-5ed6-442f-d370-6c66f6b79700/public",
+        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f56d1bb2-8196-4815-7449-5a9481526600/public",
+        "displayOrder": 3
       }
     ],
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9dac2dbe-676f-4f2b-b09f-cc64cd253700/public"
@@ -685,7 +685,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/POS.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796034213873_POS.pdf",
     "variants": {
       "hot": true,
       "cold": true,
