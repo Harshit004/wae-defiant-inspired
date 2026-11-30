@@ -191,12 +191,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public"
       },
       {
-        "id": "epsilon",
-        "name": "EPSILON",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public"
-      },
-      {
         "id": "yami",
         "name": "YAMI",
         "category": "free-standing",
@@ -231,6 +225,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "name": "ALFA CT",
         "category": "counter-top",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47099ceb-1f3f-403e-cd1c-34beef9f6f00/public",
+        "hoverImage": null,
+        "displayOrder": 7
+      },
+      {
+        "id": "epsilon",
+        "name": "EPSILON",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public",
         "hoverImage": null,
         "displayOrder": 7
       }
@@ -2349,8 +2351,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 - 2 LPM",
       "dripTray": "1000ml",
@@ -2377,13 +2378,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/Epsilon.pd",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019455719_EPSILON.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   },
   "indus": {
     "id": "indus",
