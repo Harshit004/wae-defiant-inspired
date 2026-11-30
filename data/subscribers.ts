@@ -986,5 +986,68 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-11-27",
     "time": "13:11:00",
     "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "4133f937-97d6-4a18-80ea-fb085d7d7df2",
+    "email": "ompomp502@gmail.com",
+    "date": "2026-11-28",
+    "time": "05:41:53",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "a2f6a058-40b6-499a-ad43-6afaed0114ab",
+    "email": "parasd978@gmail.com",
+    "date": "2026-11-28",
+    "time": "07:58:09",
+    "pageLink": "/portfolio/zvr/nt01"
+  },
+  {
+    "id": "e6c27f48-c0ab-420f-b4dc-e1b14037efd9",
+    "email": "nikkithakur9695@mail.com",
+    "date": "2026-11-28",
+    "time": "08:07:10",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "ea7282cc-5d47-449a-aa54-656e84ee976a",
+    "email": "chhaya9118@gmail.com",
+    "date": "2026-11-28",
+    "time": "13:58:32",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "a42fd679-b0a5-4d0b-8ced-1c01f6e6c6d6",
+    "email": "PR7047@GMAIL.COM",
+    "date": "2026-11-29",
+    "time": "15:44:07",
+    "pageLink": "/careers"
+  },
+  {
+    "id": "da694b51-114c-47cd-8c8a-4da3d97a93f3",
+    "email": "dkmorya131@gmail.com",
+    "date": "2026-11-29",
+    "time": "17:29:53",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "26e0776b-a4cb-49d9-838d-1ff3d9b6feac",
+    "email": "bhongalem54@gmail.com",
+    "date": "2026-11-29",
+    "time": "19:22:54",
+    "pageLink": "/thank-you"
+  },
+  {
+    "id": "2eb9abc4-5708-49f6-b5a3-f478a4d95315",
+    "email": "santosh01799@gmail.com",
+    "date": "2026-11-30",
+    "time": "10:04:00",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "9fb8d85c-abb3-4d60-b03b-b382708e1d03",
+    "email": "hemrajgurjar6836@gmail.com",
+    "date": "2026-11-30",
+    "time": "11:28:16",
+    "pageLink": "/portfolio/zvr/nt01"
   }
 ];

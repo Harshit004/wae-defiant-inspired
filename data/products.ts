@@ -76,7 +76,7 @@ export interface ProductDetails {
 export const CATEGORIES: Record<string, CategoryData> = {
   "bluwae": {
     "id": "bluwae",
-    "title": "Drinking water station - BLUWAE",
+    "title": "BLUWAE - Drinking water station ",
     "description": "A sophisticated drinking water solution engineered with advanced purification technologies to provide reliable hydration, enhanced hygiene, and long-term sustainability.",
     "paragraphs": [
       "BLUWAE™ Series is a next-generation Drinking Water Station designed to deliver safe, accessible, and sustainable hydration across workplaces and public environments. Combining advanced Reverse Osmosis (RO) purification with intelligent dispensing technology, it provides Purified Drinking Water directly at the point of consumption, reducing dependence on packaged bottled water.",
@@ -84,41 +84,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
       "Designed to improve Workplace Hydration, reduce plastic waste, and lower operational costs, BLUWAE™ combines Advanced Filtration, Smart Dispensing, and premium design. More than a water access point, it is a future-ready Hydration System supporting responsible consumption and long-term sustainability goals."
     ],
     "products": [
-      {
-        "id": "enki",
-        "name": "ENKI",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/969cf7aa-9a0c-4e02-c897-8ec75b1b5a00/public",
-        "displayOrder": 2
-      },
-      {
-        "id": "gsp",
-        "name": "GSP",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/062c00fb-5b0a-4167-2d2b-120af5406e00/public",
-        "displayOrder": 4
-      },
-      {
-        "id": "enki-ct",
-        "name": "ENKI.CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fbf516d7-077e-47f3-6aed-895881ab0c00/public",
-        "displayOrder": 5
-      },
-      {
-        "id": "var-ct",
-        "name": "VAR.CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb19ce92-40b9-42d4-cb63-f3cc053edc00/public",
-        "displayOrder": 6
-      },
-      {
-        "id": "rom-ct",
-        "name": "ROM.CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/067b3edc-d892-48f5-1e63-5e567c0a6d00/public",
-        "displayOrder": 7
-      },
       {
         "id": "rom-grande",
         "name": "ROM Grande",
@@ -134,14 +99,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c549c9bc-8af7-41f6-03d5-8c0078e9dd00/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/64fe0354-6750-4828-ed39-78cca03f1b00/public",
         "displayOrder": 9
-      },
-      {
-        "id": "venus",
-        "name": "VENUS",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/92e20429-ff63-410f-9494-62ebbb2e0b00/public",
-        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb143bac-b20b-46ce-ff64-3dfd59dde000/public",
-        "displayOrder": 10
       },
       {
         "id": "pos",
@@ -166,13 +123,61 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/4aca6071-c05f-46cd-f8ba-1238aae87400/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/6a645ebd-b768-47e1-e7ea-eb9ba395f700/public",
         "displayOrder": 1
+      },
+      {
+        "id": "enki",
+        "name": "ENKI",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/969cf7aa-9a0c-4e02-c897-8ec75b1b5a00/public",
+        "hoverImage": null,
+        "displayOrder": 2
+      },
+      {
+        "id": "enki-ct",
+        "name": "ENKI.CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fbf516d7-077e-47f3-6aed-895881ab0c00/public",
+        "hoverImage": null,
+        "displayOrder": 5
+      },
+      {
+        "id": "var-ct",
+        "name": "VAR.CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb19ce92-40b9-42d4-cb63-f3cc053edc00/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "rom-ct",
+        "name": "ROM.CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/067b3edc-d892-48f5-1e63-5e567c0a6d00/public",
+        "hoverImage": null,
+        "displayOrder": 7
+      },
+      {
+        "id": "venus",
+        "name": "VENUS",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/92e20429-ff63-410f-9494-62ebbb2e0b00/public",
+        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/eb143bac-b20b-46ce-ff64-3dfd59dde000/public",
+        "displayOrder": 10
+      },
+      {
+        "id": "gsp",
+        "name": "GSP",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/062c00fb-5b0a-4167-2d2b-120af5406e00/public",
+        "hoverImage": null,
+        "displayOrder": 4
       }
     ],
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9dac2dbe-676f-4f2b-b09f-cc64cd253700/public"
   },
   "trublu": {
     "id": "trublu",
-    "title": "Water dispenser & cooler - TRUBLU",
+    "title": "TRUBLU - Water dispenser & cooler",
     "description": "Crafted for contemporary environments, bottleless dispensers combines touchless convenience, stainless steel aesthetics, and purified hot, cold, and ambient hydration.",
     "paragraphs": [
       "TRUBLU™ Series offers advanced and reliable Point-of-Use water dispensers designed to meet the highest standards of safety, quality, and style. Ideal for active corporate and commercial environments.",
@@ -187,28 +192,10 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public"
       },
       {
-        "id": "epsilon",
-        "name": "EPSILON",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public"
-      },
-      {
         "id": "yami",
         "name": "YAMI",
         "category": "free-standing",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ffc77af9-3916-4e22-5133-db9d53a5dd00/public"
-      },
-      {
-        "id": "alfa-ct",
-        "name": "ALFA CT",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47099ceb-1f3f-403e-cd1c-34beef9f6f00/public"
-      },
-      {
-        "id": "alfa-100",
-        "name": "ALFA",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/800b2aca-19da-4043-42e8-8d5ad223fb00/public"
       },
       {
         "id": "aenon",
@@ -225,13 +212,37 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b8150df9-f454-4a9c-b016-16beb5b67400/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10cd053e-9886-4481-d631-b1b873810100/public",
         "displayOrder": 7
+      },
+      {
+        "id": "alfa-100",
+        "name": "ALFA",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/800b2aca-19da-4043-42e8-8d5ad223fb00/public",
+        "hoverImage": null,
+        "displayOrder": 7
+      },
+      {
+        "id": "alfa-ct",
+        "name": "ALFA CT",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47099ceb-1f3f-403e-cd1c-34beef9f6f00/public",
+        "hoverImage": null,
+        "displayOrder": 7
+      },
+      {
+        "id": "epsilon",
+        "name": "EPSILON",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public",
+        "hoverImage": null,
+        "displayOrder": 7
       }
     ],
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3b41a398-ca3b-4c5e-a03d-3178d72a2a00/public"
   },
   "zvr": {
     "id": "zvr",
-    "title": "Public Utility Systems - ZVR",
+    "title": "ZVR - Public Utility Systems",
     "description": "Engineered for modern public spaces, ZVR combines touchless convenience, inclusive ADA-compliant design, and refined wall-mounted drinking water solutions.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/74579c8e-a7e1-4b0a-a14b-f83ab6e5d800/public",
     "paragraphs": [
@@ -267,7 +278,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "watermatic": {
     "id": "watermatic",
-    "title": "Drinking water faucets - WATERMATIC",
+    "title": "WATERMATIC - Drinking water faucets",
     "description": "Drinking water taps featuring sensor touch or push operation for hygienic dispensing, effortless usability, and seamless modern hydration experiences.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
     "paragraphs": [
@@ -276,10 +287,20 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "touch",
-        "name": "TOUCH",
+        "id": "piper",
+        "name": "PIPER",
         "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cb10bd85-a816-46df-920e-1def61c6d200/public"
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/339bfbc9-12b2-439f-4946-6b3415666500/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "moses",
+        "name": "MOSES",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/17d98d5a-8865-49ad-ef19-b98391dd0d00/public",
+        "hoverImage": null,
+        "displayOrder": 6
       },
       {
         "id": "hkn",
@@ -298,26 +319,18 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 6
       },
       {
-        "id": "piper",
-        "name": "PIPER",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/339bfbc9-12b2-439f-4946-6b3415666500/public",
-        "hoverImage": null,
-        "displayOrder": 6
-      },
-      {
-        "id": "moses",
-        "name": "MOSES",
-        "category": "counter-top",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/17d98d5a-8865-49ad-ef19-b98391dd0d00/public",
-        "hoverImage": null,
-        "displayOrder": 6
-      },
-      {
         "id": "led-uv-c",
         "name": "LED UV-C",
         "category": "counter-top",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/77f76b7e-5c0b-4d34-2961-ee630bfe1500/public",
+        "hoverImage": null,
+        "displayOrder": 6
+      },
+      {
+        "id": "touch",
+        "name": "TOUCH",
+        "category": "counter-top",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cb10bd85-a816-46df-920e-1def61c6d200/public",
         "hoverImage": null,
         "displayOrder": 6
       }
@@ -325,7 +338,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "glass-bottling": {
     "id": "glass-bottling",
-    "title": "Glass Bottling Plants - QUANTM",
+    "title": "QUANTM - Glass Bottling Plants",
     "description": "Compact glass bottling plants enabling sustainable, premium in-house water bottling for hotels, hospitality brands, and luxury environments.",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/23411290-087c-4c6c-77c6-9226946aae00/public",
     "paragraphs": [
@@ -373,6 +386,16 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "displayOrder": 0
       }
     ]
+  },
+  "aquasmith-water-from-air": {
+    "id": "aquasmith-water-from-air",
+    "title": "AquaSmith – Water from Air",
+    "description": "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. AquaSmith offers water on demand via its integrated standalone system, and is fitted with advanced condensation technology, multi-stage purification and UV-C sterilisation. The standalone and DUO versions provide a intelligent and eco-friendly supply for households, workspaces, commercial kitchens, hospitality facilities and off grid uses, thereby avoiding an extra power connection.\n",
+    "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/25ae2b04-cc2f-4e73-800f-064bb7282700/public  ",
+    "paragraphs": [
+      "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. AquaSmith offers water on demand via its integrated standalone system, and is fitted with advanced condensation technology, multi-stage purification and UV-C sterilisation. The standalone and DUO versions provide a intelligent and eco-friendly supply for households, workspaces, commercial kitchens, hospitality facilities and off grid uses, thereby avoiding an extra power connection.\n"
+    ],
+    "products": []
   }
 };
 
@@ -564,14 +587,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ENKI.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017787609_ENKI.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": false
     },
     "displayImageIndex": 0,
-    "displayOrder": 2
+    "displayOrder": 2,
+    "hoverImageIndex": null
   },
   "pos": {
     "id": "pos",
@@ -933,14 +957,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/Grand%20Slam%20Pro.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796034271813_Grand_Slam_Pro.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": false
     },
     "displayImageIndex": 0,
-    "displayOrder": 4
+    "displayOrder": 4,
+    "hoverImageIndex": null
   },
   "assistflow": {
     "id": "assistflow",
@@ -1131,7 +1156,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/VENUS.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796018618361_VENUS.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -1190,8 +1215,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 LPM",
       "dripTray": "500 ml",
@@ -1225,14 +1249,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ENKI.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017951739_ENKI.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": false
     },
     "displayImageIndex": 0,
-    "displayOrder": 5
+    "displayOrder": 5,
+    "hoverImageIndex": null
   },
   "eno-ct": {
     "id": "eno-ct",
@@ -1402,14 +1427,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/VAR.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796017990971_VAR.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
     "displayImageIndex": 0,
-    "displayOrder": 6
+    "displayOrder": 6,
+    "hoverImageIndex": null
   },
   "rom-ct": {
     "id": "rom-ct",
@@ -1454,8 +1480,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 LPM",
       "dripTray": "1000ml/500ml",
@@ -1482,14 +1507,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ROM.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796018454288_ROM.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
     "displayImageIndex": 0,
-    "displayOrder": 7
+    "displayOrder": 7,
+    "hoverImageIndex": null
   },
   "aenon": {
     "id": "aenon",
@@ -1671,13 +1697,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ALFA.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796018925520_ALFA.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   },
   "alfa-ct": {
     "id": "alfa-ct",
@@ -1754,13 +1782,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/ALFA.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019142248_ALFA.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   },
   "lagoon": {
     "id": "lagoon",
@@ -2010,7 +2040,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/PIPER.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029045900_PIPER.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2095,7 +2125,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/MOSES.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029161501_MOSES.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2175,7 +2205,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/HKN.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029618594_HKN.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2335,8 +2365,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       ],
       "waterTemp": {
         "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
       },
       "greenCertification": "Confirms to green product certification, low discharge faucets : 1.5 - 2 LPM",
       "dripTray": "1000ml",
@@ -2363,13 +2392,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/Epsilon.pd",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019455719_EPSILON.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   },
   "indus": {
     "id": "indus",
@@ -2451,7 +2482,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/INDUS.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029648246_INDUS_.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2536,13 +2567,15 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/TOUCH.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029742389_AQUATAP_TOUCH.pdf",
     "variants": {
       "hot": true,
       "cold": true,
       "ambient": true
     },
-    "displayImageIndex": 0
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 6
   },
   "led-uv-c": {
     "id": "led-uv-c",
@@ -2614,7 +2647,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/LED_UVC%20(2).pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796029707097_LED_UVC__2_.pdf",
     "variants": {
       "hot": false,
       "cold": false,
@@ -2817,7 +2850,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/AQUALLENCE.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019645944_AQUALLENCE.pdf",
     "variants": {
       "hot": true,
       "cold": true,
@@ -2921,7 +2954,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "heroCtaLink": "/contact-us",
     "showcaseCtaText": "Enquire Now",
     "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/PLUS%20ULTRA.pdf",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796019668704_PLUS_ULTRA.pdf",
     "variants": {
       "hot": true,
       "cold": true,
