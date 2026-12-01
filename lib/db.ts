@@ -9,8 +9,22 @@ export interface DBState {
   products: Record<string, ProductDetails>;
 }
 
-// Memory cache for active state to prevent redundant parses
-let cachedState: DBState | null = null;
+export class HttpError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
+class GitHubConflictError extends Error {}
+
+function getGitHubConfig() {
+  const token = process.env.GITHUB_ACCESS_TOKEN;
+  const owner = process.env.GITHUB_OWNER || 'Harshit004';
+  const repo = process.env.GITHUB_REPO || 'wae-defiant-inspired';
+  const branch = process.env.GITHUB_BRANCH || 'main';
+  const filePath = 'data/products.ts';
+  return { token, owner, repo, branch, filePath };
+}
 
 /**
  * Extracts a balanced JSON object string from typescript file content
@@ -56,72 +70,135 @@ function extractJsonObject(content: string, variableName: string): string | null
 }
 
 /**
- * Reads and parses the CATEGORIES and PRODUCTS structures from data/products.ts
+ * Parses CATEGORIES and PRODUCTS structures from data/products.ts file content.
  */
-export function readDB(): DBState {
-  if (cachedState && process.env.NODE_ENV === 'production' && Object.keys(cachedState.categories || {}).length > 0) {
-    return cachedState;
+function parseDBContent(fileContent: string): DBState | null {
+  const categoriesJson = extractJsonObject(fileContent, 'CATEGORIES');
+  const productsJson = extractJsonObject(fileContent, 'PRODUCTS');
+
+  if (categoriesJson && productsJson) {
+    try {
+      const categories = JSON.parse(categoriesJson);
+      const products = JSON.parse(productsJson);
+      if (Object.keys(categories).length > 0 && Object.keys(products).length > 0) {
+        return { categories, products };
+      }
+    } catch (parseErr) {
+      console.warn('extractJsonObject JSON.parse failed, trying regex fallback:', parseErr);
+    }
   }
 
+  const categoriesRegex = /export const CATEGORIES:\s*Record<string,\s*CategoryData>\s*=\s*([\s\S]*?);\s*export const PRODUCTS/;
+  const categoriesMatch = fileContent.match(categoriesRegex);
+
+  const productsRegex = /export const PRODUCTS:\s*Record<string,\s*ProductDetails>\s*=\s*([\s\S]*?);?\s*(?:PRODUCTS\[|$)/;
+  const productsMatch = fileContent.match(productsRegex);
+
+  if (categoriesMatch && productsMatch) {
+    const categories = JSON.parse(categoriesMatch[1].trim());
+    const products = JSON.parse(productsMatch[1].trim().replace(/;\s*$/, ''));
+    if (Object.keys(categories).length > 0 && Object.keys(products).length > 0) {
+      return { categories, products };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Reads and parses the CATEGORIES and PRODUCTS structures from local data/products.ts
+ */
+export function readDB(): DBState {
   try {
     if (fs.existsSync(PRODUCTS_FILE_PATH)) {
       const fileContent = fs.readFileSync(PRODUCTS_FILE_PATH, 'utf-8');
-
-      // 1. Try balanced-brace JSON extraction
-      const categoriesJson = extractJsonObject(fileContent, 'CATEGORIES');
-      const productsJson = extractJsonObject(fileContent, 'PRODUCTS');
-
-      if (categoriesJson && productsJson) {
-        try {
-          const categories = JSON.parse(categoriesJson);
-          const products = JSON.parse(productsJson);
-
-          if (Object.keys(categories).length > 0 && Object.keys(products).length > 0) {
-            cachedState = { categories, products };
-            return cachedState;
-          }
-        } catch (parseErr) {
-          console.warn('extractJsonObject JSON.parse failed, trying regex fallback:', parseErr);
-        }
-      }
-
-      // 2. Fallback to regex extraction
-      const categoriesRegex = /export const CATEGORIES:\s*Record<string,\s*CategoryData>\s*=\s*([\s\S]*?);\s*export const PRODUCTS/;
-      const categoriesMatch = fileContent.match(categoriesRegex);
-
-      const productsRegex = /export const PRODUCTS:\s*Record<string,\s*ProductDetails>\s*=\s*([\s\S]*?);?\s*(?:PRODUCTS\[|$)/;
-      const productsMatch = fileContent.match(productsRegex);
-
-      if (categoriesMatch && productsMatch) {
-        const categories = JSON.parse(categoriesMatch[1].trim());
-        const products = JSON.parse(productsMatch[1].trim().replace(/;\s*$/, ''));
-
-        if (Object.keys(categories).length > 0 && Object.keys(products).length > 0) {
-          cachedState = { categories, products };
-          return cachedState;
-        }
-      }
+      const parsed = parseDBContent(fileContent);
+      if (parsed) return parsed;
     }
   } catch (error) {
     console.error('Error reading products.ts DB from disk, falling back to static dataset:', error);
   }
 
-  // Fallback to static dataset bundled at build time (Guarantees zero data loss!)
   if (STATIC_CATEGORIES && STATIC_PRODUCTS && Object.keys(STATIC_CATEGORIES).length > 0) {
-    cachedState = {
-      categories: STATIC_CATEGORIES,
-      products: STATIC_PRODUCTS,
+    return {
+      categories: JSON.parse(JSON.stringify(STATIC_CATEGORIES)),
+      products: JSON.parse(JSON.stringify(STATIC_PRODUCTS)),
     };
-    return cachedState;
   }
 
   return { categories: {}, products: {} };
 }
 
 /**
+ * Fetches the latest CATEGORIES and PRODUCTS state (and GitHub file SHA in production)
+ * directly from GitHub so concurrent/warm serverless instances never read stale data.
+ */
+export async function readLatestDB(): Promise<{ state: DBState; sha?: string }> {
+  const isVercel = !!process.env.VERCEL;
+  const isProd = process.env.NODE_ENV === 'production' || isVercel;
+
+  if (!isProd) {
+    return { state: readDB() };
+  }
+
+  const { token, owner, repo, branch, filePath } = getGitHubConfig();
+  if (!token) {
+    throw new Error('GITHUB_ACCESS_TOKEN environment variable is not configured on Vercel. Please add it to your Vercel project settings.');
+  }
+
+  const getFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`;
+  const getRes = await fetch(getFileUrl, {
+    cache: 'no-store',
+    headers: {
+      Authorization: `token ${token}`,
+      Accept: 'application/vnd.github.v3+json',
+    },
+  });
+
+  if (!getRes.ok) {
+    const errorText = await getRes.text();
+    throw new Error(`Failed to retrieve file metadata from GitHub (status: ${getRes.status}): ${errorText}`);
+  }
+
+  const fileData = await getRes.json();
+  let fileContent: string | null = null;
+
+  if (fileData.content) {
+    fileContent = Buffer.from(fileData.content, 'base64').toString('utf-8');
+  } else if (fileData.sha) {
+    // Fallback for files >1MB where Contents API omits inline base64 content
+    const blobUrl = `https://api.github.com/repos/${owner}/${repo}/git/blobs/${fileData.sha}`;
+    const blobRes = await fetch(blobUrl, {
+      cache: 'no-store',
+      headers: {
+        Authorization: `token ${token}`,
+        Accept: 'application/vnd.github.v3+json',
+      },
+    });
+    if (!blobRes.ok) {
+      const errorText = await blobRes.text();
+      throw new Error(`Failed to retrieve blob content from GitHub (status: ${blobRes.status}): ${errorText}`);
+    }
+    const blobData = await blobRes.json();
+    fileContent = Buffer.from(blobData.content, 'base64').toString('utf-8');
+  }
+
+  if (!fileContent) {
+    throw new Error('GitHub returned empty content for data/products.ts.');
+  }
+
+  const parsed = parseDBContent(fileContent);
+  if (!parsed) {
+    throw new Error('Failed to parse CATEGORIES and PRODUCTS from live GitHub data/products.ts.');
+  }
+
+  return { state: parsed, sha: fileData.sha };
+}
+
+/**
  * Formats and writes the CATEGORIES and PRODUCTS state back to data/products.ts
  */
-export async function writeDB(state: DBState): Promise<void> {
+export async function writeDB(state: DBState, expectedSha?: string): Promise<void> {
   // Safety guard: NEVER allow writing empty state if existing state had data
   if (
     !state ||
@@ -132,8 +209,6 @@ export async function writeDB(state: DBState): Promise<void> {
   ) {
     throw new Error('Safety guard: Refusing to overwrite products database with empty state to prevent data loss.');
   }
-
-  cachedState = state;
 
   const content = `export interface Product {
   id: string;
@@ -217,7 +292,7 @@ export const PRODUCTS: Record<string, ProductDetails> = ${JSON.stringify(state.p
 
   const isVercel = !!process.env.VERCEL;
   const isProd = process.env.NODE_ENV === 'production' || isVercel;
-  const token = process.env.GITHUB_ACCESS_TOKEN;
+  const { token, owner, repo, branch, filePath } = getGitHubConfig();
 
   // 1. Local Development Write
   if (!isProd) {
@@ -238,27 +313,25 @@ export const PRODUCTS: Record<string, ProductDetails> = ${JSON.stringify(state.p
 
   // 2. Production Git-backed Write via GitHub API
   try {
-    const owner = process.env.GITHUB_OWNER || 'Harshit004';
-    const repo = process.env.GITHUB_REPO || 'wae-defiant-inspired';
-    const branch = process.env.GITHUB_BRANCH || 'main';
-    const filePath = 'data/products.ts';
+    let sha = expectedSha;
+    if (!sha) {
+      const getFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`;
+      const getRes = await fetch(getFileUrl, {
+        cache: 'no-store',
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: 'application/vnd.github.v3+json',
+        },
+      });
 
-    // Get current file sha
-    const getFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`;
-    const getRes = await fetch(getFileUrl, {
-      headers: {
-        Authorization: `token ${token}`,
-        Accept: 'application/vnd.github.v3+json',
-      },
-    });
+      if (!getRes.ok) {
+        const errorText = await getRes.text();
+        throw new Error(`Failed to retrieve file metadata from GitHub (status: ${getRes.status}): ${errorText}`);
+      }
 
-    if (!getRes.ok) {
-      const errorText = await getRes.text();
-      throw new Error(`Failed to retrieve file metadata from GitHub (status: ${getRes.status}): ${errorText}`);
+      const fileData = await getRes.json();
+      sha = fileData.sha;
     }
-
-    const fileData = await getRes.json();
-    const sha = fileData.sha;
 
     // Put updated file
     const putFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
@@ -277,14 +350,49 @@ export const PRODUCTS: Record<string, ProductDetails> = ${JSON.stringify(state.p
       }),
     });
 
+    if (putRes.status === 409 || putRes.status === 422) {
+      const errorText = await putRes.text();
+      throw new GitHubConflictError(`GitHub SHA conflict (status: ${putRes.status}): ${errorText}`);
+    }
+
     if (!putRes.ok) {
       const errorText = await putRes.text();
       throw new Error(`GitHub API upload failed (status: ${putRes.status}): ${errorText}`);
     }
   } catch (error: any) {
+    if (error instanceof GitHubConflictError) {
+      throw error;
+    }
     console.error('Failed committing to GitHub:', error);
     // Do not attempt local write fallback in production (Vercel has read-only filesystem)
     throw new Error(`Git database write failed: ${error.message || error}`);
   }
+}
+
+/**
+ * Atomically reads the latest DB state from GitHub (or local disk in dev),
+ * applies the mutator, and commits back with optimistic-concurrency retries on 409/422.
+ */
+export async function mutateDB<T>(
+  mutator: (state: DBState) => T | Promise<T>,
+  maxRetries = 3
+): Promise<T> {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    const { state, sha } = await readLatestDB();
+    const result = await mutator(state);
+
+    try {
+      await writeDB(state, sha);
+      return result;
+    } catch (error) {
+      if (error instanceof GitHubConflictError && attempt < maxRetries - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw new Error('Failed to commit CMS update after multiple concurrent-write retries.');
 }
 
