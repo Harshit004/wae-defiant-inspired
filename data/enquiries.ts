@@ -6662,5 +6662,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/bluwae/var-series",
     "type": "product",
     "createdAt": "2026-12-01T12:10:37.635Z"
+  },
+  "f8b5fe9d-7315-4e2c-9584-eeabbff40157": {
+    "id": "f8b5fe9d-7315-4e2c-9584-eeabbff40157",
+    "fullName": "MR. Anurag Gandhi",
+    "companyName": "",
+    "email": "anuraggandhi1963@gmail.com",
+    "phone": "9811277735",
+    "city": "Gurgaon",
+    "pageLink": "https://www.waecorp.com/",
+    "message": "We are executing a MNC Kitchen/ cafeteria / upcoming base kitchen project in coming months.",
+    "type": "general",
+    "createdAt": "2026-12-01T12:14:30.761Z"
   }
 };
