@@ -1354,11 +1354,10 @@ export default function Home() {
               }}
             >
               WAE&apos;s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—
-              <strong className="font-bold text-[#AEAEAE]">mineralised or alkaline – Still or sparkling</strong>
+              <span style={{ fontWeight: 400 }}>mineralised or alkaline – Still or sparkling</span>
               {productDescExpanded ? (
                 <>
-                  {" "}
-                  in conformity with BIS IS 10500 standards.{" "}
+                  —in conformity with <span style={{ fontWeight: 400 }}>BIS IS 10500 standards</span>.{" "}
                   <button
                     type="button"
                     onClick={() => setProductDescExpanded(false)}
@@ -1411,17 +1410,15 @@ export default function Home() {
                       color: "#AAAAAA",
                     }}
                   >
-                    {prod.id === "trublu" || prod.id === "watermatic" ? (
+                    {prod.id === "trublu" ? (
                       <>
-                        <span className="font-medium uppercase text-white">
-                          {prod.id === "trublu" ? "Trublu" : prod.category}
-                        </span>{" "}
-                        — {prod.id === "trublu" ? prod.category : prod.name}
+                        <span className="font-medium uppercase text-white">Trublu</span>{" "}
+                        — {prod.category}
                       </>
                     ) : (
                       <>
-                        {prod.name} —{" "}
-                        <span className="font-medium uppercase text-white">{prod.category}</span>
+                        <span className="font-medium uppercase text-white">{prod.category}</span>{" "}
+                        — {prod.name}
                       </>
                     )}
                   </p>
@@ -1542,55 +1539,16 @@ export default function Home() {
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontWeight: 400,
+                  fontStyle: "normal",
                   fontSize: "14px",
-                  lineHeight: "140%",
+                  lineHeight: "130%",
                   letterSpacing: "0px",
                   verticalAlign: "middle",
                   color: "#AEAEAE",
                 }}
               >
-                WAE’s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—mineralised or alkaline – Still or sparkling—in conformity with BIS IS 10500 standards.
+                WAE’s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—<span style={{ fontWeight: 400 }}>mineralised or alkaline – Still or sparkling</span>—in conformity with <span style={{ fontWeight: 400 }}>BIS IS 10500 standards</span>.
               </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                <span
-                  style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "14px",
-                    lineHeight: "100%",
-                    letterSpacing: "0px",
-                    verticalAlign: "middle",
-                    color: "#AEAEAE",
-                  }}
-                >
-                  Explore the Product Architecture......
-                </span>
-                <span
-                  aria-disabled="true"
-                  className="inline-flex items-center gap-1 cursor-default"
-                  style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "14px",
-                    lineHeight: "100%",
-                    letterSpacing: "0px",
-                    verticalAlign: "middle",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  <span>Read more</span>
-                  <div className="relative inline-block w-3.5 h-3.5">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="icon"
-                      width={14}
-                      height={14}
-                      className="brightness-0 invert"
-                    />
-                  </div>
-                </span>
-              </div>
             </div>
           </div>
         </div>
