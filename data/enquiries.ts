@@ -6640,5 +6640,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934526&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMI2ZXDyIGxmAMV3cuEAB3g-wTrEAEYASAAEgLOXvD_BwE",
     "type": "product",
     "createdAt": "2026-12-01T01:05:03.780Z"
+  },
+  "d0661eb4-8147-4d5e-9d6f-8cc5dfd75c3b": {
+    "id": "d0661eb4-8147-4d5e-9d6f-8cc5dfd75c3b",
+    "fullName": "Shweta yadav",
+    "companyName": "Apollo hospital",
+    "email": "yaduvanhshishweta2005@gmail.com",
+    "phone": "7905416625",
+    "city": "Lakhnow",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410950&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMIwL_bhY6ymAMVwsaEAB1U2iIdEAEYASAAEgKtofD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-01T11:34:23.848Z"
   }
 };
