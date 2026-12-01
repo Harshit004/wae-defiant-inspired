@@ -1049,5 +1049,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-11-30",
     "time": "11:28:16",
     "pageLink": "/portfolio/zvr/nt01"
+  },
+  {
+    "id": "800d82bb-2864-4137-968d-abfd45744376",
+    "email": "dolcheindia1@gmail.com",
+    "date": "2026-12-01",
+    "time": "17:44:48",
+    "pageLink": "/thank-you"
   }
 ];
