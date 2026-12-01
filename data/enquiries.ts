@@ -6651,5 +6651,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410950&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMIwL_bhY6ymAMVwsaEAB1U2iIdEAEYASAAEgKtofD_BwE",
     "type": "product",
     "createdAt": "2026-12-01T11:34:23.848Z"
+  },
+  "087eb960-f820-4ccf-abc6-87d2bc2ce8a1": {
+    "id": "087eb960-f820-4ccf-abc6-87d2bc2ce8a1",
+    "fullName": "MR. Anurag Gandhi",
+    "companyName": "DOLCHE  INDIA",
+    "email": "dolcheindia1@gmail.com",
+    "phone": "9811277735",
+    "city": "Gurgaon",
+    "pageLink": "https://www.waecorp.com/portfolio/bluwae/var-series",
+    "type": "product",
+    "createdAt": "2026-12-01T12:10:37.635Z"
   }
 };
