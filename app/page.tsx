@@ -205,54 +205,54 @@ const figmaProducts: {
   image: string
   href?: string
 }[] = [
-  {
-    id: "trublu",
-    category: "Dispensing Systems",
-    name: "Trublu",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/462f5160-0083-4cbe-d589-efe921b19200/public",
-    href: "/portfolio/trublu",
-  },
-  {
-    id: "watermatic",
-    category: "WATERMATIC",
-    name: "Drinking Water Faucets",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/44d78286-f6ee-43a3-4b07-0107e6796400/public",
-    href: "/portfolio/watermatic",
-  },
-  {
-    id: "bluwae",
-    category: "Bluwae",
-    name: "Hydration Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/aff0b296-99ba-4ed0-4bd4-919c3e20b200/public",
-    href: "/portfolio/bluwae",
-  },
-  {
-    id: "zvr",
-    category: "ZVR",
-    name: "Public Utility Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8b279fd6-4db8-4ae9-67f3-b87880c53600/public",
-    href: "/portfolio/zvr",
-  },
-  {
-    id: "aquasmith",
-    category: "Aquasmith",
-    name: "Air to Water Generators",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
-  },
-  {
-    id: "quantm",
-    category: "Quantm",
-    name: "Glass Bottling Plants",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
-    href: "/portfolio/glass-bottling",
-  },
-  {
-    id: "hydroscience",
-    category: "Hydroscience",
-    name: "Filters & Membrane",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10e0c9db-97fd-4c60-7506-53a46620a700/public",
-  },
-]
+    {
+      id: "trublu",
+      category: "Dispensing Systems",
+      name: "Trublu",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/462f5160-0083-4cbe-d589-efe921b19200/public",
+      href: "/portfolio/trublu",
+    },
+    {
+      id: "watermatic",
+      category: "WATERMATIC",
+      name: "Drinking Water Faucets",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/44d78286-f6ee-43a3-4b07-0107e6796400/public",
+      href: "/portfolio/watermatic",
+    },
+    {
+      id: "bluwae",
+      category: "Bluwae",
+      name: "Hydration Systems",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/aff0b296-99ba-4ed0-4bd4-919c3e20b200/public",
+      href: "/portfolio/bluwae",
+    },
+    {
+      id: "zvr",
+      category: "ZVR",
+      name: "Public Utility Systems",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8b279fd6-4db8-4ae9-67f3-b87880c53600/public",
+      href: "/portfolio/zvr",
+    },
+    {
+      id: "aquasmith",
+      category: "Aquasmith",
+      name: "Air to Water Generators",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
+    },
+    {
+      id: "quantm",
+      category: "Quantm",
+      name: "Glass Bottling Plants",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
+      href: "/portfolio/glass-bottling",
+    },
+    {
+      id: "hydroscience",
+      category: "Hydroscience",
+      name: "Filters & Membrane",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10e0c9db-97fd-4c60-7506-53a46620a700/public",
+    },
+  ]
 
 // ── SOLUTIONS (FIGMA NODE 12768:11338 / 12907:14247, 14279, 14289, 14300) ──
 
@@ -685,7 +685,7 @@ export default function Home() {
               {currentSlide === 0 ? (
                 <>
                   {/* Mobile Background */}
-                  <div className="md:hidden absolute top-[119px] bottom-0 left-0 right-0 w-full opacity-95">
+                  <div className="md:hidden absolute top-[107px] bottom-0 left-0 right-0 w-full opacity-40">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
                       alt="Landing Hero Banner"
@@ -756,11 +756,10 @@ export default function Home() {
                     fill
                     priority
                     unoptimized
-                    className={`object-cover ${
-                      HERO_SLIDES[currentSlide].id === 4
+                    className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
                         ? "object-[72%_center] md:object-center"
                         : "object-center"
-                    }`}
+                      }`}
                   />
 
                   {/* Top and bottom gradients for Carbon Neutral Water banner */}
@@ -792,15 +791,115 @@ export default function Home() {
                     }}
                   />
 
-                  {/* Slide Content & Legend positioned statically within hero */}
+                  {/* Mobile Slide Content (Figma 13571:3413) */}
+                  <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
+                    <div
+                      className={`px-[28px] w-full ${HERO_SLIDES[currentSlide].id === 2
+                          ? "pt-[min(30.4svh,259px)]"
+                          : HERO_SLIDES[currentSlide].id === 3
+                            ? "pt-[min(56.2svh,479px)]"
+                            : "pt-[min(18.6svh,159px)]"
+                        }`}
+                    >
+                      <div className="max-w-[316px] flex flex-col gap-[22px]">
+                        {HERO_SLIDES[currentSlide].headline && (
+                          <h1
+                            className="whitespace-pre-line text-white m-0"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontWeight: 500,
+                              fontSize: "clamp(40px, 13.74vw, 54px)",
+                              lineHeight: "105%",
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].headline}
+                          </h1>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].id === 2 ? (
+                          <div
+                            className="flex flex-col gap-[16px]"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontSize: "16px",
+                              lineHeight: "115%",
+                              color: "#C1C1C1",
+                            }}
+                          >
+                            <p className="whitespace-pre-line m-0 font-normal">
+                              {HERO_SLIDES[currentSlide].subhead}
+                            </p>
+                            <p className="whitespace-pre-line m-0 font-bold">
+                              {HERO_SLIDES[currentSlide].highlight}
+                            </p>
+                          </div>
+                        ) : (
+                          HERO_SLIDES[currentSlide].subhead && (
+                            <p
+                              className="whitespace-pre-line m-0"
+                              style={{
+                                fontFamily: "'Inter Tight', sans-serif",
+                                fontWeight: 400,
+                                fontSize:
+                                  HERO_SLIDES[currentSlide].id === 3
+                                    ? "clamp(22px, 7.12vw, 28px)"
+                                    : "clamp(22px, 7.63vw, 30px)",
+                                lineHeight: "115%",
+                                color: "#C1C1C1",
+                              }}
+                            >
+                              {HERO_SLIDES[currentSlide].subhead}
+                            </p>
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
+                    {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
+                      <div
+                        className="absolute left-[28px] bottom-[72px] max-w-[288px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontSize: "12px",
+                          lineHeight: "140%",
+                          color: "#FFFFFF",
+                        }}
+                      >
+                        <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
+                      </div>
+                    )}
+
+                    {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
+                    {HERO_SLIDES[currentSlide].id === 3 && (
+                      <div
+                        className="absolute left-[24px] bottom-[43px] max-w-[239px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontWeight: 400,
+                          fontSize: "16px",
+                          lineHeight: "115%",
+                          color: "#C1C1C1",
+                        }}
+                      >
+                        For water resilience, restoration and access for all.
+                      </div>
+                    )}
+
+                    {/* Mobile divider at the bottom of the hero section */}
+                    <div className="absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
+                  </div>
+
+                  {/* Desktop Slide Content & Legend positioned statically within hero */}
                   <div
-                    className={`absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-center md:justify-start pt-[84px] pb-[48px] md:pb-[clamp(56px,6.5svh,76px)] ${
-                      HERO_SLIDES[currentSlide].id === 2
+                    className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
                         ? "md:pt-[clamp(165px,18.4vw,295px)]"
                         : HERO_SLIDES[currentSlide].id === 3
                           ? "md:pt-[clamp(150px,16.74vw,270px)]"
                           : "md:pt-[clamp(170px,20.42vw,320px)]"
-                    }`}
+                      }`}
                   >
                     {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
                     {HERO_SLIDES[currentSlide].legendImage && (
@@ -826,11 +925,10 @@ export default function Home() {
                       >
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1
-                            className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${
-                              HERO_SLIDES[currentSlide].id === 4
+                            className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
                                 ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
                                 : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
-                            }`}
+                              }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               letterSpacing: "0%",
@@ -843,13 +941,12 @@ export default function Home() {
 
                         {HERO_SLIDES[currentSlide].subhead && (
                           <p
-                            className={`whitespace-pre-line ${
-                              HERO_SLIDES[currentSlide].id === 3
+                            className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
                                 ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
                                 : HERO_SLIDES[currentSlide].id === 4
                                   ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
                                   : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
-                            }`}
+                              }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: HERO_SLIDES[currentSlide].id === 3 ? 500 : 400,
@@ -1006,7 +1103,7 @@ export default function Home() {
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
           <div className="absolute inset-0 pointer-events-none z-[20]">
-            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[24px] md:px-0 pb-[185px] md:pb-8">
+            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(140px,22.3svh,190px)] md:pb-8">
               {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
               <button
                 type="button"
@@ -1037,11 +1134,10 @@ export default function Home() {
                     key={slide.id}
                     type="button"
                     onClick={() => setCurrentSlide(idx)}
-                    className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === currentSlide
+                    className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
                         ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
                         : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
-                    }`}
+                      }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}
@@ -1092,9 +1188,8 @@ export default function Home() {
             {pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start pt-[62px] pb-[26px] px-[24px] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${
-                  idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
-                } hover:bg-[linear-gradient(146.59deg,#004063_4.52%,#000000_49.04%)] cursor-pointer group`}
+                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start pt-[62px] pb-[26px] px-[24px] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
+                  } hover:bg-[linear-gradient(146.59deg,#004063_4.52%,#000000_49.04%)] cursor-pointer group`}
               >
                 <div className="flex flex-col w-full h-full justify-between">
                   <div>
@@ -1186,9 +1281,8 @@ export default function Home() {
             {pillars.map((_, i) => (
               <div
                 key={i}
-                className={`h-[4.65px] rounded-full transition-all duration-300 ${
-                  i === pillarActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
-                }`}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${i === pillarActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                  }`}
               />
             ))}
           </div>
@@ -1354,9 +1448,8 @@ export default function Home() {
             return (
               <div
                 key={idx}
-                className={`h-[4.65px] rounded-full transition-all duration-300 ${
-                  idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
-                }`}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                  }`}
               />
             )
           })}
@@ -1592,11 +1685,10 @@ export default function Home() {
               type="button"
               onClick={() => handleProductScrollNav("left")}
               disabled={!productCanScrollLeft}
-              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                !productCanScrollLeft
+              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollLeft
                   ? "border-white/20 text-white/20 cursor-not-allowed"
                   : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-              }`}
+                }`}
               aria-label="Previous products"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1607,11 +1699,10 @@ export default function Home() {
               type="button"
               onClick={() => handleProductScrollNav("right")}
               disabled={!productCanScrollRight}
-              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                !productCanScrollRight
+              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollRight
                   ? "border-white/20 text-white/20 cursor-not-allowed"
                   : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-              }`}
+                }`}
               aria-label="Next products"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1765,9 +1856,8 @@ export default function Home() {
           {figmaSolutions.map((_, idx) => (
             <div
               key={idx}
-              className={`h-[4.65px] rounded-full transition-all duration-300 ${
-                idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
-              }`}
+              className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                }`}
             />
           ))}
         </div>
@@ -1919,11 +2009,10 @@ export default function Home() {
                     type="button"
                     onClick={() => handleSolutionScrollNav("left")}
                     disabled={!solutionCanScrollLeft}
-                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                      !solutionCanScrollLeft
+                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollLeft
                         ? "border-white/20 text-white/20 cursor-not-allowed"
                         : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-                    }`}
+                      }`}
                     aria-label="Previous solutions"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1934,11 +2023,10 @@ export default function Home() {
                     type="button"
                     onClick={() => handleSolutionScrollNav("right")}
                     disabled={!solutionCanScrollRight}
-                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                      !solutionCanScrollRight
+                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollRight
                         ? "border-white/20 text-white/20 cursor-not-allowed"
                         : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-                    }`}
+                      }`}
                     aria-label="Next solutions"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
