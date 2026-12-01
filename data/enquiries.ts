@@ -6629,5 +6629,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "होमगार्ड",
     "type": "contact-us",
     "createdAt": "2026-11-30T23:49:18.472Z"
+  },
+  "bf7a4021-835c-4587-ba05-a888d630006b": {
+    "id": "bf7a4021-835c-4587-ba05-a888d630006b",
+    "fullName": "Girraj Prasad",
+    "companyName": "Girraj Prasad",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Kharthal",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934526&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMI2ZXDyIGxmAMV3cuEAB3g-wTrEAEYASAAEgLOXvD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-01T01:05:03.780Z"
   }
 };
