@@ -6674,5 +6674,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We are executing a MNC Kitchen/ cafeteria / upcoming base kitchen project in coming months.",
     "type": "general",
     "createdAt": "2026-12-01T12:14:30.761Z"
+  },
+  "4c916bfd-ef71-4abf-a08c-d3a7c62665ea": {
+    "id": "4c916bfd-ef71-4abf-a08c-d3a7c62665ea",
+    "fullName": "Shailesh",
+    "companyName": "PSP project ltd",
+    "email": "onm.amc@pspprojects.com",
+    "phone": "9712302792",
+    "city": "Gujarat Ahemdabad",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "We are looking for service support for our existing model WAE DWF POU Ultra SB 8F A service and repair work. Kindy send contact details for same",
+    "type": "contact-us",
+    "createdAt": "2026-12-01T12:59:53.292Z"
   }
 };
