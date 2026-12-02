@@ -205,54 +205,54 @@ const figmaProducts: {
   image: string
   href?: string
 }[] = [
-  {
-    id: "trublu",
-    category: "Dispensing Systems",
-    name: "Trublu",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/462f5160-0083-4cbe-d589-efe921b19200/public",
-    href: "/portfolio/trublu",
-  },
-  {
-    id: "watermatic",
-    category: "WATERMATIC",
-    name: "Drinking Water Faucets",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/44d78286-f6ee-43a3-4b07-0107e6796400/public",
-    href: "/portfolio/watermatic",
-  },
-  {
-    id: "bluwae",
-    category: "Bluwae",
-    name: "Hydration Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/aff0b296-99ba-4ed0-4bd4-919c3e20b200/public",
-    href: "/portfolio/bluwae",
-  },
-  {
-    id: "zvr",
-    category: "ZVR",
-    name: "Public Utility Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8b279fd6-4db8-4ae9-67f3-b87880c53600/public",
-    href: "/portfolio/zvr",
-  },
-  {
-    id: "aquasmith",
-    category: "Aquasmith",
-    name: "Air to Water Generators",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
-  },
-  {
-    id: "quantm",
-    category: "Quantm",
-    name: "Glass Bottling Plants",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
-    href: "/portfolio/glass-bottling",
-  },
-  {
-    id: "hydroscience",
-    category: "Hydroscience",
-    name: "Filters & Membrane",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10e0c9db-97fd-4c60-7506-53a46620a700/public",
-  },
-]
+    {
+      id: "trublu",
+      category: "Trublu",
+      name: "Dispensing Systems",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d9ba7459-c0b3-424d-0c4f-b12d37d5c100/public",
+      href: "/portfolio/trublu",
+    },
+    {
+      id: "watermatic",
+      category: "WATERMATIC",
+      name: "Drinking Water Faucets",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/60176850-616f-4513-5dbd-5ac86cdba700/public",
+      href: "/portfolio/watermatic",
+    },
+    {
+      id: "bluwae",
+      category: "Bluwae",
+      name: "Hydration Systems",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/e0013d1e-0cbd-4240-83da-18bf2be5f000/public",
+      href: "/portfolio/bluwae",
+    },
+    {
+      id: "zvr",
+      category: "ZVR",
+      name: "Public Utility Systems",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/85ecf834-217b-43e6-75c2-f033f51c0400/public",
+      href: "/portfolio/zvr",
+    },
+    {
+      id: "aquasmith",
+      category: "Aquasmith",
+      name: "Air to Water Generators",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d49ede83-b14b-4f8c-e262-425f448c9300/public",
+    },
+    {
+      id: "quantm",
+      category: "Quantm",
+      name: "Glass Bottling Plants",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1368114f-0b3a-4b4b-2710-fde8a4589d00/public",
+      href: "/portfolio/glass-bottling",
+    },
+    {
+      id: "hydroscience",
+      category: "Hydroscience",
+      name: "Filters & Membrane",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d47bf3df-56c9-411e-e4b7-214851959800/public",
+    },
+  ]
 
 // ── SOLUTIONS (FIGMA NODE 12768:11338 / 12907:14247, 14279, 14289, 14300) ──
 
@@ -275,14 +275,21 @@ const figmaSolutions = [
     id: "membrane-separation",
     number: "03",
     title: "Membrane\n& Separation Technologies",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/22594f18-48bf-45ab-8999-25f5bffd4200/public",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/27964100-32be-4cd5-9057-7d7768bc7800/public",
     href: "/portfolio",
   },
   {
     id: "heat-pump",
     number: "04",
     title: "Heat-Pump\nWater Heating Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/6aa9acc7-c143-4e67-878c-29e696fbf300/public",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c73b388f-832c-43d4-2175-dd83d06e4600/public",
+    href: "/portfolio",
+  },
+  {
+    id: "turnkey-glass-bottling",
+    number: "05",
+    title: "Turnkey Glass Bottling Plants\nFor Hospitality - Primus",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/af5aaabb-4d16-4beb-6395-524dc36d0a00/public",
     href: "/portfolio",
   },
 ]
@@ -526,14 +533,24 @@ export default function Home() {
 
   // Product Carousel State & Navigation
   const productScrollRef = useRef<HTMLDivElement>(null)
+  const productMobileScrollRef = useRef<HTMLDivElement>(null)
   const [productCanScrollLeft, setProductCanScrollLeft] = useState(false)
   const [productCanScrollRight, setProductCanScrollRight] = useState(true)
+  const [productMobileActiveIndex, setProductMobileActiveIndex] = useState(0)
+  const [productDescExpanded, setProductDescExpanded] = useState(false)
 
   const checkProductScroll = useCallback(() => {
     if (!productScrollRef.current) return
     const { scrollLeft, scrollWidth, clientWidth } = productScrollRef.current
     setProductCanScrollLeft(scrollLeft > 10)
     setProductCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10)
+  }, [])
+
+  const handleProductMobileScroll = useCallback(() => {
+    if (!productMobileScrollRef.current) return
+    const { scrollLeft } = productMobileScrollRef.current
+    const idx = Math.round(scrollLeft / 325)
+    setProductMobileActiveIndex(Math.min(Math.max(idx, 0), figmaProducts.length - 1))
   }, [])
 
   const handleProductScrollNav = (direction: "left" | "right") => {
@@ -548,14 +565,25 @@ export default function Home() {
 
   // Solution Carousel State & Navigation
   const solutionScrollRef = useRef<HTMLDivElement>(null)
+  const solutionMobileScrollRef = useRef<HTMLDivElement>(null)
   const [solutionCanScrollLeft, setSolutionCanScrollLeft] = useState(false)
   const [solutionCanScrollRight, setSolutionCanScrollRight] = useState(true)
+  const [solutionMobileActiveIndex, setSolutionMobileActiveIndex] = useState(0)
+  const [solutionDescExpanded, setSolutionDescExpanded] = useState(false)
+  const [sustainabilityDescExpanded, setSustainabilityDescExpanded] = useState(false)
 
   const checkSolutionScroll = useCallback(() => {
     if (!solutionScrollRef.current) return
     const { scrollLeft, scrollWidth, clientWidth } = solutionScrollRef.current
     setSolutionCanScrollLeft(scrollLeft > 10)
     setSolutionCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10)
+  }, [])
+
+  const handleSolutionMobileScroll = useCallback(() => {
+    if (!solutionMobileScrollRef.current) return
+    const { scrollLeft } = solutionMobileScrollRef.current
+    const idx = Math.round(scrollLeft / 324)
+    setSolutionMobileActiveIndex(Math.min(Math.max(idx, 0), figmaSolutions.length - 1))
   }, [])
 
   const handleSolutionScrollNav = (direction: "left" | "right") => {
@@ -664,7 +692,7 @@ export default function Home() {
               {currentSlide === 0 ? (
                 <>
                   {/* Mobile Background */}
-                  <div className="md:hidden absolute top-[119px] bottom-0 left-0 right-0 w-full opacity-95">
+                  <div className="md:hidden absolute top-[107px] bottom-0 left-0 right-0 w-full opacity-40">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
                       alt="Landing Hero Banner"
@@ -688,17 +716,17 @@ export default function Home() {
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-center pt-[100px] md:pt-[30px] pb-[30px]">
-                    <div className={`${containerClass} flex-1 flex flex-col justify-center`}>
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[239px] md:justify-center md:pt-[30px] pb-[30px]">
+                    <div className={`${containerClass} md:flex-1 flex flex-col justify-center`}>
                       <div
-                        className="w-[85vw] md:w-[clamp(280px,34.79vw,600px)]"
+                        className="w-[316px] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
                         style={{
                           color: "#FFFFFF",
                           fontFamily: "'Inter Tight', sans-serif",
                         }}
                       >
                         <h1
-                          className="text-[12.5vw] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
+                          className="text-[clamp(40px,13.74vw,54px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -707,9 +735,9 @@ export default function Home() {
                         >
                           We&apos;re here <br />to disrupt the <br />status quo!
                         </h1>
-                        <div className="h-[2vw] md:h-[clamp(12px,1.5vw,22px)]" />
+                        <div className="h-[22px] md:h-[clamp(12px,1.5vw,22px)]" />
                         <p
-                          className="text-[6vw] md:text-[30px] leading-[115%] font-normal text-[#AEAEAE]"
+                          className="text-[clamp(22px,7.63vw,30px)] md:text-[30px] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -735,11 +763,10 @@ export default function Home() {
                     fill
                     priority
                     unoptimized
-                    className={`object-cover ${
-                      HERO_SLIDES[currentSlide].id === 4
+                    className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
                         ? "object-[72%_center] md:object-center"
                         : "object-center"
-                    }`}
+                      }`}
                   />
 
                   {/* Top and bottom gradients for Carbon Neutral Water banner */}
@@ -771,15 +798,115 @@ export default function Home() {
                     }}
                   />
 
-                  {/* Slide Content & Legend positioned statically within hero */}
+                  {/* Mobile Slide Content (Figma 13571:3413) */}
+                  <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
+                    <div
+                      className={`px-[28px] w-full ${HERO_SLIDES[currentSlide].id === 2
+                          ? "pt-[min(30.4svh,259px)]"
+                          : HERO_SLIDES[currentSlide].id === 3
+                            ? "pt-[min(56.2svh,479px)]"
+                            : "pt-[min(18.6svh,159px)]"
+                        }`}
+                    >
+                      <div className="max-w-[316px] flex flex-col gap-[22px]">
+                        {HERO_SLIDES[currentSlide].headline && (
+                          <h1
+                            className="whitespace-pre-line text-white m-0"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontWeight: 500,
+                              fontSize: "clamp(40px, 13.74vw, 54px)",
+                              lineHeight: "105%",
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].headline}
+                          </h1>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].id === 2 ? (
+                          <div
+                            className="flex flex-col gap-[16px]"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontSize: "16px",
+                              lineHeight: "115%",
+                              color: "#C1C1C1",
+                            }}
+                          >
+                            <p className="whitespace-pre-line m-0 font-normal">
+                              {HERO_SLIDES[currentSlide].subhead}
+                            </p>
+                            <p className="whitespace-pre-line m-0 font-bold">
+                              {HERO_SLIDES[currentSlide].highlight}
+                            </p>
+                          </div>
+                        ) : (
+                          HERO_SLIDES[currentSlide].subhead && (
+                            <p
+                              className="whitespace-pre-line m-0"
+                              style={{
+                                fontFamily: "'Inter Tight', sans-serif",
+                                fontWeight: 400,
+                                fontSize:
+                                  HERO_SLIDES[currentSlide].id === 3
+                                    ? "clamp(22px, 7.12vw, 28px)"
+                                    : "clamp(22px, 7.63vw, 30px)",
+                                lineHeight: "115%",
+                                color: "#C1C1C1",
+                              }}
+                            >
+                              {HERO_SLIDES[currentSlide].subhead}
+                            </p>
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
+                    {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
+                      <div
+                        className="absolute left-[28px] bottom-[72px] max-w-[288px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontSize: "12px",
+                          lineHeight: "140%",
+                          color: "#FFFFFF",
+                        }}
+                      >
+                        <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
+                      </div>
+                    )}
+
+                    {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
+                    {HERO_SLIDES[currentSlide].id === 3 && (
+                      <div
+                        className="absolute left-[24px] bottom-[43px] max-w-[239px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontWeight: 400,
+                          fontSize: "16px",
+                          lineHeight: "115%",
+                          color: "#C1C1C1",
+                        }}
+                      >
+                        For water resilience, restoration and access for all.
+                      </div>
+                    )}
+
+                    {/* Mobile divider at the bottom of the hero section */}
+                    <div className="absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
+                  </div>
+
+                  {/* Desktop Slide Content & Legend positioned statically within hero */}
                   <div
-                    className={`absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-center md:justify-start pt-[84px] pb-[48px] md:pb-[clamp(56px,6.5svh,76px)] ${
-                      HERO_SLIDES[currentSlide].id === 2
+                    className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
                         ? "md:pt-[clamp(165px,18.4vw,295px)]"
                         : HERO_SLIDES[currentSlide].id === 3
                           ? "md:pt-[clamp(150px,16.74vw,270px)]"
                           : "md:pt-[clamp(170px,20.42vw,320px)]"
-                    }`}
+                      }`}
                   >
                     {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
                     {HERO_SLIDES[currentSlide].legendImage && (
@@ -805,19 +932,14 @@ export default function Home() {
                       >
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1
-                            className="whitespace-pre-line text-white"
+                            className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
+                                ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
+                                : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
+                              }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
-                              fontWeight: 500,
-                              fontStyle: "normal",
-                              fontSize:
-                                HERO_SLIDES[currentSlide].id === 4
-                                  ? "clamp(32px, min(4.86vw, 8.2svh), 72px)"
-                                  : "clamp(30px, min(4.72vw, 8svh), 72px)",
-                              lineHeight: "105%",
                               letterSpacing: "0%",
                               verticalAlign: "middle",
-                              margin: 0,
                             }}
                           >
                             {HERO_SLIDES[currentSlide].headline}
@@ -826,27 +948,21 @@ export default function Home() {
 
                         {HERO_SLIDES[currentSlide].subhead && (
                           <p
-                            className={`whitespace-pre-line ${
-                              HERO_SLIDES[currentSlide].id === 3
-                                ? "mt-[clamp(10px,1.2vw,16px)]"
-                                : "mt-[clamp(14px,min(1.53vw,2.2svh),22px)]"
-                            }`}
+                            className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
+                                ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
+                                : HERO_SLIDES[currentSlide].id === 4
+                                  ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
+                                  : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
+                              }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: HERO_SLIDES[currentSlide].id === 3 ? 500 : 400,
                               fontStyle: "normal",
-                              fontSize:
-                                HERO_SLIDES[currentSlide].id === 4
-                                  ? "clamp(18px, min(3.05vw, 5svh), 44px)"
-                                  : HERO_SLIDES[currentSlide].id === 3
-                                    ? "clamp(18px, min(2.5vw, 4svh), 36px)"
-                                    : "clamp(15px, min(1.67vw, 2.8svh), 26px)",
-                              lineHeight: HERO_SLIDES[currentSlide].id === 3 ? "110%" : "115%",
                               letterSpacing: "0%",
                               verticalAlign: "middle",
                               color:
                                 HERO_SLIDES[currentSlide].id === 3
-                                  ? "#AEAEAE"
+                                  ? "#C1C1C1"
                                   : "#C1C1C1",
                               marginBottom: 0,
                             }}
@@ -994,44 +1110,71 @@ export default function Home() {
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
           <div className="absolute inset-0 pointer-events-none z-[20]">
-            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-center pb-4 md:pb-8">
-              {/* Left Nav Arrow - 44px from left screen edge, middle of screen */}
+            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(140px,22.3svh,190px)] md:pb-8">
+              {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handlePrevNav}
                 aria-label="Previous slide"
-                className="pointer-events-auto absolute left-[16px] md:left-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute left-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
 
-              {/* Right Nav Arrow - 44px from right screen edge, middle of screen */}
+              {/* Right Nav Arrow - 44px from right screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handleNextNav}
                 aria-label="Next slide"
-                className="pointer-events-auto absolute right-[16px] md:right-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute right-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
 
-              <div className="flex items-center gap-2 pointer-events-auto">
+              <div className="flex items-center gap-[3px] md:gap-2 pointer-events-auto">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"
                     onClick={() => setCurrentSlide(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === currentSlide ? "w-8 md:w-10 bg-white" : "w-2 md:w-2.5 bg-white/30 hover:bg-white/60"
-                    }`}
+                    className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
+                        ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
+                        : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
+                      }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}
               </div>
+
+              {/* Mobile Scroll For More indicator */}
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById("purpose-section")
+                  el?.scrollIntoView({ behavior: "smooth" })
+                }}
+                className="md:hidden pointer-events-auto absolute left-[24px] bottom-[20px] flex items-center gap-[4px] bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
+              >
+                <span
+                  style={{
+                    fontFamily: "'Inter Tight', sans-serif",
+                    fontWeight: 500,
+                    fontSize: "10px",
+                    lineHeight: "100%",
+                    color: "rgba(255, 255, 255, 0.6)",
+                  }}
+                >
+                  SCROLL FOR MORE
+                </span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2.5 2.5v4.5h7" />
+                  <path d="M7 4.5L9.5 7 7 9.5" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -1041,25 +1184,24 @@ export default function Home() {
       </section>
 
       {/* Purpose, Philosophy & Practices Section */}
-      <section className="relative bg-black text-white w-full">
+      <section id="purpose-section" className="relative bg-black text-white w-full border-b border-[#FFFFFF4D] md:border-b-0">
         <div className="w-full">
           <div
             ref={pillarContainerRef}
             onScroll={handlePillarScroll}
-            className="w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 md:overflow-visible border-b border-[#FFFFFF4D]"
+            className="w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 md:overflow-visible md:border-b md:border-[#FFFFFF4D]"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start py-[21.1vw] px-[18.06vw] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${
-                  idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
-                } hover:bg-[linear-gradient(146.59deg,#004063_4.52%,#000000_49.04%)] cursor-pointer group`}
+                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start pt-[62px] pb-[26px] px-[24px] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
+                  } hover:bg-[linear-gradient(146.59deg,#004063_4.52%,#000000_49.04%)] cursor-pointer group`}
               >
                 <div className="flex flex-col w-full h-full justify-between">
                   <div>
                     <h2
-                      className="text-[7.12vw] md:text-[clamp(28px,2.78vw,44px)] leading-[110%] font-normal text-white"
+                      className="text-[28px] md:text-[clamp(28px,2.78vw,44px)] leading-[110%] font-normal text-white"
                       style={{
                         fontFamily: "'Inter Tight', sans-serif",
                         letterSpacing: "0%",
@@ -1068,9 +1210,9 @@ export default function Home() {
                     >
                       {pillar.title}
                     </h2>
-                    <div className="h-[6.1vw] md:h-[clamp(20px,2.22vw,32px)]" />
+                    <div className="h-[26px] md:h-[clamp(20px,2.22vw,32px)]" />
                     <h3
-                      className="text-white group-hover:text-white text-[3.05vw] md:text-[clamp(14px,1.11vw,18px)] leading-[100%] font-bold"
+                      className="text-white group-hover:text-white text-[14px] md:text-[clamp(14px,1.11vw,18px)] leading-[100%] font-semibold md:font-bold"
                       style={{
                         fontFamily: "'Inter Tight', sans-serif",
                         letterSpacing: "0%",
@@ -1079,9 +1221,9 @@ export default function Home() {
                     >
                       {pillar.subtitle}
                     </h3>
-                    <div className="h-[3.05vw] md:h-[clamp(8px,0.83vw,12px)]" />
+                    <div className="h-[14px] md:h-[clamp(8px,0.83vw,12px)]" />
                     <p
-                      className="text-[#AEAEAE] group-hover:text-white text-[3.05vw] md:text-[clamp(11px,0.83vw,14px)] leading-[130%] font-normal transition-colors"
+                      className="text-[#AEAEAE] group-hover:text-white text-[12px] md:text-[clamp(11px,0.83vw,14px)] leading-[145%] md:leading-[130%] font-normal transition-colors"
                       style={{
                         fontFamily: "'Manrope', sans-serif",
                         letterSpacing: "0%",
@@ -1090,9 +1232,9 @@ export default function Home() {
                     >
                       {pillar.desc1}
                     </p>
-                    <div className="h-[3.05vw] md:h-[clamp(8px,0.83vw,12px)]" />
+                    <div className="h-[14px] md:h-[clamp(8px,0.83vw,12px)]" />
                     <p
-                      className="text-[#AEAEAE] group-hover:text-white text-[3.05vw] md:text-[clamp(11px,0.83vw,14px)] leading-[130%] font-normal transition-colors"
+                      className="text-[#AEAEAE] group-hover:text-white text-[12px] md:text-[clamp(11px,0.83vw,14px)] leading-[145%] md:leading-[130%] font-normal transition-colors"
                       style={{
                         fontFamily: "'Manrope', sans-serif",
                         letterSpacing: "0%",
@@ -1102,12 +1244,12 @@ export default function Home() {
                       {pillar.desc2}
                     </p>
                   </div>
-                  <div className="mt-[6.1vw] md:mt-[clamp(40px,4.72vw,68px)]">
+                  <div className="mt-[28px] md:mt-[clamp(40px,4.72vw,68px)]">
                     <Link href={pillar.href} className="contents">
                       <HoverButton theme="transparent-white">
                         {(hovered) => (
                           <>
-                            Know More
+                            Know more
                             <div className="relative inline-block w-4 h-4">
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
@@ -1142,21 +1284,177 @@ export default function Home() {
           </div>
 
           {/* Mobile carousel indicator dots */}
-          <div className="w-full md:hidden border-b border-[#FFFFFF4D] py-6 flex justify-center items-center gap-[6px]">
+          <div className="w-full md:hidden px-[24px] pt-[12px] pb-[56px] flex justify-start items-center gap-[3px]">
             {pillars.map((_, i) => (
               <div
                 key={i}
-                className={`h-[6px] rounded-full transition-all duration-300 bg-[#D9D9D9] ${
-                  i === pillarActiveIndex ? 'w-[24px]' : 'w-[6px] opacity-30'
-                }`}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${i === pillarActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                  }`}
               />
             ))}
           </div>
         </div>
       </section>
 
+      {/* ── PRODUCT SECTION (MOBILE - FIGMA NODE 13571:3104) ── */}
+      <section className="md:hidden bg-[#0F0F0F] text-white pt-[56px] pb-[32px] overflow-hidden">
+        <div className="px-[24px]">
+          <div className="flex items-start justify-between gap-4">
+            <div className="max-w-[215px]">
+              <h3
+                style={{
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  lineHeight: "115%",
+                  color: "#FFFFFF",
+                }}
+              >
+                Product
+              </h3>
+              <div className="h-[26px]" />
+              <h2
+                style={{
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 500,
+                  fontSize: "28px",
+                  lineHeight: "105%",
+                  color: "#FFFFFF",
+                }}
+              >
+                Water
+                <br />
+                Engineered at the Point of Use.
+              </h2>
+            </div>
+
+            <div className="pt-[28px] flex-shrink-0">
+              <Link href="/portfolio" className="contents">
+                <HoverButton theme="transparent-white">
+                  {(hovered) => (
+                    <>
+                      Know more
+                      <div className="relative inline-block w-3.5 h-3.5">
+                        <Image
+                          src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+                          alt="icon default"
+                          width={14}
+                          height={14}
+                          className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
+                        />
+                      </div>
+                    </>
+                  )}
+                </HoverButton>
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-[28px]">
+            <p
+              style={{
+                fontFamily: "'Manrope', sans-serif",
+                fontWeight: 400,
+                fontSize: "12px",
+                lineHeight: "20.15px",
+                color: "#AEAEAE",
+              }}
+            >
+              WAE&apos;s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—
+              <span style={{ fontWeight: 400 }}>mineralised or alkaline – Still or sparkling</span>
+              {productDescExpanded ? (
+                <>
+                  —in conformity with <span style={{ fontWeight: 400 }}>BIS IS 10500 standards</span>.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setProductDescExpanded(false)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer underline"
+                  >
+                    less
+                  </button>
+                </>
+              ) : (
+                <>
+                  ...
+                  <button
+                    type="button"
+                    onClick={() => setProductDescExpanded(true)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    more
+                  </button>
+                </>
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Mobile Product Horizontal Carousel */}
+        <div
+          ref={productMobileScrollRef}
+          onScroll={handleProductMobileScroll}
+          className="mt-[42px] w-full flex gap-[10px] overflow-x-auto hide-scrollbar snap-x snap-mandatory px-[24px] scroll-pl-[24px]"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {figmaProducts.map((prod) => {
+            const cardInner = (
+              <div className="group flex flex-col w-[315px] flex-shrink-0 snap-start">
+                <div className="relative w-[315px] h-[430px] bg-[#0B141E] overflow-hidden flex items-center justify-center border border-white/5">
+                  <Image
+                    src={prod.image}
+                    alt={`${prod.category} - ${prod.name}`}
+                    fill
+                    unoptimized
+                    className="object-cover z-0"
+                  />
+                  {/* Overlay #000000B2 (disappears on hover) */}
+                  <div className="absolute inset-0 bg-[#000000B2] pointer-events-none z-10 transition-opacity duration-300 group-hover:opacity-0" />
+                </div>
+                <div className="pt-[18px]">
+                  <p
+                    style={{
+                      fontFamily: "'Manrope', sans-serif",
+                      fontSize: "12px",
+                      lineHeight: "19.5px",
+                      color: "#AAAAAA",
+                    }}
+                  >
+                    <span className="font-semibold uppercase text-white">{prod.category}</span>{" "}
+                    — <span className="capitalize">{prod.name}</span>
+                  </p>
+                </div>
+              </div>
+            )
+
+            return prod.href ? (
+              <Link key={prod.id} href={prod.href} className="contents">
+                {cardInner}
+              </Link>
+            ) : (
+              <div key={prod.id} className="contents">
+                {cardInner}
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Mobile Product Pagination Dots */}
+        <div className="mt-[22px] flex justify-center items-center gap-[3px]">
+          {figmaProducts.slice(0, 4).map((_, idx) => {
+            const activeDot = Math.min(productMobileActiveIndex, 3)
+            return (
+              <div
+                key={idx}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                  }`}
+              />
+            )
+          })}
+        </div>
+      </section>
+
       {/* ── PRODUCT SECTION (FIGMA NODE 12767:11081 / FRAME 1000008542) ── */}
-      <section className="bg-[#0F0F0F] text-white border-b border-[#FFFFFF33] pt-[112px] pb-[79px] overflow-hidden">
+      <section className="hidden md:block bg-[#0F0F0F] text-white border-b border-[#FFFFFF33] pt-[112px] pb-[79px] overflow-hidden">
         {/* Header Content inside Page Container */}
         <div className={containerClass}>
           {/* Eyebrow */}
@@ -1241,55 +1539,16 @@ export default function Home() {
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontWeight: 400,
+                  fontStyle: "normal",
                   fontSize: "14px",
-                  lineHeight: "140%",
+                  lineHeight: "130%",
                   letterSpacing: "0px",
                   verticalAlign: "middle",
                   color: "#AEAEAE",
                 }}
               >
-                WAE’s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—mineralised or alkaline – Still or sparkling—in conformity with BIS IS 10500 standards.
+                WAE’s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—<span style={{ fontWeight: 400 }}>mineralised or alkaline – Still or sparkling</span>—in conformity with <span style={{ fontWeight: 400 }}>BIS IS 10500 standards</span>.
               </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                <span
-                  style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "14px",
-                    lineHeight: "100%",
-                    letterSpacing: "0px",
-                    verticalAlign: "middle",
-                    color: "#AEAEAE",
-                  }}
-                >
-                  Explore the Product Architecture......
-                </span>
-                <span
-                  aria-disabled="true"
-                  className="inline-flex items-center gap-1 cursor-default"
-                  style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "14px",
-                    lineHeight: "100%",
-                    letterSpacing: "0px",
-                    verticalAlign: "middle",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  <span>Read more</span>
-                  <div className="relative inline-block w-3.5 h-3.5">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="icon"
-                      width={14}
-                      height={14}
-                      className="brightness-0 invert"
-                    />
-                  </div>
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -1327,30 +1586,32 @@ export default function Home() {
                     <span
                       style={{
                         fontFamily: "'Manrope', sans-serif",
+                        fontWeight: 600,
+                        fontStyle: "normal",
+                        fontSize: "16px",
+                        lineHeight: "110%",
+                        letterSpacing: "0px",
+                        verticalAlign: "middle",
+                        textTransform: "uppercase",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {prod.category}{" "}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Manrope', sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontSize: "16px",
                         lineHeight: "110%",
                         letterSpacing: "0px",
                         verticalAlign: "middle",
+                        textTransform: "capitalize",
                         color: "#AEAEAE",
                       }}
                     >
-                      {prod.category} -&nbsp;
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontWeight: 500,
-                        fontStyle: "normal",
-                        fontSize: "16px",
-                        lineHeight: "110%",
-                        letterSpacing: "0px",
-                        verticalAlign: "middle",
-                        color: "#FFFFFF",
-                      }}
-                    >
-                      {prod.name}
+                      - {prod.name}
                     </span>
                   </h3>
                 </div>
@@ -1384,11 +1645,10 @@ export default function Home() {
               type="button"
               onClick={() => handleProductScrollNav("left")}
               disabled={!productCanScrollLeft}
-              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                !productCanScrollLeft
+              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollLeft
                   ? "border-white/20 text-white/20 cursor-not-allowed"
                   : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-              }`}
+                }`}
               aria-label="Previous products"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1399,11 +1659,10 @@ export default function Home() {
               type="button"
               onClick={() => handleProductScrollNav("right")}
               disabled={!productCanScrollRight}
-              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                !productCanScrollRight
+              className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollRight
                   ? "border-white/20 text-white/20 cursor-not-allowed"
                   : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-              }`}
+                }`}
               aria-label="Next products"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1414,8 +1673,160 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── SOLUTIONS SECTION (MOBILE - FIGMA NODE 13571:3151) ── */}
+      <section className="md:hidden bg-[#0F0F0F] text-white pt-[48px] pb-[48px] overflow-hidden">
+        <div className="px-[24px]">
+          <div className="flex items-start justify-between gap-4">
+            <div className="max-w-[215px]">
+              <span
+                style={{
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  lineHeight: "115%",
+                  color: "#FFFFFF",
+                  display: "block",
+                }}
+              >
+                Solution
+              </span>
+              <div className="h-[26px]" />
+              <h2
+                style={{
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 500,
+                  fontSize: "28px",
+                  lineHeight: "105%",
+                  color: "#FFFFFF",
+                }}
+              >
+                Water
+                <br />
+                Engineered as one system.
+              </h2>
+            </div>
+
+            <div className="pt-[28px] flex-shrink-0">
+              <HoverButton theme="transparent-white" onClick={() => setSolutionsModalOpen(true)}>
+                {(hovered) => (
+                  <>
+                    Know more
+                    <div className="relative inline-block w-3.5 h-3.5">
+                      <Image
+                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+                        alt="icon default"
+                        width={14}
+                        height={14}
+                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
+                      />
+                    </div>
+                  </>
+                )}
+              </HoverButton>
+            </div>
+          </div>
+
+          <div className="mt-[28px]">
+            <p
+              style={{
+                fontFamily: "'Manrope', sans-serif",
+                fontWeight: 400,
+                fontSize: "12px",
+                lineHeight: "20.15px",
+                color: "#AAAAAA",
+              }}
+            >
+              WAE integrates water treatment, membrane separation, wastewater recovery, reuse and low-carbon thermal infrastructure within a unified engineering architecture.{" "}
+              <strong className="font-bold text-[#AEAEAE]">
+                From turnkey EPC and retrofit to digital monitoring, O&amp;M and Water-as-a-Service
+              </strong>
+              {solutionDescExpanded ? (
+                <>
+                  , our systems are engineered for higher recovery, lower resource intensity, lifecycle efficiency and measurable decarbonisation.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setSolutionDescExpanded(false)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer underline"
+                  >
+                    less
+                  </button>
+                </>
+              ) : (
+                <>
+                  ...
+                  <button
+                    type="button"
+                    onClick={() => setSolutionDescExpanded(true)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    more
+                  </button>
+                </>
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Mobile Solutions Horizontal Carousel */}
+        <div
+          ref={solutionMobileScrollRef}
+          onScroll={handleSolutionMobileScroll}
+          className="mt-[42px] w-full flex gap-[10px] overflow-x-auto hide-scrollbar snap-x snap-mandatory px-[24px] scroll-pl-[24px]"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {figmaSolutions.map((sol) => (
+            <div
+              key={sol.id}
+              onClick={() => setSolutionsModalOpen(true)}
+              className="relative w-[313.86px] h-[520px] flex-shrink-0 snap-start overflow-hidden cursor-pointer group border border-white/10"
+            >
+              <Image
+                src={sol.image}
+                alt={sol.title.replace(/\n/g, " ")}
+                fill
+                unoptimized
+                className="object-cover"
+              />
+              {/* Pre-hover dark overlay #00000099 */}
+              <div className="absolute inset-0 bg-[#00000099] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.85) 100%)",
+                }}
+              />
+              <div className="absolute left-[24px] right-[24px] bottom-[26px] flex items-end justify-between gap-3">
+                <h3
+                  className="whitespace-pre-line text-white"
+                  style={{
+                    fontFamily: "'Inter Tight', sans-serif",
+                    fontWeight: 400,
+                    fontSize: "19px",
+                    lineHeight: "22.8px",
+                  }}
+                >
+                  {sol.title}
+                </h3>
+                <span className="text-white text-[19px] font-bold leading-none">→</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile Solutions Pagination Dots */}
+        <div className="mt-[22px] flex justify-center items-center gap-[3px]">
+          {figmaSolutions.map((_, idx) => (
+            <div
+              key={idx}
+              className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                }`}
+            />
+          ))}
+        </div>
+      </section>
+
       {/* ── SOLUTIONS SECTION (FIGMA NODE 12768:11338) ── */}
-      <section className="bg-[#0F0F0F] text-white border-b border-[#FFFFFF33] py-[clamp(60px,7.5vw,108px)] overflow-hidden">
+      <section className="hidden md:block bg-[#0F0F0F] text-white border-b border-[#FFFFFF33] py-[clamp(60px,7.5vw,108px)] overflow-hidden">
         <div className={containerClass}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[clamp(32px,3.33vw,64px)] items-start">
             {/* Left Column: Solution Manifesto & Navigation */}
@@ -1496,6 +1907,7 @@ export default function Home() {
                   style={{
                     fontFamily: "'Manrope', sans-serif",
                     fontWeight: 400,
+                    fontStyle: "normal",
                     fontSize: "14px",
                     lineHeight: "130%",
                     letterSpacing: "0px",
@@ -1515,41 +1927,10 @@ export default function Home() {
                       verticalAlign: "middle",
                     }}
                   >
-                    From turnkey EPC and retrofit to digital monitoring, O&M and Water-as-a-Service
+                    From turnkey EPC and retrofit to digital monitoring, O&amp;M and Water-as-a-Service
                   </span>
                   , our systems are engineered for higher recovery, lower resource intensity, lifecycle efficiency and measurable decarbonisation.
                 </p>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "14px",
-                      lineHeight: "130%",
-                      letterSpacing: "0px",
-                      verticalAlign: "middle",
-                      color: "#AEAEAE",
-                    }}
-                  >
-                    Explore the Product Architecture......
-                  </span>
-                  <span
-                    aria-disabled="true"
-                    className="inline-flex items-center transition-colors cursor-default"
-                    style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "14px",
-                      lineHeight: "130%",
-                      letterSpacing: "0px",
-                      verticalAlign: "middle",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    <span>Read more</span>
-                  </span>
-                </div>
 
                 {/* 58px above the nav arrows */}
                 <div style={{ height: "58px" }} />
@@ -1560,11 +1941,10 @@ export default function Home() {
                     type="button"
                     onClick={() => handleSolutionScrollNav("left")}
                     disabled={!solutionCanScrollLeft}
-                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                      !solutionCanScrollLeft
+                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollLeft
                         ? "border-white/20 text-white/20 cursor-not-allowed"
                         : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-                    }`}
+                      }`}
                     aria-label="Previous solutions"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1575,11 +1955,10 @@ export default function Home() {
                     type="button"
                     onClick={() => handleSolutionScrollNav("right")}
                     disabled={!solutionCanScrollRight}
-                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${
-                      !solutionCanScrollRight
+                    className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollRight
                         ? "border-white/20 text-white/20 cursor-not-allowed"
                         : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
-                    }`}
+                      }`}
                     aria-label="Next solutions"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1618,6 +1997,9 @@ export default function Home() {
                       fill
                       className="object-cover"
                     />
+
+                    {/* Pre-hover dark overlay #00000099 */}
+                    <div className="absolute inset-0 bg-[#00000099] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
 
                     {/* Gradient Overlay subtly spreading from bottom to 93% of the top - disappears on hover */}
                     <div
@@ -1912,67 +2294,53 @@ export default function Home() {
         </div>
 
         {/* Mobile Layout */}
-        <div className="w-full md:hidden flex flex-col pt-[108px] pb-[68px] px-[6.1vw] border-b border-[#FFFFFF4D]">
-          <h3 style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 400, fontSize: "4.58vw", lineHeight: "115%" }}>
+        <div className="w-full md:hidden flex flex-col pt-[62px] pb-[76px] px-[24px] border-b border-[#2C2C2C]">
+          <h3
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 500,
+              fontSize: "14px",
+              lineHeight: "14.3px",
+              letterSpacing: "0.0186em",
+              color: "#FFFFFF",
+            }}
+          >
             Sustainability
           </h3>
-          <div style={{ height: "32px" }} />
-          <h2 style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 400, fontSize: "7.12vw", lineHeight: "105%" }}>
+          <div className="h-[26px]" />
+          <h2
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 400,
+              fontSize: "28px",
+              lineHeight: "36.4px",
+              color: "#FFFFFF",
+            }}
+          >
             Earth, Our Only Shareholder
           </h2>
-          <div style={{ height: "32px" }} />
-          <p style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 400, fontSize: "3.05vw", lineHeight: "120%", color: "#AEAEAE" }}>
+          <div className="h-[16px]" />
+          <p
+            style={{
+              fontFamily: "'Manrope', sans-serif",
+              fontWeight: 400,
+              fontSize: "12px",
+              lineHeight: "20.15px",
+              color: "#AAAAAA",
+            }}
+          >
             A ledger of people, planet, and profit and the water that connects them all.
           </p>
-          <div style={{ height: "82px" }} />
-
-          {/* Button */}
-          <div className="flex">
-            <Link href="/sustainability" className="contents">
-              <HoverButton theme="transparent-white">
-                {(hovered) => (
-                  <>
-                    Know More
-                    <div className="relative inline-block w-4 h-4">
-                      <Image
-                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
-                        width={16}
-                        height={16}
-                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                      />
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: hovered ? 1 : 0 }}
-                        transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                        className="absolute top-0 left-0"
-                      >
-                        <Image
-                          src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt="icon hover"
-                          width={16}
-                          height={16}
-                          className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                        />
-                      </motion.div>
-                    </div>
-                  </>
-                )}
-              </HoverButton>
-            </Link>
-          </div>
-
-          <div style={{ height: "6vw" }} />
 
           {/* Earth Video */}
-          <div className="w-full flex justify-center relative z-0">
+          <div className="w-full flex justify-center relative z-0 mt-[46px]">
             <div
               className="relative w-full"
               style={{
-                maxWidth: "412px",
-                aspectRatio: "392 / 336",
+                maxWidth: "347px",
+                aspectRatio: "347 / 297",
                 overflow: "hidden",
-                transform: "translateY(-5%) scaleX(-1)",
+                transform: "scaleX(-1)",
               }}
             >
               <div style={{ position: "relative", width: "100%", height: "100%" }}>
@@ -1994,69 +2362,104 @@ export default function Home() {
             </div>
           </div>
 
-          <div style={{ height: "10vw" }} />
-
           {/* Quote */}
-          <h3
-            style={{
-              fontFamily: "'Inter Tight', sans-serif",
-              fontWeight: 400,
-              fontSize: "5.6vw",
-              lineHeight: "105%",
-              color: "#AEAEAE",
-            }}
-          >
-            “He who knows that <span style={{ color: "#FFFFFF" }}>enough</span><br />
-            is <span style={{ color: "#FFFFFF" }}>enough</span> will always have <span style={{ color: "#FFFFFF" }}>enough.</span> ”
-          </h3>
-
-          <div style={{ height: "17px" }} />
-
-          <div className="w-full flex justify-end">
-            <span
+          <div className="mt-[38px]">
+            <h3
               style={{
                 fontFamily: "'Inter Tight', sans-serif",
-                fontWeight: 500,
-                fontSize: "16px",
-                lineHeight: "105%",
-                color: "#FFFFFF",
+                fontWeight: 400,
+                fontSize: "28px",
+                lineHeight: "33.48px",
+                color: "#AAAAAA",
               }}
             >
-              - Lao Tzu
-            </span>
-          </div>
+              “He who knows that <span style={{ color: "#FFFFFF" }}>enough is enough</span> will always have enough.”
+            </h3>
 
-          <div style={{ height: "31px" }} />
-          <div className="w-full h-px bg-[#FFFFFF4D]" />
-          <div style={{ height: "35px" }} />
+            <div className="w-full flex justify-end pt-[20px]">
+              <span
+                style={{
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  lineHeight: "15.12px",
+                  letterSpacing: "-0.0554em",
+                  color: "#FFFFFF",
+                }}
+              >
+                — Lao Tzu
+              </span>
+            </div>
+          </div>
 
           {/* Text paragraphs */}
           <div
-            className="flex flex-col space-y-4"
+            className="flex flex-col gap-[20px] mt-[38px]"
             style={{
               fontFamily: "'Manrope', sans-serif",
               fontWeight: 400,
-              fontSize: "14px",
-              lineHeight: "120%",
-              color: "#AEAEAE",
+              fontSize: "12px",
+              lineHeight: "18.6px",
+              color: "#AAAAAA",
             }}
           >
             <p>
-              It does not attend AGMs. It signs no term sheets. It cannot vote against us. But before there were contracts, there was Earth. Before there were compliance frameworks, there was water. And before there were boards and balance sheets, there was a responsibility to protect what sustains life. For us, this recognition is not philosophical. It is operational.
-            </p>
-            <p>
-              Our manifesto begins with a simple, unwavering premise: The environment is not a stakeholder in our business. It is the context within which our business is allowed to exist. In this view, sustainability is not an initiative layered onto business strategy. It is the condition that determines whether that strategy is viable at all.
+              It does not attend AGMs. It signs no term sheets. It cannot vote against us. But before there were contracts, there was Earth. Before there were compliance frameworks
+              {sustainabilityDescExpanded ? (
+                <>
+                  , there was water. And before there were boards and balance sheets, there was a responsibility to protect what sustains life. For us, this recognition is not philosophical. It is operational.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setSustainabilityDescExpanded(false)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer underline"
+                  >
+                    less
+                  </button>
+                </>
+              ) : (
+                <>
+                  ....
+                  <button
+                    type="button"
+                    onClick={() => setSustainabilityDescExpanded(true)}
+                    className="font-bold text-white bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    more
+                  </button>
+                </>
+              )}
             </p>
             <p
               style={{
-                fontSize: "18px",
-                lineHeight: "120%",
+                fontSize: "16px",
+                lineHeight: "22px",
                 color: "#AEAEAE",
-                paddingTop: "12px",
               }}
             >
               This is our account of stewardship to the only shareholder that was always there - Earth.
             </p>
+          </div>
+
+          {/* Button */}
+          <div className="flex mt-[28px]">
+            <Link href="/sustainability" className="contents">
+              <HoverButton theme="transparent-white">
+                {(hovered) => (
+                  <>
+                    Know more
+                    <div className="relative inline-block w-3.5 h-3.5">
+                      <Image
+                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+                        alt="icon default"
+                        width={14}
+                        height={14}
+                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
+                      />
+                    </div>
+                  </>
+                )}
+              </HoverButton>
+            </Link>
           </div>
         </div>
       </section>
@@ -2216,142 +2619,123 @@ export default function Home() {
         </div>
 
         {/* Mobile Layout */}
-        <div className="w-full md:hidden flex flex-col relative z-10 py-[13.74vw] px-[6.1vw]">
-          <h2
+        <div className="w-full md:hidden flex flex-col relative z-10 py-[77px] px-[25px]">
+          <p
             style={{
               fontFamily: "'Inter Tight', sans-serif",
-              fontWeight: 400,
-              fontSize: "7.12vw",
-              lineHeight: "110%",
+              fontWeight: 500,
+              fontSize: "13px",
+              lineHeight: "14.3px",
+              letterSpacing: "0.02em",
               color: "#FFFFFF",
             }}
           >
             Impact
-          </h2>
-          <div style={{ height: "2.54vw" }} />
-          <p
+          </p>
+          <div className="h-[16px]" />
+          <h2
             style={{
               fontFamily: "'Inter Tight', sans-serif",
               fontWeight: 400,
-              fontSize: "3.56vw",
-              lineHeight: "110%",
+              fontSize: "28px",
+              lineHeight: "36.4px",
               color: "#FFFFFF",
             }}
           >
             Real numbers. Real results.
-          </p>
-          <div style={{ height: "6.1vw" }} />
+          </h2>
+          <div className="h-[16px]" />
           <p
             style={{
               fontFamily: "'Manrope', sans-serif",
               fontWeight: 400,
-              fontSize: "3.05vw",
-              lineHeight: "100%",
-              color: "#AEAEAE",
-              maxWidth: "59.29vw",
+              fontSize: "12px",
+              lineHeight: "20.15px",
+              color: "#AAAAAA",
             }}
           >
             Measured outcomes that demonstrate how our systems reduce environmental footprint at scale.
           </p>
-          <div style={{ height: "12.21vw" }} />
-
-          <Link href="/sustainability" className="contents">
-            <HoverButton theme="transparent-white">
-              {(hovered) => (
-                <>
-                  Know More
-                  <div className="relative inline-block w-4 h-4">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="icon default"
-                      width={16}
-                      height={16}
-                      className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                    />
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: hovered ? 1 : 0 }}
-                      transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                      className="absolute top-0 left-0"
-                    >
+          <div className="mt-[28px]">
+            <Link href="/sustainability" className="contents">
+              <HoverButton theme="transparent-white">
+                {(hovered) => (
+                  <>
+                    Know more
+                    <div className="relative inline-block w-3.5 h-3.5">
                       <Image
-                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                        alt="icon hover"
-                        width={16}
-                        height={16}
+                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+                        alt="icon default"
+                        width={14}
+                        height={14}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
                       />
-                    </motion.div>
-                  </div>
-                </>
-              )}
-            </HoverButton>
-          </Link>
+                    </div>
+                  </>
+                )}
+              </HoverButton>
+            </Link>
+          </div>
 
-          <div style={{ height: "45.03vw" }} />
-
-          {/* Grid of stats */}
-          <div className="grid grid-cols-2 w-full mt-auto">
-            {/* Tonnes CO₂ emissions saved */}
-            <div className="border-r border-b border-white/20 pb-[5vw] pr-[2vw]">
+          {/* Stacked 1-col stats */}
+          <div className="flex flex-col w-full mt-[60px]">
+            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
               <Counter
                 value={1012120.45}
                 suffix="+"
                 trigger={isImpactInView}
-                style={{ fontSize: "6vw", lineHeight: "100%", marginBottom: "2vw", fontWeight: 400 }}
+                style={{ fontSize: "34px", lineHeight: "34px", fontWeight: 700 }}
               />
               <p
+                className="pt-[12px]"
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontWeight: 400,
-                  fontSize: "2.5vw",
-                  lineHeight: "110%",
-                  color: "#AEAEAE",
+                  fontSize: "14px",
+                  lineHeight: "21px",
+                  color: "#AAAAAA",
                 }}
               >
-                Tonnes CO₂ emissions saved
+                Tonnes CO₂ Emissions Saved
               </p>
             </div>
 
-            {/* Empty space in grid */}
-            <div className="border-b border-white/20 pb-[5vw] pl-[2vw]"></div>
-
-            {/* Million gallons of water saved */}
-            <div className="border-r border-white/20 pt-[5vw] pr-[2vw]">
+            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
               <Counter
                 value={12185.45}
                 suffix="+"
                 trigger={isImpactInView}
-                style={{ fontSize: "6vw", lineHeight: "100%", marginBottom: "2vw", fontWeight: 400 }}
+                style={{ fontSize: "34px", lineHeight: "34px", fontWeight: 700 }}
               />
               <p
+                className="pt-[12px]"
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontWeight: 400,
-                  fontSize: "2.5vw",
-                  lineHeight: "110%",
-                  color: "#AEAEAE",
+                  fontSize: "14px",
+                  lineHeight: "21px",
+                  color: "#AAAAAA",
                 }}
               >
-                Million Gallons Of Water Saved
+                Million gallons of Water Saved
               </p>
             </div>
 
-            {/* Tonnes plastic removed */}
-            <div className="pt-[5vw] pl-[4vw]">
+            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
               <Counter
                 value={22253.65}
                 suffix="+"
                 trigger={isImpactInView}
-                style={{ fontSize: "6vw", lineHeight: "100%", marginBottom: "2vw", fontWeight: 400 }}
+                style={{ fontSize: "34px", lineHeight: "34px", fontWeight: 700 }}
               />
               <p
+                className="pt-[12px]"
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontWeight: 400,
-                  fontSize: "2.5vw",
-                  lineHeight: "110%",
-                  color: "#AEAEAE",
+                  fontSize: "14px",
+                  lineHeight: "21px",
+                  color: "#AAAAAA",
                 }}
               >
                 Tonnes Plastic Removed
@@ -2523,153 +2907,126 @@ export default function Home() {
       </section>
 
       {/* MOBILE LAYOUT */}
-      <section className="bg-black text-white md:hidden px-[6.1vw] py-[12.72vw]">
-        <h2 style={{
-          fontFamily: "'Inter Tight', sans-serif",
-          fontWeight: 400,
-          fontSize: '7.12vw',
-          lineHeight: '110%',
-          color: '#FFFFFF'
-        }}>
-          Perspectives
-        </h2>
+      <section className="bg-[#010101] text-white md:hidden py-[62px] overflow-hidden">
+        <div className="px-[24px]">
+          <h2
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 400,
+              fontSize: "28px",
+              lineHeight: "36.4px",
+              color: "#FFFFFF",
+            }}
+          >
+            Perspectives
+          </h2>
 
-        <div style={{ height: '4.32vw' }} />
+          <div className="h-[16px]" />
 
-        <p style={{
-          fontFamily: "'Manrope', sans-serif",
-          fontWeight: 400,
-          fontSize: '3.05vw',
-          lineHeight: '100%',
-          color: '#AEAEAE'
-        }}>
-          WAE publishes perspectives on climate, water, and sustainability — because good water companies think beyond the tap.
-        </p>
-
-        <div style={{ height: '12.21vw' }} />
-
-        <div className="flex justify-start">
-          <Link href="/perspectives" className="contents">
-            <HoverButton theme="transparent-white">
-              {(hovered) => (
-                <>
-                  Know More
-                  <div className="relative inline-block w-4 h-4 ml-2">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="icon default"
-                      width={16}
-                      height={16}
-                      className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                    />
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: hovered ? 1 : 0 }}
-                      transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                      className="absolute top-0 left-0"
-                    >
-                      <Image
-                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                        alt="icon hover"
-                        width={16}
-                        height={16}
-                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                      />
-                    </motion.div>
-                  </div>
-                </>
-              )}
-            </HoverButton>
-          </Link>
+          <p
+            style={{
+              fontFamily: "'Manrope', sans-serif",
+              fontWeight: 400,
+              fontSize: "12px",
+              lineHeight: "20.15px",
+              color: "#AAAAAA",
+            }}
+          >
+            WAE publishes perspectives on climate, water, and sustainability — because good water companies think beyond the tap.
+          </p>
         </div>
 
-        <div style={{ height: '19.84vw' }} />
+        <div className="h-[56px]" />
 
-        <div className="flex flex-col">
+        <div
+          className="w-full flex gap-[10px] overflow-x-auto hide-scrollbar snap-x snap-mandatory px-[24px] scroll-pl-[24px]"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {blogsLoading ? (
             [0, 1, 2].map((i) => (
-              <div key={i} className="mb-10 w-full">
-                <div className="relative w-full aspect-video overflow-hidden mb-6 bg-white/5 animate-pulse" />
+              <div key={i} className="w-[330px] flex-shrink-0 border-r border-[#333333] pr-[14px]">
+                <div className="relative w-full h-[245px] overflow-hidden mb-5 bg-white/5 animate-pulse" />
                 <div className="h-5 bg-white/5 animate-pulse mb-2 w-3/4" />
                 <div className="h-4 bg-white/5 animate-pulse mb-1 w-full" />
               </div>
             ))
           ) : homepageBlogs.length > 0 ? (
-            homepageBlogs.map((blog, index) => {
-              const categorySlug = blog.category.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+            homepageBlogs.map((blog) => {
+              const categorySlug = blog.category.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
               const blogUrl = `/perspectives/${categorySlug}/${blog.id}`
               return (
-                <div key={blog.id} className="w-full flex flex-col">
+                <div
+                  key={blog.id}
+                  className="w-[330px] flex-shrink-0 snap-start border-r border-[#333333] pr-[14px] flex flex-col justify-between"
+                >
                   <Link href={blogUrl} className="contents">
-                    <div className="group cursor-pointer">
-                      <div className="relative w-full h-[68.7vw] overflow-hidden">
-                        {blog.heroImage ? (
-                          <Image
-                            src={blog.heroImage}
-                            alt={blog.title}
-                            fill
-                            className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                            <span style={{ color: '#AEAEAE', fontSize: '11px' }}>No Image</span>
-                          </div>
-                        )}
+                    <div className="group cursor-pointer flex flex-col h-full justify-between">
+                      <div>
+                        <div className="relative w-full h-[245px] overflow-hidden">
+                          {blog.heroImage ? (
+                            <Image
+                              src={blog.heroImage}
+                              alt={blog.title}
+                              fill
+                              className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-white/5 flex items-center justify-center">
+                              <span style={{ color: "#AEAEAE", fontSize: "11px" }}>No Image</span>
+                            </div>
+                          )}
+                        </div>
+
+                        <h3
+                          className="pt-[22px]"
+                          style={{
+                            fontFamily: "'Inter Tight', sans-serif",
+                            fontWeight: 400,
+                            fontSize: "18px",
+                            lineHeight: "23.4px",
+                            color: "#FFFFFF",
+                          }}
+                        >
+                          {blog.title}
+                        </h3>
+
+                        <p
+                          className="pt-[15px]"
+                          style={{
+                            fontFamily: "'Manrope', sans-serif",
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            lineHeight: "18px",
+                            color: "#AAAAAA",
+                          }}
+                        >
+                          {blog.description}
+                        </p>
                       </div>
 
-                      <div style={{ height: '5.08vw' }} />
-
-                      <h3 style={{
-                        fontFamily: "'Inter Tight', sans-serif",
-                        fontWeight: 400,
-                        fontSize: '4.07vw',
-                        lineHeight: '100%',
-                        color: '#FFFFFF'
-                      }}>
-                        {blog.title}
-                      </h3>
-
-                      <div style={{ height: '3.05vw' }} />
-
-                      <p style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontWeight: 400,
-                        fontSize: '3.05vw',
-                        lineHeight: '100%',
-                        color: '#AEAEAE'
-                      }}>
-                        {blog.description}
-                      </p>
-
-                      <div style={{ height: '13.23vw' }} />
-
-                      <span style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontWeight: 400,
-                        fontSize: '3.05vw',
-                        lineHeight: '110%',
-                        color: '#FFFFFF',
-                        textDecoration: 'underline',
-                        textUnderlineOffset: '0%',
-                        textDecorationThickness: '1px',
-                        textDecorationSkipInk: 'auto'
-                      }}>
-                        Read Article
-                      </span>
+                      <div className="pt-[30px]">
+                        <span
+                          style={{
+                            fontFamily: "'Manrope', sans-serif",
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            lineHeight: "18px",
+                            color: "#FFFFFF",
+                            textDecoration: "underline",
+                            textUnderlineOffset: "3px",
+                          }}
+                        >
+                          Read Article
+                        </span>
+                      </div>
                     </div>
                   </Link>
-
-                  {index !== homepageBlogs.length - 1 && (
-                    <div className="w-full relative mt-[14.5vw] mb-[10.43vw]">
-                      <div className="absolute left-[-6.1vw] right-[-6.1vw] border-b border-[#FFFFFF4D]" />
-                    </div>
-                  )}
                 </div>
               )
             })
           ) : (
-            <div className="py-8 text-center">
-              <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: '3.56vw', color: '#AEAEAE' }}>
+            <div className="py-8 text-center w-full">
+              <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: "12px", color: "#AEAEAE" }}>
                 No blogs featured yet.
               </p>
             </div>
@@ -2869,167 +3226,215 @@ export default function Home() {
 
 
       {/* MOBILE MEDIA & UPDATES SECTION */}
-      <section className="bg-black text-white md:hidden px-[6.1vw] py-[12.72vw] border-t border-[#FFFFFF4D]">
-        <h3 style={{
-          fontFamily: "'Inter Tight', sans-serif",
-          fontWeight: 400,
-          fontSize: '3.56vw',
-          lineHeight: '110%',
-          color: '#FFFFFF'
-        }}>
+      <section className="bg-black text-white md:hidden px-[24px] pt-[62px] pb-[12px] border-t border-[#2C2C2C] relative">
+        <p
+          style={{
+            fontFamily: "'Inter Tight', sans-serif",
+            fontWeight: 500,
+            fontSize: "13px",
+            lineHeight: "14.3px",
+            letterSpacing: "0.02em",
+            color: "#FFFFFF",
+          }}
+        >
           Mentioned
-        </h3>
+        </p>
 
-        <div style={{ height: '4.32vw' }} />
+        <div className="h-[16px]" />
 
-        <h2 style={{
-          fontFamily: "'Inter Tight', sans-serif",
-          fontWeight: 400,
-          fontSize: '7.12vw',
-          lineHeight: '110%',
-          color: '#FFFFFF'
-        }}>
-          Stay informed with our latest media coverage and announcements mentioned
+        <h2
+          style={{
+            fontFamily: "'Inter Tight', sans-serif",
+            fontWeight: 400,
+            fontSize: "28px",
+            lineHeight: "36.4px",
+            color: "#FFFFFF",
+          }}
+        >
+          Stay informed with our latest media coverage and announcements
         </h2>
 
-        <div style={{ height: '12.21vw' }} />
-
-        <div className="flex justify-start">
-          <Link href="/news-and-updates" className="contents">
-            <HoverButton theme="transparent-white">
-              {(hovered) => (
-                <>
-                  Know More
-                  <div className="relative inline-block w-4 h-4 ml-2">
+        <div className="flex flex-col gap-[34px] pt-[46px]">
+          {homepageNews.slice(0, 3).map((item) => (
+            <div key={item.id} className="w-full pb-[28px] border-b border-[#303030]">
+              <Link href={item.link} className="block group cursor-pointer">
+                <div className="relative w-full h-[198px] overflow-hidden">
+                  {item.imageUrl ? (
                     <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="icon default"
-                      width={16}
-                      height={16}
-                      className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
+                      src={item.imageUrl}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                     />
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: hovered ? 1 : 0 }}
-                      transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                      className="absolute top-0 left-0"
-                    >
-                      <Image
-                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                        alt="icon hover"
-                        width={16}
-                        height={16}
-                        className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
-                      />
-                    </motion.div>
-                  </div>
-                </>
-              )}
-            </HoverButton>
-          </Link>
-        </div>
-
-        <div style={{ height: '19.84vw' }} />
-
-        <div className="flex flex-col">
-          {homepageNews.slice(0, 2).map((item, index) => (
-            <div key={item.id} className="w-full flex flex-col">
-              <Link href={item.link} className="contents">
-                <div className="group cursor-pointer">
-                  <div className="relative w-full h-[68.7vw] overflow-hidden">
-                    {item.imageUrl ? (
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.title}
-                        fill
-                        className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                        <span style={{ color: '#AEAEAE', fontSize: '11px' }}>No Image</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div style={{ height: '5.08vw' }} />
-
-                  <h3 style={{
-                    fontFamily: "'Inter Tight', sans-serif",
-                    fontWeight: 400,
-                    fontSize: '4.07vw',
-                    lineHeight: '100%',
-                    color: '#FFFFFF'
-                  }}>
-                    {item.title}
-                  </h3>
-
-                  <div style={{ height: '3.05vw' }} />
-
-                  <p style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 400,
-                    fontSize: '3.05vw',
-                    lineHeight: '130%',
-                    color: '#AEAEAE'
-                  }}>
-                    {item.description}
-                  </p>
+                  ) : (
+                    <div className="w-full h-full bg-white/5 flex items-center justify-center">
+                      <span style={{ color: "#AEAEAE", fontSize: "11px" }}>No Image</span>
+                    </div>
+                  )}
                 </div>
-              </Link>
 
-              <div style={{ height: '12vw' }} />
-            </div>
-          ))}
-
-          <div className="flex flex-col gap-6">
-            {homepageNews.slice(2, 5).map((item, index) => (
-              <div key={item.id} className="w-full">
-                <Link href={item.link} className="flex gap-4 items-center group cursor-pointer">
-                  <div className="relative w-[29.2vw] aspect-[115/90] overflow-hidden flex-shrink-0">
-                    {item.imageUrl ? (
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.title}
-                        fill
-                        className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                        <span style={{ color: '#AEAEAE', fontSize: '9px' }}>No Image</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <h3 style={{
+                <div className="pt-[16px] flex items-center justify-between gap-4">
+                  <h3
+                    className="line-clamp-1"
+                    style={{
                       fontFamily: "'Inter Tight', sans-serif",
                       fontWeight: 400,
-                      fontSize: '3.56vw',
-                      lineHeight: '120%',
-                      color: '#FFFFFF'
-                    }} className="line-clamp-2">
-                      {item.title}
-                    </h3>
-
-                    <p style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 400,
-                      fontSize: '2.54vw',
-                      lineHeight: '130%',
-                      color: '#AEAEAE'
-                    }} className="line-clamp-2">
-                      {item.description}
-                    </p>
+                      fontSize: "14px",
+                      lineHeight: "22.95px",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <div className="relative w-3.5 h-3.5 flex-shrink-0">
+                    <Image
+                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+                      alt="arrow"
+                      width={14}
+                      height={14}
+                      className="brightness-0 invert"
+                    />
                   </div>
-                </Link>
-              </div>
-            ))}
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom gradient fade + Explore more CTA */}
+        <div
+          className="relative -mx-[24px] -mt-[110px] pt-[120px] pb-[28px] flex justify-center pointer-events-none"
+          style={{
+            background: "linear-gradient(0deg, rgba(15, 15, 15, 1) 1%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%)",
+          }}
+        >
+          <div className="pointer-events-auto">
+            <Link href="/news-and-updates" className="contents">
+              <HoverButton theme="transparent-white">
+                {() => <span>Explore more</span>}
+              </HoverButton>
+            </Link>
           </div>
         </div>
       </section>
 
+      {/* ── THE TERRITORY AHEAD (MOBILE - FIGMA NODE 13571:3043) ── */}
+      <section className="md:hidden bg-black text-white px-[24px] pt-[44px] pb-[62px]">
+        <p
+          style={{
+            fontFamily: "'Inter Tight', sans-serif",
+            fontWeight: 500,
+            fontSize: "13px",
+            lineHeight: "14.3px",
+            letterSpacing: "0.02em",
+            color: "#FFFFFF",
+          }}
+        >
+          The Territory Ahead
+        </p>
+
+        <div className="mt-[40px]">
+          <div
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 500,
+              fontSize: "22px",
+              lineHeight: "22.44px",
+              letterSpacing: "-0.0764em",
+              color: "#FFFFFF",
+              paddingBottom: "12px",
+            }}
+          >
+            Do/
+          </div>
+          <div
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 700,
+              fontSize: "32px",
+              lineHeight: "42.84px",
+              color: "#767776",
+            }}
+          >
+            Disrupt/Change
+          </div>
+          <div
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 700,
+              fontSize: "32px",
+              lineHeight: "42.84px",
+              color: "#FFFFFF",
+            }}
+          >
+            the status quo.
+          </div>
+          <div
+            className="pt-[8px]"
+            style={{
+              fontFamily: "'Inter Tight', sans-serif",
+              fontWeight: 500,
+              fontSize: "16px",
+              lineHeight: "24.48px",
+              letterSpacing: "-0.03em",
+              color: "#FFFFFF",
+            }}
+          >
+            Or become it.
+          </div>
+        </div>
+
+        <p
+          className="pt-[25px]"
+          style={{
+            fontFamily: "'Manrope', sans-serif",
+            fontWeight: 400,
+            fontSize: "12px",
+            lineHeight: "18px",
+            color: "#AAAAAA",
+          }}
+        >
+          — Mark Shayler
+        </p>
+
+        <div
+          className="flex flex-col gap-[20px] pt-[25px]"
+          style={{
+            fontFamily: "'Manrope', sans-serif",
+            fontWeight: 400,
+            fontSize: "12px",
+            lineHeight: "18.6px",
+            color: "#AAAAAA",
+          }}
+        >
+          <p>
+            Greed has an excellent publicist. It calls depletion “growth,” disposability “convenience,” and someone else&apos;s environmental bill “profit.”
+          </p>
+          <p>
+            We seek minds that challenge accepted answers and hands capable of building better ones.
+          </p>
+        </div>
+
+        <div className="pt-[28px]">
+          <Link
+            href="/join-wae"
+            className="inline-flex items-center justify-center gap-[10px] w-[91px] h-[36px] border border-white text-white text-[10px] font-medium leading-[10px] uppercase"
+            style={{ fontFamily: "'Manrope', sans-serif" }}
+          >
+            <span>JOIN US</span>
+            <Image
+              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+              alt="join us arrow"
+              width={10}
+              height={10}
+              className="brightness-0 invert"
+            />
+          </Link>
+        </div>
+      </section>
+
       {/* ── THE TERRITORY AHEAD ── */}
-      <section className="bg-black text-white border-t border-b border-[#FFFFFF33] py-[112px]">
+      <section className="hidden md:block bg-black text-white border-t border-b border-[#FFFFFF33] py-[112px]">
         <div className={containerClass}>
           <h3
             style={{
@@ -3377,14 +3782,14 @@ export default function Home() {
                 </div>
 
                 {/* Right Text Column */}
-                <div className="flex-1 min-w-0 pr-4">
+                <div className="flex-1 min-w-0 pr-10 md:pr-6">
                   <div className="w-fit max-w-full">
                     <h3
                       style={{
                         fontFamily: "'Inter Tight', sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
-                        fontSize: "clamp(22px, 2.22vw, 32px)",
+                        fontSize: "clamp(22px, 2.08vw, 30px)",
                         lineHeight: "105%",
                         letterSpacing: "0%",
                         verticalAlign: "middle",

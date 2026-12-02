@@ -184,6 +184,18 @@ export default function Footer() {
               <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5e07270e-f6f2-466a-0a14-316b9a397000/public" alt="YouTube" width={18} height={14} className="brightness-0 invert" />
             </Link>
           </div>
+
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
+            className="w-[41px] h-[40px] rounded-full border border-white/30 bg-[#0F0F0F]/20 flex items-center justify-center text-white cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 19V5" />
+              <path d="M5 12l7-7 7 7" />
+            </svg>
+          </button>
         </div>
 
         {/* Divider */}
