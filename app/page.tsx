@@ -1420,7 +1420,7 @@ export default function Home() {
                     }}
                   >
                     <span className="font-semibold uppercase text-white">{prod.category}</span>{" "}
-                    — <span className="lowercase">{prod.name}</span>
+                    — <span className="capitalize">{prod.name}</span>
                   </p>
                 </div>
               </div>
@@ -1607,7 +1607,7 @@ export default function Home() {
                         lineHeight: "110%",
                         letterSpacing: "0px",
                         verticalAlign: "middle",
-                        textTransform: "lowercase",
+                        textTransform: "capitalize",
                         color: "#AEAEAE",
                       }}
                     >
@@ -1909,7 +1909,7 @@ export default function Home() {
                     fontWeight: 400,
                     fontStyle: "normal",
                     fontSize: "14px",
-                    lineHeight: "100%",
+                    lineHeight: "130%",
                     letterSpacing: "0px",
                     verticalAlign: "middle",
                     color: "#AEAEAE",
@@ -1922,7 +1922,7 @@ export default function Home() {
                       fontFamily: "'Manrope', sans-serif",
                       fontWeight: 700,
                       fontSize: "14px",
-                      lineHeight: "100%",
+                      lineHeight: "130%",
                       letterSpacing: "0px",
                       verticalAlign: "middle",
                     }}
@@ -3782,7 +3782,7 @@ export default function Home() {
                 </div>
 
                 {/* Right Text Column */}
-                <div className="flex-1 min-w-0 pr-4">
+                <div className="flex-1 min-w-0 pr-10 md:pr-6">
                   <div className="w-fit max-w-full">
                     <h3
                       style={{
