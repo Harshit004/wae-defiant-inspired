@@ -6709,5 +6709,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411097&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI9u7Vj-WzmAMVAMdzAR1UNBiQEAEYASAAEgKuTPD_BwE",
     "type": "product",
     "createdAt": "2026-12-02T03:35:16.396Z"
+  },
+  "1dd628a1-c865-431c-89ad-90166293f30d": {
+    "id": "1dd628a1-c865-431c-89ad-90166293f30d",
+    "fullName": "Raj Kumar",
+    "companyName": "Jio",
+    "email": "prashantswm12@gmail.com",
+    "phone": "9352189615",
+    "city": "Up",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T05:32:48.041Z"
   }
 };
