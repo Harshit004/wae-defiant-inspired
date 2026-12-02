@@ -186,12 +186,6 @@ export const CATEGORIES: Record<string, CategoryData> = {
     ],
     "products": [
       {
-        "id": "aurela",
-        "name": "AURELLA",
-        "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public"
-      },
-      {
         "id": "yami",
         "name": "YAMI",
         "category": "free-standing",
@@ -234,6 +228,14 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "name": "EPSILON",
         "category": "free-standing",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0a374fc3-9953-42c2-6b8a-07dfc01f3400/public",
+        "hoverImage": null,
+        "displayOrder": 7
+      },
+      {
+        "id": "sigma",
+        "name": "Sigma",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public",
         "hoverImage": null,
         "displayOrder": 7
       }
@@ -2213,96 +2215,6 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "hoverImageIndex": null,
     "displayOrder": 6
   },
-  "aurela": {
-    "id": "aurela",
-    "name": "AURELLA",
-    "categoryName": "Water Dispenser & Cooler-TRUBLU",
-    "heroSubtitle": "",
-    "images": [
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d6b83a2f-b8ac-42eb-50a1-31c0e95dba00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8d6b35d7-cbaa-4a79-461a-3c29cbeded00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/af42a92a-f07f-4fdb-6c46-0e3c6d690d00/public"
-    ],
-    "featuresList": [
-      {
-        "title": "Real-Time Monitoring",
-        "description": "Stay informed with an intuitive IoT display powered by CIRCLE OF BLUE, showcasing key data and performance metrics in real-time.",
-        "isDisplayed": true
-      },
-      {
-        "title": "Robust & Durable Build",
-        "description": "Constructed with premium Stainless Steel (SS-304) and corrosion-resistant GI, ensuring food-grade safety and long-lasting durability.",
-        "isDisplayed": true
-      },
-      {
-        "title": "LED UV-C",
-        "description": "In tank LED UV-C 24X7 sterilized water",
-        "isDisplayed": true
-      },
-      {
-        "title": "Splash-Free Experience",
-        "description": "Engineered for a clean, controlled flow that minimizes spillage and water waste.",
-        "isDisplayed": false
-      },
-      {
-        "title": "Smart Drainage System",
-        "description": "Efficient drainage eliminates standing water, keeping the area clean and dry",
-        "isDisplayed": false
-      },
-      {
-        "title": "Compliance",
-        "description": "Designed to comply with ADA accessability guidelines. Ideal for schools & public utilities.",
-        "isDisplayed": false
-      }
-    ],
-    "specifications": {
-      "storageCapacity": [
-        {
-          "variant": "Aurella",
-          "hot": "4",
-          "cold": "3",
-          "ambient": "3.5"
-        }
-      ],
-      "waterTemp": {
-        "cold": "Cold: 5°C - 24° C (default 8°C)",
-        "hot": "Hot: 50°C - 80°C (default 55°C)",
-        "ambient": "Ambient"
-      },
-      "greenCertification": "nfirms to green product certification, low discharge faucets : 1.5 LPM",
-      "dripTray": "1000ml",
-      "refrigerant": "RZ 134a1/8 HP",
-      "dimensions": [
-        {
-          "variant": "Aurella",
-          "weight": "-",
-          "height": "1477",
-          "width": "516",
-          "depth": "392"
-        }
-      ],
-      "powerRequirement": "220 V/50 Hz",
-      "purificationSystem": "CTO",
-      "pointOfUseSterilization": "Germ Guardian™"
-    },
-    "status": "Live",
-    "description": "",
-    "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public",
-    "heroTagline": "Design for Strength, Purity, Hygiene & Sustainability",
-    "heroSubtext": "Sustainable Future Together",
-    "heroCtaText": "Contact Us",
-    "heroCtaLink": "/contact-us",
-    "showcaseCtaText": "Enquire Now",
-    "showcaseCtaLink": "",
-    "brochurePdf": "file:///C:/Users/WAE/Downloads/Aurella.pdf",
-    "variants": {
-      "hot": true,
-      "cold": true,
-      "ambient": true
-    },
-    "displayImageIndex": 0
-  },
   "epsilon": {
     "id": "epsilon",
     "name": "EPSILON",
@@ -3413,5 +3325,96 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "displayImageIndex": 0,
     "hoverImageIndex": null,
     "displayOrder": 4
+  },
+  "sigma": {
+    "id": "sigma",
+    "name": "Sigma",
+    "categoryName": "Water Dispenser & Cooler-TRUBLU",
+    "heroSubtitle": "",
+    "images": [
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d6b83a2f-b8ac-42eb-50a1-31c0e95dba00/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8d6b35d7-cbaa-4a79-461a-3c29cbeded00/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/af42a92a-f07f-4fdb-6c46-0e3c6d690d00/public"
+    ],
+    "featuresList": [
+      {
+        "title": "Real-Time Monitoring",
+        "description": "Stay informed with an intuitive IoT display powered by CIRCLE OF BLUE, showcasing key data and performance metrics in real-time.",
+        "isDisplayed": true
+      },
+      {
+        "title": "Robust & Durable Build",
+        "description": "Constructed with premium Stainless Steel (SS-304) and corrosion-resistant GI, ensuring food-grade safety and long-lasting durability.",
+        "isDisplayed": true
+      },
+      {
+        "title": "LED UV-C",
+        "description": "In tank LED UV-C 24X7 sterilized water",
+        "isDisplayed": true
+      },
+      {
+        "title": "Splash-Free Experience",
+        "description": "Engineered for a clean, controlled flow that minimizes spillage and water waste.",
+        "isDisplayed": false
+      },
+      {
+        "title": "Smart Drainage System",
+        "description": "Efficient drainage eliminates standing water, keeping the area clean and dry",
+        "isDisplayed": false
+      },
+      {
+        "title": "Compliance",
+        "description": "Designed to comply with ADA accessability guidelines. Ideal for schools & public utilities.",
+        "isDisplayed": false
+      }
+    ],
+    "specifications": {
+      "storageCapacity": [
+        {
+          "variant": "Aurella",
+          "hot": "4",
+          "cold": "3",
+          "ambient": "3.5"
+        }
+      ],
+      "waterTemp": {
+        "cold": "Cold: 5°C - 24° C (default 8°C)",
+        "hot": "Hot: 50°C - 80°C (default 55°C)"
+      },
+      "greenCertification": "nfirms to green product certification, low discharge faucets : 1.5 LPM",
+      "dripTray": "1000ml",
+      "refrigerant": "RZ 134a1/8 HP",
+      "dimensions": [
+        {
+          "variant": "Aurella",
+          "weight": "-",
+          "height": "1477",
+          "width": "516",
+          "depth": "392"
+        }
+      ],
+      "powerRequirement": "220 V/50 Hz",
+      "purificationSystem": "CTO",
+      "pointOfUseSterilization": "Germ Guardian™"
+    },
+    "status": "Live",
+    "description": "",
+    "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public",
+    "heroTagline": "Design for Strength, Purity, Hygiene & Sustainability",
+    "heroSubtext": "Sustainable Future Together",
+    "heroCtaText": "Contact Us",
+    "heroCtaLink": "/contact-us",
+    "showcaseCtaText": "Enquire Now",
+    "showcaseCtaLink": "",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796193059853_SIGMA.pdf",
+    "variants": {
+      "hot": true,
+      "cold": true,
+      "ambient": true
+    },
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 7
   }
 };
