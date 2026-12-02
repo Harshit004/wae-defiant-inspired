@@ -9,7 +9,7 @@ import Footer from "@/components/footer"
 import { useParams } from "next/navigation"
 import Link from "next/link"
 import { PRODUCTS } from "@/data/products"
-import { getProductUrl } from "@/lib/product-utils"
+import { getProductImageAlt, getProductUrl } from "@/lib/product-utils"
 import EnquireNowPopup from "@/components/EnquireNowPopup"
 
 // Shared container class for consistent margins and max-width using relative dimensions
@@ -19,7 +19,7 @@ const containerClass = "mx-auto w-full md:w-[85%] max-w-[1440px] px-[24px] md:px
 const HotIcon = () => (
     <img
         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/494ad209-e33f-4eeb-a538-a2d3a09c6200/public"
-        alt="Hot"
+        alt="Hot water"
         className="w-full h-full object-contain"
     />
 )
@@ -27,7 +27,7 @@ const HotIcon = () => (
 const ColdIcon = () => (
     <img
         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/691e766e-420a-4f9f-ac94-135788fcd900/public"
-        alt="Cold"
+        alt="Cold water"
         className="w-full h-full object-contain"
     />
 )
@@ -35,7 +35,7 @@ const ColdIcon = () => (
 const AmbientIcon = () => (
     <img
         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c2d10166-e1f7-48e6-2a71-5c20d8251f00/public"
-        alt="Ambient"
+        alt="Ambient water"
         className="w-full h-full object-contain"
     />
 )
@@ -248,7 +248,7 @@ function ProductDescriptionPageContent() {
                                     <div className="relative w-full h-full">
                                         <Image
                                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9042ba9b-be65-45f2-7287-06fccd284900/public"
-                                            alt="Expand button"
+                                            alt="View image full screen"
                                             fill
                                             className="object-cover h-full w-auto"
                                         />
@@ -280,7 +280,7 @@ function ProductDescriptionPageContent() {
                                 >
                                     <Image
                                         src={productImages[activeImageIndex]}
-                                        alt={`${currentProduct.name} dispenser view ${activeImageIndex + 1}`}
+                                        alt={getProductImageAlt(currentProduct.id, currentProduct.name)}
                                         fill
                                         sizes="(max-width: 1024px) 100vw, 35vw"
                                         className="object-contain pointer-events-none"
@@ -318,7 +318,7 @@ function ProductDescriptionPageContent() {
                                         <div className="relative w-full h-full">
                                             <Image
                                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9042ba9b-be65-45f2-7287-06fccd284900/public"
-                                                alt="Expand button"
+                                                alt="View image full screen"
                                                 fill
                                                 className="object-cover h-full w-auto"
                                             />
@@ -333,7 +333,7 @@ function ProductDescriptionPageContent() {
                                         >
                                             <Image
                                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/23774ae4-4474-4209-6b7d-7b25ea8db300/public"
-                                                alt="Left Arrow"
+                                                alt="Previous image"
                                                 width={35}
                                                 height={35}
                                             />
@@ -345,7 +345,7 @@ function ProductDescriptionPageContent() {
                                         >
                                             <Image
                                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d99053fd-043e-4c0b-62c4-19e360388000/public"
-                                                alt="Right Arrow"
+                                                alt="Next image"
                                                 width={35}
                                                 height={35}
                                             />
@@ -513,7 +513,7 @@ function ProductDescriptionPageContent() {
                                 <span className="w-[33px] h-[33px] flex items-center justify-center">
                                     <Image
                                         src={openAccordion === "features" ? "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/595e0004-b077-45cc-2fa8-3cd96cd2de00/public" : "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/452710c0-2114-441d-1220-296341388a00/public"}
-                                        alt={openAccordion === "features" ? "Collapse" : "Expand"}
+                                        alt={openAccordion === "features" ? "Collapse" : "Open image in larger view"}
                                         width={33}
                                         height={33}
                                     />
@@ -605,7 +605,7 @@ function ProductDescriptionPageContent() {
                                 <span className="w-[33px] h-[33px] flex items-center justify-center">
                                     <Image
                                         src={openAccordion === "specs" ? "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/595e0004-b077-45cc-2fa8-3cd96cd2de00/public" : "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/452710c0-2114-441d-1220-296341388a00/public"}
-                                        alt={openAccordion === "specs" ? "Collapse" : "Expand"}
+                                        alt={openAccordion === "specs" ? "Collapse" : "Open image in larger view"}
                                         width={33}
                                         height={33}
                                     />
@@ -1196,7 +1196,7 @@ function ProductDescriptionPageContent() {
                                     <div className="relative w-full h-full transition-transform duration-700 group-hover:scale-105">
                                         <Image
                                             src={item.images[item.displayImageIndex !== undefined ? item.displayImageIndex : 0] || item.images[0]}
-                                            alt={item.name}
+                                            alt={getProductImageAlt(item.id, item.name)}
                                             fill
                                             className="object-cover"
                                         />

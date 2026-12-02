@@ -28,7 +28,7 @@ export default function ShareArticleButton() {
     >
       <Image
         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/cefe6cc9-95e7-4e11-0008-900d4d407600/public"
-        alt="Share"
+        alt="Share this article"
         width={24}
         height={24}
         className="w-4 h-4 md:w-6 md:h-6 object-contain"

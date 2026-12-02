@@ -110,7 +110,7 @@ export default function Home() {
               {featuredPost && (
                 <Image
                   src={featuredPost.heroImage}
-                  alt={featuredPost.title}
+                  alt={featuredPost.title.replace(/\s+Tst$/i, "")}
                   fill
                   className="object-cover grayscale hover:grayscale-0 transition-all [transition-duration:800ms] hover:scale-103"
                   priority
@@ -241,7 +241,7 @@ export default function Home() {
                       <Link href={linkUrl} className="block relative aspect-[364/270] w-full overflow-hidden">
                         <Image
                           src={post.heroImage}
-                          alt={post.title}
+                          alt={post.title.replace(/\s+Tst$/i, "")}
                           fill
                           className="object-cover grayscale group-hover:grayscale-0 transition-all [transition-duration:800ms] ease-in-out"
                         />

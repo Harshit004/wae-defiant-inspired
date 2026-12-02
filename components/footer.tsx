@@ -169,19 +169,19 @@ export default function Footer() {
         <div className="mt-12 flex justify-between items-center w-full">
           <div className="flex gap-4 items-center">
             <Link href="https://in.linkedin.com/company/wae-limited">
-              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f944e769-4d53-4737-1415-e379403c6900/public" alt="LinkedIn" width={20} height={20} className="brightness-0 invert" />
+              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f944e769-4d53-4737-1415-e379403c6900/public" alt="WAE on LinkedIn" width={20} height={20} className="brightness-0 invert" />
             </Link>
             <Link href="https://www.instagram.com/wae.limited">
-              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1c0755e5-5c07-4e1c-31f7-066dde50cb00/public" alt="Instagram" width={20} height={20} className="brightness-0 invert" />
+              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1c0755e5-5c07-4e1c-31f7-066dde50cb00/public" alt="WAE on Instagram" width={20} height={20} className="brightness-0 invert" />
             </Link>
             <Link href="https://www.facebook.com/waeltd">
-              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3f100468-318f-4c5c-b006-b304966d4100/public" alt="Facebook" width={10} height={18} className="brightness-0 invert" />
+              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3f100468-318f-4c5c-b006-b304966d4100/public" alt="WAE on Facebook" width={10} height={18} className="brightness-0 invert" />
             </Link>
             <Link href="https://www.x.com/WAE_LTD">
-              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/abb4c68a-3cf5-425e-f2d9-62cb73630100/public" alt="X" width={16} height={16} className="brightness-0 invert" />
+              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/abb4c68a-3cf5-425e-f2d9-62cb73630100/public" alt="WAE on X (Twitter)" width={16} height={16} className="brightness-0 invert" />
             </Link>
             <Link href="https://www.youtube.com/@wae-limited">
-              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5e07270e-f6f2-466a-0a14-316b9a397000/public" alt="YouTube" width={18} height={14} className="brightness-0 invert" />
+              <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5e07270e-f6f2-466a-0a14-316b9a397000/public" alt="WAE on YouTube" width={18} height={14} className="brightness-0 invert" />
             </Link>
           </div>
 
@@ -257,7 +257,7 @@ export default function Footer() {
                   <Link href="https://in.linkedin.com/company/wae-limited" className="hover:opacity-80 transition-opacity">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f944e769-4d53-4737-1415-e379403c6900/public"
-                      alt="LinkedIn"
+                      alt="WAE on LinkedIn"
                       width={24}
                       height={24}
                       className="brightness-0 invert"
@@ -266,7 +266,7 @@ export default function Footer() {
                   <Link href="https://www.instagram.com/wae.limited" className="hover:opacity-80 transition-opacity">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1c0755e5-5c07-4e1c-31f7-066dde50cb00/public"
-                      alt="Instagram"
+                      alt="WAE on Instagram"
                       width={24}
                       height={24}
                       className="brightness-0 invert"
@@ -275,7 +275,7 @@ export default function Footer() {
                   <Link href="https://www.facebook.com/waeltd" className="hover:opacity-80 transition-opacity">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3f100468-318f-4c5c-b006-b304966d4100/public"
-                      alt="Facebook"
+                      alt="WAE on Facebook"
                       width={11.5}
                       height={18.5}
                       className="brightness-0 invert"
@@ -284,7 +284,7 @@ export default function Footer() {
                   <Link href="https://www.x.com/WAE_LTD" className="hover:opacity-80 transition-opacity">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/abb4c68a-3cf5-425e-f2d9-62cb73630100/public"
-                      alt="X"
+                      alt="WAE on X (Twitter)"
                       width={18}
                       height={18}
                       className="brightness-0 invert"
@@ -293,7 +293,7 @@ export default function Footer() {
                   <Link href="https://www.youtube.com/@wae-limited" className="hover:opacity-80 transition-opacity">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5e07270e-f6f2-466a-0a14-316b9a397000/public"
-                      alt="YouTube"
+                      alt="WAE on YouTube"
                       width={20}
                       height={16}
                       className="brightness-0 invert"

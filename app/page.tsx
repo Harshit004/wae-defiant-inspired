@@ -1253,7 +1253,7 @@ export default function Home() {
                             <div className="relative inline-block w-4 h-4">
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt={`${pillar.title} icon`}
+                                alt=""
                                 width={16}
                                 height={16}
                                 className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1266,7 +1266,7 @@ export default function Home() {
                               >
                                 <Image
                                   src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                                  alt={`${pillar.title} icon hover`}
+                                  alt=""
                                   width={16}
                                   height={16}
                                   className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1337,7 +1337,7 @@ export default function Home() {
                       <div className="relative inline-block w-3.5 h-3.5">
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                          alt="icon default"
+                          alt=""
                           width={14}
                           height={14}
                           className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1506,7 +1506,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1519,7 +1519,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1714,7 +1714,7 @@ export default function Home() {
                     <div className="relative inline-block w-3.5 h-3.5">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         width={14}
                         height={14}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1874,7 +1874,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1887,7 +1887,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2163,7 +2163,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2176,7 +2176,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2450,7 +2450,7 @@ export default function Home() {
                     <div className="relative inline-block w-3.5 h-3.5">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         width={14}
                         height={14}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2476,7 +2476,7 @@ export default function Home() {
         {/* Background SVG with gradient mask for smooth blending */}
         <img
           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/374f4710-d942-4059-e39c-b5fc24283700/public"
-          alt="Impact Background"
+          alt=""
           className="absolute md:top-0 top-1/2 md:right-0 -right-[12.72vw] md:translate-y-0 -translate-y-1/2 md:h-full h-[104.97vw] w-auto opacity-70 object-cover object-right pointer-events-none select-none z-0"
           style={{
             WebkitMaskImage: "linear-gradient(to right, transparent, black 15%)",
@@ -2536,7 +2536,7 @@ export default function Home() {
                       <div className="relative inline-block w-4 h-4">
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                          alt="icon default"
+                          alt=""
                           width={16}
                           height={16}
                           className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2549,7 +2549,7 @@ export default function Home() {
                         >
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt="icon hover"
+                            alt=""
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2665,7 +2665,7 @@ export default function Home() {
                     <div className="relative inline-block w-3.5 h-3.5">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         width={14}
                         height={14}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2793,7 +2793,7 @@ export default function Home() {
                     <div className="relative inline-block w-4 h-4 ml-2">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         width={16}
                         height={16}
                         className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -2806,7 +2806,7 @@ export default function Home() {
                       >
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt="icon hover"
+                          alt=""
                           width={16}
                           height={16}
                           className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -2842,7 +2842,7 @@ export default function Home() {
                         {blog.heroImage ? (
                           <Image
                             src={blog.heroImage}
-                            alt={blog.title}
+                            alt={blog.title.replace(/\s+Tst$/i, "")}
                             fill
                             className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                           />
@@ -2966,7 +2966,7 @@ export default function Home() {
                           {blog.heroImage ? (
                             <Image
                               src={blog.heroImage}
-                              alt={blog.title}
+                              alt={blog.title.replace(/\s+Tst$/i, "")}
                               fill
                               className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                             />
@@ -3081,7 +3081,7 @@ export default function Home() {
                     <div className="relative inline-block w-4 h-4">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         width={16}
                         height={16}
                         className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -3094,7 +3094,7 @@ export default function Home() {
                       >
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt="icon hover"
+                          alt=""
                           width={16}
                           height={16}
                           className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -3289,7 +3289,7 @@ export default function Home() {
                   <div className="relative w-3.5 h-3.5 flex-shrink-0">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt="arrow"
+                      alt=""
                       width={14}
                       height={14}
                       className="brightness-0 invert"
@@ -3424,7 +3424,7 @@ export default function Home() {
             <span>JOIN US</span>
             <Image
               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-              alt="join us arrow"
+              alt=""
               width={10}
               height={10}
               className="brightness-0 invert"
@@ -3484,7 +3484,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -3497,7 +3497,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}

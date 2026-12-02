@@ -321,7 +321,7 @@ export default function Home() {
         <div className="absolute inset-0 w-full h-full z-[1] pointer-events-none">
           <Image
             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/08bdc7d2-46d9-4096-5660-2e4400b2fa00/public"
-            alt="Black Overlay"
+            alt=""
             fill
             className="object-cover"
             priority
@@ -479,7 +479,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public" // White default
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                           />
@@ -491,7 +491,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public" // Black hover
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                             />
@@ -531,7 +531,7 @@ export default function Home() {
                           <div className="relative inline-block w-4 h-4">
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon default"
+                              alt=""
                               width={16}
                               height={16}
                             />
@@ -543,7 +543,7 @@ export default function Home() {
                             >
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt="icon hover"
+                                alt=""
                                 width={16}
                                 height={16}
                               />
@@ -579,7 +579,7 @@ export default function Home() {
                           <div className="relative inline-block w-4 h-4">
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon default"
+                              alt=""
                               width={16}
                               height={16}
                             />
@@ -591,7 +591,7 @@ export default function Home() {
                             >
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt="icon hover"
+                                alt=""
                                 width={16}
                                 height={16}
                               />
@@ -632,7 +632,7 @@ export default function Home() {
                           <div className="relative inline-block w-4 h-4">
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt="icon default"
+                              alt=""
                               width={16}
                               height={16}
                             />
@@ -644,7 +644,7 @@ export default function Home() {
                             >
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt="icon hover"
+                                alt=""
                                 width={16}
                                 height={16}
                               />
@@ -699,7 +699,7 @@ export default function Home() {
                       <div className="relative inline-block w-4 h-4" style={{ opacity: 0.2 }}>
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt="arrow icon"
+                          alt=""
                           width={16}
                           height={16}
                         />
@@ -737,7 +737,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt="icon default"
+                            alt=""
                             width={16}
                             height={16}
                           />
@@ -749,7 +749,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                              alt="icon hover"
+                              alt=""
                               width={16}
                               height={16}
                             />

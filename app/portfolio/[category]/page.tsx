@@ -3,28 +3,28 @@ import ProductListingClient from "./ClientPage"
 
 const productSEO = {
     bluwae: {
-        title: "BLUWAE Advanced Hydration & Water Station Solutions",
-        description: "Designed for discerning workplaces, BLUWAE water stations unite intelligent purification, premium design, and responsible hydration.",
+        title: "Commercial Water Purifier for Offices | BLUWAE by WAE",
+        description: "Find a commercial water purifier for your office, school or hotel. BLUWAE brings RO purification and drinking water stations together for everyday use.",
         keywords: "Hydration & Drinking water solutions, BLUWAE water stations & Purification"
     },
     trublu: {
-        title: "TRUBLU Advanced Water Coolers & Premium Dispensers",
-        description: "Crafted for modern workplaces, TRUBLU combines intelligent cooling, clean water access, and sophisticated design in one seamless solution.",
+        title: "Water Dispenser for Office & Workplaces | TRUBLU by WAE",
+        description: "Find the right water dispenser for your office. TRUBLU offers hot and cold water dispensers, including countertop and filtered options for your workplace.",
         keywords: "Water Cooler & Premium Dispenser"
     },
     zvr: {
-        title: "ZVR Bottle Filling Stations & Water Fountain Solutions",
-        description: "Support sustainable hydration with ZVR bottle filling stations and drinking fountains that reduce plastic waste and enhance user experience.",
+        title: "Drinking Water Fountain for Schools & Offices | ZVR",
+        description: "Give people a place to drink and refill at school, at work or in shared spaces. ZVR drinking water fountains offer a practical solution for your premises.",
         keywords: "Drinking water fountain , Bottle filling station "
     },
     watermatic: {
-        title: "WaterMatic Intelligent Drinking Water Faucets & Systems",
-        description: "Experience elegant hydration with WaterMatic smart faucets featuring touchless operation, superior hygiene, and sustainable performance.",
+        title: "Drinking Water Taps & Sensor Taps | WATERMATIC by WAE",
+        description: "Make drinking water easier to access with WATERMATIC. Find a drinking water tap or sensor water tap for your office, with touchless options in the range.",
         keywords: "Touchless Operation, Smart Faucets"
     },
     "glass-bottling": {
-        title: "Glass Bottling Plants & Sustainable Hydration | WAE",
-        description: "Compact modular glass bottling plants enabling sustainable premium in-house bottled water production for hospitality, corporate, and luxury environments.",
+        title: "Glass Bottling Plants for Hotels & Hospitality | WAE",
+        description: "Serve water in reusable glass bottles with a WAE glass bottling plant. Find in-house washing, filling and sealing systems for hotels and hospitality venues.",
         keywords: "Glass bottling plant, In-House Glass Bottling, Sustainable Hydration"
     },
     pus: {

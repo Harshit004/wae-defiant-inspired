@@ -362,7 +362,7 @@ export default function TheActivistCoPage() {
                 >
                   The Three Pillars of<br />Blue Innovation
                 </h2>
-                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/48b42c14-6d59-40b5-b839-2689e3f4a900/public" alt="Arrow" width={30} height={30} className="mt-2" />
+                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/48b42c14-6d59-40b5-b839-2689e3f4a900/public" alt="" width={30} height={30} className="mt-2" />
               </div>
               <div style={{ height: "clamp(30px, 4.16vw, 120px)" }} />
               <p
@@ -463,7 +463,7 @@ export default function TheActivistCoPage() {
                 <div className="w-[27px] h-[27px] relative">
                   <Image
                     src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/48b42c14-6d59-40b5-b839-2689e3f4a900/public"
-                    alt="Arrow"
+                    alt=""
                     width={27}
                     height={27}
                     className="w-[27px] h-[27px] object-contain"

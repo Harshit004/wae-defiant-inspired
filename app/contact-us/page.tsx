@@ -589,7 +589,7 @@ function CityCard({ city }: { city: typeof officeLocations[0] }) {
       >
         <Image
           src={city.image}
-          alt={city.city}
+          alt={`WAE office in ${city.city}`}
           fill
           className={`object-cover city-img-${city.city.replace(/\s+/g, '-')}`}
         />

@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "Contact WAE | Connect With Our Team",
-  description: "Contact WAE to explore sustainable hydration solutions, discuss your project, request support, or get expert guidance from our team.",
+  title: "Contact WAE | Water Solutions & Product Enquiries | WAE",
+  description: "Have a question about drinking water stations, dispensers, faucets or glass bottling systems? Contact WAE to discuss your requirements. Find out more.",
   alternates: {
     canonical: "/contact-us",
   },

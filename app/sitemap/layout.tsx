@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "WAE Sitemap | Explore Our Website",
-  description: "Use the WAE sitemap to quickly find information about our portfolio, sustainability, responsibility, news, careers, policies, and contact details.",
+  title: "Website Sitemap | WAE | Products & Solutions | WAE",
+  description: "Find the main sections of the WAE website, including company information, water solutions, insights, careers and policies. For modern workplaces Learn more.",
   alternates: {
     canonical: "/sitemap",
   },

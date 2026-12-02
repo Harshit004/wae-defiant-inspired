@@ -8,11 +8,26 @@ import Footer from "@/components/footer";
 const containerClass = "w-full px-[24px] md:px-[7.5vw]";
 
 const carouselImages = [
-  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1da0531d-01d8-4af1-d0ab-6eeded2b7300/public",
-  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2560dacd-a093-47d1-c9e5-0d20a7f69700/public",
-  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47734f9f-4913-4005-2d65-49f93623fd00/public",
-  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b40091a8-28de-4027-03bc-9e843cea7b00/public",
-  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d1c02612-1e99-4b45-0b2b-8f7c7d355000/public"
+  {
+    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1da0531d-01d8-4af1-d0ab-6eeded2b7300/public",
+    alt: "WAE team members playing carrom together in the office"
+  },
+  {
+    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2560dacd-a093-47d1-c9e5-0d20a7f69700/public",
+    alt: "WAE team members celebrating Holi in front of a WAE banner"
+  },
+  {
+    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/47734f9f-4913-4005-2d65-49f93623fd00/public",
+    alt: "Two WAE team members playing chess at an office conference table"
+  },
+  {
+    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b40091a8-28de-4027-03bc-9e843cea7b00/public",
+    alt: "WAE team members smiling together at an evening team gathering"
+  },
+  {
+    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d1c02612-1e99-4b45-0b2b-8f7c7d355000/public",
+    alt: "WAE team members celebrating Holi around colorful Holi cutout letters"
+  }
 ];
 
 export default function LifeAtWAEPage() {
@@ -75,7 +90,7 @@ export default function LifeAtWAEPage() {
           </h1>
 
           <div className="w-full aspect-[1225/444] relative mb-[24px] md:mb-[53px]">
-            <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/35d5d6fe-e947-418a-bd85-744314771100/public" alt="Life at WAE" fill className="object-cover" />
+            <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/35d5d6fe-e947-418a-bd85-744314771100/public" alt="Three road cyclists riding along a curved sunlit road" fill className="object-cover" />
           </div>
 
           <div className="flex justify-start md:justify-end">
@@ -108,7 +123,7 @@ export default function LifeAtWAEPage() {
             <div className="flex flex-col lg:flex-row justify-between items-start gap-[28px] md:gap-[40px]">
               {/* Left Image */}
               <div className="relative w-full lg:w-[606px] aspect-[606/349] flex-shrink-0">
-                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1fd9ea94-0f8b-4009-ea7c-9ba8a32fd400/public" alt="Where Talent Begins" fill className="object-cover" />
+                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1fd9ea94-0f8b-4009-ea7c-9ba8a32fd400/public" alt="Woman in a blue turtleneck adjusting sunglasses amidst a monochrome crowd" fill className="object-cover" />
               </div>
 
               {/* Right Content */}
@@ -168,14 +183,14 @@ export default function LifeAtWAEPage() {
                 style={{ width: 'max(24px, 7.5vw)' }}
               />
 
-              {carouselImages.map((src, i) => (
+              {carouselImages.map((img, i) => (
                 <div
                   key={i}
                   className={`w-[70vw] sm:w-[320px] md:w-[432px] aspect-[432/412] relative flex-shrink-0 ${
                     i !== carouselImages.length - 1 ? 'mr-[16px] md:mr-[51px]' : ''
                   }`}
                 >
-                  <Image src={src} alt={`Happy face ${i + 1}`} fill className="object-cover" />
+                  <Image src={img.src} alt={img.alt} fill className="object-cover" />
                 </div>
               ))}
 
@@ -231,12 +246,21 @@ export default function LifeAtWAEPage() {
               </p>
               <div className="w-full mt-0 md:mt-[41px] flex items-center justify-start gap-[16px] md:justify-between md:gap-0">
                 {[
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public"
-                ].map((src, idx) => (
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
+                    alt: "Great Place To Work Certified 2023-24 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
+                    alt: "Great Place To Work Certified 2024 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public",
+                    alt: "Great Place To Work Certified 2025-26 India badge"
+                  }
+                ].map((badge, idx) => (
                   <div key={idx} className="relative w-[72px] md:w-[5.9vw] aspect-[85/154]">
-                    <Image src={src} alt="Great Place to Work Badge" fill className="object-contain" />
+                    <Image src={badge.src} alt={badge.alt} fill className="object-contain" />
                   </div>
                 ))}
               </div>

@@ -12,6 +12,7 @@ import ContactSectionDark from "@/components/contact-section-dark"
 import Header from "@/components/header"
 import { useParams } from "next/navigation"
 import { CATEGORIES } from "@/data/products"
+import { getProductImageAlt } from "@/lib/product-utils"
 
 // Shared container class for consistent margins and max-width
 const containerClass = "mx-auto w-full max-w-[1440px] px-[7.5vw]"
@@ -307,14 +308,14 @@ function ProductListingContent() {
                                                     >
                                                         <Image
                                                             src={product.image}
-                                                            alt={product.name}
+                                                            alt={getProductImageAlt(product.id, product.name)}
                                                             fill
                                                             className={`object-cover transition-all duration-700 ease-in-out ${product.hoverImage ? 'group-hover:opacity-0' : 'group-hover:scale-110'}`}
                                                         />
                                                         {product.hoverImage && (
                                                             <Image
                                                                 src={product.hoverImage}
-                                                                alt={`${product.name} hover`}
+                                                                alt=""
                                                                 fill
                                                                 className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out"
                                                             />

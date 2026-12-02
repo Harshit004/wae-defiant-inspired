@@ -51,6 +51,29 @@ export async function generateStaticParams() {
   }))
 }
 
+const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
+  "climate-change-water": {
+    title: "Climate Change Water | Insights & Articles | WAE | WAE India",
+    description: "The water implications of climate change are already part of the business conversation. Read WAE’s analysis and the wider implications. Find out more.",
+  },
+  "policy": {
+    title: "Policy | Insights & Articles | WAE | WAE Water Solutions",
+    description: "A closer look at the forces shaping water and sustainability. Read WAE’s perspective on policy and what it means for the future. In practice Learn more.",
+  },
+  "water-conservation": {
+    title: "Water Conservation | Insights & Articles | WAE | WAE India",
+    description: "Water systems face competing pressures from demand, quality and climate. Read WAE’s perspective on water conservation and what it means for the future.",
+  },
+  "industry-impact-and-solutions": {
+    title: "Industry Impact and Solutions | Insights & Articles | WAE",
+    description: "Water security is becoming an operational issue for industries. Read WAE’s perspective on industry impact and solutions and what it means for the future.",
+  },
+  "technology": {
+    title: "Technology | Insights & Articles | WAE | WAE India",
+    description: "A closer look at the forces shaping water and sustainability. Read WAE’s perspective on technology and what it means for the future. Explore the range.",
+  },
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params
   const cat = CATEGORY_MAP[category]
@@ -63,24 +86,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `https://www.waecorp.com/perspectives/${cat.slug}`
+  const seo = CATEGORY_SEO[cat.slug]
+  const title = seo?.title || `${cat.name} Perspectives | WAE Insights`
+  const description = seo?.description || `Explore research, insights, and stories on ${cat.name} from WAE Corporation.`
 
   return {
-    title: `${cat.name} Perspectives | WAE Insights`,
-    description: `Explore research, insights, and stories on ${cat.name} from WAE Corporation.`,
+    title,
+    description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${cat.name} Perspectives | WAE Insights`,
-      description: `Explore research, insights, and stories on ${cat.name} from WAE Corporation.`,
+      title,
+      description,
       url: canonicalUrl,
       siteName: "WAE Corp",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${cat.name} Perspectives | WAE Insights`,
-      description: `Explore research, insights, and stories on ${cat.name} from WAE Corporation.`,
+      title,
+      description,
     },
   }
 }
@@ -162,7 +188,7 @@ export default async function CategoryPage({ params }: PageProps) {
                 <Link href={featuredLinkUrl} className="block w-full h-full relative">
                   <Image
                     src={featuredPost.heroImage}
-                    alt={featuredPost.title}
+                    alt={featuredPost.title.replace(/\s+Tst$/i, "")}
                     fill
                     className="object-cover grayscale hover:grayscale-0 transition-all [transition-duration:800ms] hover:scale-103"
                     priority
@@ -279,7 +305,7 @@ export default async function CategoryPage({ params }: PageProps) {
                         >
                           <Image
                             src={post.heroImage}
-                            alt={post.title}
+                            alt={post.title.replace(/\s+Tst$/i, "")}
                             fill
                             className="object-cover grayscale group-hover:grayscale-0 transition-all [transition-duration:800ms] ease-in-out"
                           />

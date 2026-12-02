@@ -4,123 +4,123 @@ import { PRODUCTS } from "@/data/products"
 
 const productSEO = {
     "var": {
-        title: "VAR Series | Premium Drinking Water Station Solutions",
-        description: "Advanced drinking water station with smart purification, LED sterilization, and sustainable hydration for workplaces and businesses.",
+        title: "VAR Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore VAR from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Sterilization and sustainable solution"
     },
     "enki": {
-        title: "ENKI | Smart Commercial Hydration Station Solutions",
-        description: "Engineered for modern environments, ENKI delivers advanced purification and premium hydration with enduring performance.",
+        title: "ENKI Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore ENKI from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Advance purification and premium hydration"
     },
     "pos": {
-        title: "POS | Advanced Water Purification for Modern Spaces",
-        description: "Combining intelligent purification with durable stainless steel construction, POS delivers premium hydration solutions.",
+        title: "POS Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore POS from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Premium Hydration Solution"
     },
     "rom": {
-        title: "ROM Series | Engineered for Pure Water Experience",
-        description: "Combining premium craftsmanship with intelligent sterilization, the ROM Series delivers reliable hydration with lasting performance.",
+        title: "ROM Grande Drinking Water Station | WAE | WAE India",
+        description: "Explore ROM Grande from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Hydration and purification"
     },
     "reva": {
-        title: "REVA | Where Pure Water Meets Timeless Design",
-        description: "Crafted for modern spaces, REVA combines intelligent purification, advanced hygiene, and enduring performance.",
+        title: "REVA Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore REVA from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Advance hygiene and enduring performancve"
     },
     "assistflow": {
-        title: "ASSISTFLOW | Intelligent Hydration Without Compromise",
-        description: "From advanced sterilization to enduring construction, ASSISTFLOW ensures a smooth and trusted water experience.",
+        title: "ASSISTFLOW Drinking Water Station | WAE | WAE India",
+        description: "Explore ASSISTFLOW from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Intelligent Hydration, ASSISTFLOW"
     },
     "venus": {
-        title: "VENUS | Flagship Hydration Engineered for Tomorrow",
-        description: "Designed for modern environments, VENUS combines intelligent purification, real-time insights, and sustainable performance.",
+        title: "VENUS Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore VENUS from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Intelligent purifivcation, Sustainable performance"
     },
     "gsp": {
-        title: "GRAND SLAM PRO | Touchless Hydration Redefined",
-        description: "Experience seamless hydration with sensor-based dispensing and premium protection built for modern workplaces.",
+        title: "GSP Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore GSP from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Premium Protection for modern Places"
     },
     "var c.t": {
-        title: "VAR Series Countertop Station | Refined Water Purity",
-        description: "A premium countertop drinking water station with smart purification and hygienic hydration for modern workplaces.",
+        title: "VAR CT Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore VAR CT from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "smart purification and hygenic hydration"
     },
     "enki c.t": {
-        title: "ENKI | Premium Countertop Drinking Water Station",
-        description: "Thoughtfully engineered for modern spaces, ENKI is a countertop hydration solution with intelligent purification.",
+        title: "ENKI CT Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore ENKI CT from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Countertop Drinking Water Station"
     },
     "rom c.t": {
-        title: "ROM Series | Precision Countertop Water Station",
-        description: "Crafted for enduring performance, the ROM Series is a countertop hydration system with advanced purification.",
+        title: "ROM CT Drinking Water Station | WAE | WAE Water Solutions",
+        description: "Explore ROM CT from the BLUWAE range of commercial drinking water stations. Discover the product design, technical details and options for your premises.",
         keywords: "Countertop Water Station"
     },
     "alfa": {
-        title: "TRUBLU ALFA | Smart Commercial Water Dispenser",
-        description: "Featuring touchless dispensing and premium metal construction, TRUBLU ALFA delivers hygienic hydration with advanced cooling.",
+        title: "ALFA Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the ALFA water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "Hygenic , Hydration with advance cooling"
     },
     "alfa c.t": {
-        title: "ALFA | Smart Countertop Water Dispenser",
-        description: "A premium water cooler with dispenser featuring touchless operation and advanced cooling for modern workplaces.",
+        title: "ALFA CT Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the ALFA CT water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "Water Cooler with Dispenser, For Modern WEorkplaces"
     },
     "aenon": {
-        title: "AENON | Heavy-Duty Smart Water Dispenser",
-        description: "Premium water cooler with dispenser offering advanced cooling, touchless hygiene, and high-capacity hydration.",
+        title: "AENON Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the AENON water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "Touchless, Hygience and High Capacity Hudration"
     },
     "yami": {
-        title: "YAMI | Enhanced Hydration for Modern Spaces",
-        description: "Premium water cooler with dispenser featuring advanced cooling, water enrichment options, and intelligent hydration.",
+        title: "YAMI Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the YAMI water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "water cooler with dispenser, Enrichment Option"
     },
     "aurela": {
-        title: "AURELA | Premium Smart Water Dispenser",
-        description: "A premium water dispenser engineered with IoT intelligence, hygienic cooling, and enduring craftsmanship.",
+        title: "AURELLA Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the AURELLA water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "Water Dispenser, IoT Engineered, Cooling with dispenseing"
     },
     "lagoon": {
-        title: "LAGOON | Sustainable Water Cooler Solutions",
-        description: "Premium water cooler with dispenser featuring multi-stage filtration and reliable hydration for modern spaces.",
+        title: "LAGOON Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the LAGOON water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "Sustainable Water Cooler Solutions"
     },
     "epsilon": {
-        title: "EPSILON | Advanced Commercial Water Cooler",
-        description: "High-capacity water cooler with dispenser featuring UV and RO purification, IoT monitoring, and touchless hydration.",
+        title: "EPSILON Office Water Dispenser | WAE | WAE Water Solutions",
+        description: "Explore the EPSILON water dispenser from TRUBLU by WAE. Review design, specifications and available configurations to assess its suitability for your workspace.",
         keywords: "RO, Purification, Touchless Hydration"
     },
     "plusultra": {
-        title: "PLUSULTRA | Stainless Steel Bottle Filling Station",
-        description: "An ADA-compliant drinking water fountain with bottle filler engineered for schools and public utilities.",
+        title: "PLUS ULTRA Drinking Water Fountain | WAE | WAE India",
+        description: "Discover PLUS ULTRA from the ZVR drinking water fountain range. Explore the model, technical specifications and installation requirements for your premises.",
         keywords: "Drinking water fountain with bottle filler"
     },
     "nt01": {
-        title: "ZVR NT01 Series | Advanced Public Hydration Solution",
-        description: "Heavy-duty bottle filling station with hygienic dispensing and stainless steel construction for modern public environments.",
+        title: "NT01 Drinking Water Fountain | WAE | WAE Water Solutions",
+        description: "Discover the NT01 drinking water fountain from the ZVR collection. See model details, available configurations and practical considerations for your premises.",
         keywords: "Bottle filling station for modern public environments"
     },
     "aquallence": {
-        title: "AQUALLENCE | Premium Wall-Mount Water Station",
-        description: "Luxury wall-mount hydration station with IoT monitoring, UV-C sterilization, and hot, cold, ambient, and sparkling water.",
+        title: "AQUALLENCE Drinking Water Fountain | WAE | WAE India",
+        description: "Meet AQUALLENCE, a drinking water fountain in the ZVR collection by WAE. For teams and facilities Explore the available options and find a suitable fit.",
         keywords: "Wall Mount Station, Cold, hot, Ambient"
     },
     "mosses": {
-        title: "WATERMATIC MOSES | Premium Smart Water Faucet",
-        description: "Premium smart water faucet with hot, cold, ambient and sparkling options for workplaces, hospitality and modern spaces.",
+        title: "MOSES Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the MOSES drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "Drinking water taps for modern workplaces"
     },
     "touch": {
-        title: "TOUCH | Refined Water Dispensing",
-        description: "Smart water faucet designed for offices, hotels and restaurants with hygienic dispensing and sparkling water options.",
+        title: "TOUCH Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the TOUCH drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "Hygenic Dispensing , Hotels, Restaurants"
     },
     "piper": {
-        title: "PIPER | Elegant Smart Water Faucet",
-        description: "Smart water faucet for offices, hotels and restaurants with UV-C protection and sustainable stainless steel construction.",
+        title: "PIPER Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the PIPER drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "Smart Water Faucet with sustainable stainless steel"
     },
     "trx. tl": {
@@ -129,13 +129,13 @@ const productSEO = {
         keywords: "Commercial drinking water Faucets"
     },
     "hkn": {
-        title: "HKN | Precision Refined Hydration",
-        description: "A premium commercial water faucet delivering hygienic dual dispensing and long-lasting performance.",
+        title: "HKN Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the HKN drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "Stainless Steel Construction For Offices"
     },
     "led uv.c": {
-        title: "LED UV-C | Advanced Water Dispensing",
-        description: "A premium water dispensing system with UV-C protection and sustainable design for modern commercial spaces.",
+        title: "LED UV-C Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the LED UV-C drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "Premium Water Dispensing with UV-C Protection"
     },
     "prism": {
@@ -154,28 +154,28 @@ const productSEO = {
         keywords: "Advanced water Treatment, Industrial RO Plant"
     },
     "primus": {
-        title: "PRIMUS™ Premium In-House Glass Bottling Plant",
-        description: "PRIMUS™ is a fully automatic In-House Glass Bottling Plant engineered for luxury hotels and resorts, delivering branded hydration, sustainable bottling solutions, and complete control over guest experience.",
+        title: "PRIMUS Glass Bottling System | WAE | WAE Water Solutions",
+        description: "Explore the PRIMUS glass bottling system by WAE. Review its design, available specifications and potential use in an on-site reusable bottle service. Learn how.",
         keywords: "Sustainable Bottling Solution, Premium Glass Bottling Plants"
     },
     "aquarius": {
-        title: "AQUARIUS™ Luxury In-House Water Bottling Plant",
-        description: "Crafted for discerning hospitality brands, AQUARIUS™ is a Premium Water Bottling Plant that enables hotels and resorts to create branded, fully traceable glass bottles through intelligent and sustainable in-house production.",
+        title: "AQUARIUS Series Glass Bottling System | WAE | WAE India",
+        description: "Explore the AQUARIUS Series glass bottling system by WAE. Review its design, available specifications and potential use in an on-site reusable bottle service.",
         keywords: "Premium Glass Bottling Plant, Sustainable In House Production"
     },
     "quantm": {
-        title: "QuantM™ | Compact Premium Glass Bottling Plant",
-        description: "QuantM™ is a compact Glass Bottling Plant designed for boutique hotels, luxury resorts, and cloud kitchens. This premium In-House Glass Bottling Plant delivers efficient rinsing, filling, and capping.",
+        title: "QUANTM Glass Bottling System | WAE | WAE Water Solutions",
+        description: "Explore the QUANTM glass bottling system by WAE. Review its design, available specifications and potential use in an on-site reusable bottle service. Learn how.",
         keywords: "In House Glass Bottling Plant, Automatic Glass Bottling Plant"
     },
     "spuilmeister": {
-        title: "SpülMeister™ | Advanced Bottle Washing System for Hospitality",
-        description: "Built for hospitality and engineered for perfection, SpülMeister™ is a high-performance bottle washing system delivering scalable, hygienic, and precision cleaning for premium bottle operations.",
+        title: "SPÜLMEISTER Glass Bottling System | WAE | WAE India",
+        description: "Explore the SPÜLMEISTER glass bottling system by WAE. Review its design, available specifications and potential use in an on-site reusable bottle service.",
         keywords: "Moduler Bottle Cleaning Soluition, Satinless Steel Bottle Washer"
     },
     "subwasser": {
-        title: "MEISTERSTÜCK SÜẞWASSER MINI™ | Luxury Hospitality Water Station",
-        description: "Architecturally refined and engineered for performance, MEISTERSTÜCK SÜẞWASSER MINI™ combines dual-output dispensing, intelligent display, ambient lighting, and point-of-dispense purity.",
+        title: "SÜẞWASSER Glass Bottling System | WAE | WAE Water Solutions",
+        description: "Explore the SÜẞWASSER glass bottling system by WAE. Review its design, available specifications and potential use in an on-site reusable bottle service.",
         keywords: "Smart Water Station, Floor Standing Water Station"
     },
     "aquasmith": {
@@ -184,8 +184,8 @@ const productSEO = {
         keywords: "Atmospheric water generator, Waterv From Air System,Smart Water Technology"
     },
     "indus": {
-        title: "INDUS | ADA-Compliant Smart Commercial Water Faucet",
-        description: "Engineered for accessibility and high-traffic spaces, INDUS is an ADA-compliant commercial drinking water faucet with advanced IR sensors and real-time OLED display.",
+        title: "INDUS Drinking Water Tap | WAE | WAE Water Solutions",
+        description: "Explore the INDUS drinking water tap from WATERMATIC by WAE. Check the product design, technical details and installation considerations for your workplace.",
         keywords: "ADA Compliant Water Faucet, Smart Drinking Water Faucet, Touchless Water Tap, INDUS"
     }
 }
@@ -207,6 +207,7 @@ const slugAliases: Record<string, string> = {
     "var-series": "var",
     "alfa-100": "alfa",
     "aquarius-series": "aquarius",
+    "aurella": "aurela",
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string; product: string }> }): Promise<Metadata> {

@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "WAE Terms of Use | Website Terms & Conditions",
-  description: "Read WAE’s Terms of Use covering website access, permitted activities, user responsibilities, intellectual property, and legal conditions.",
+  title: "Terms of Use | WAE | Information & Resources | WAE",
+  description: "Review the terms of use for the WAE website, including access, permitted use, intellectual property and user responsibilities. In practice Learn more.",
   alternates: {
     canonical: "/terms-of-use",
   },

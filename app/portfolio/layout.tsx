@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "Portfolio | Purpose-Led Products & Solutions",
-  description: "From plastic-free hydration systems to water reuse solutions, explore WAE's portfolio built for sustainability and lasting impact.",
+  title: "Drinking Water Systems & Commercial Solutions | WAE",
+  description: "Browse the WAE portfolio, from commercial RO water stations and office dispensers to drinking fountains, smart taps and glass bottling plants. Learn more.",
   keywords: "Water Reuse Solutions, Plastic Free Hydration,",
   alternates: {
     canonical: "/portfolio",

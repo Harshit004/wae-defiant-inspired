@@ -137,15 +137,15 @@ export default function Home() {
   const [isDragging, setIsDragging] = useState(false);
 
   const brandLogos = [
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3f2f7aee-3341-40f0-83b0-9929fed77700/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/e2da048e-651a-463e-2689-58d8418b7700/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/acad2e03-7926-494c-2661-e2ad69e80700/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/84053b5e-b615-468f-2117-8b76f26e1d00/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9436a14a-faf2-4320-7f65-6f5684bfb600/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76665ccd-981b-4323-13f3-aae079a46500/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d183040a-3d81-43a8-09ff-31cd03319f00/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d9eb2793-e98a-45d8-1c96-a3d3985c3c00/public",
-    "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2c5a5b3a-4e77-43fb-3735-3e9446a9a500/public"
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3f2f7aee-3341-40f0-83b0-9929fed77700/public", alt: "Microsoft logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/e2da048e-651a-463e-2689-58d8418b7700/public", alt: "Ericsson logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/acad2e03-7926-494c-2661-e2ad69e80700/public", alt: "Citibank logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/84053b5e-b615-468f-2117-8b76f26e1d00/public", alt: "Amazon logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/9436a14a-faf2-4320-7f65-6f5684bfb600/public", alt: "Samsung logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76665ccd-981b-4323-13f3-aae079a46500/public", alt: "Adani logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d183040a-3d81-43a8-09ff-31cd03319f00/public", alt: "Walmart logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d9eb2793-e98a-45d8-1c96-a3d3985c3c00/public", alt: "Netflix logo" },
+    { src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2c5a5b3a-4e77-43fb-3735-3e9446a9a500/public", alt: "Morgan Stanley logo" }
   ];
 
   const volumes = [
@@ -314,8 +314,8 @@ export default function Home() {
                 {[...brandLogos, ...brandLogos, ...brandLogos].map((logo, index) => (
                   <div key={index} className="flex-shrink-0 flex items-center justify-center w-[60px] md:w-[120px]">
                     <Image
-                      src={logo}
-                      alt={`Brand Logo`}
+                      src={logo.src}
+                      alt={logo.alt}
                       height={45}
                       width={120}
                       className="h-[18px] max-h-[18px] md:h-auto md:max-h-[45px] w-auto max-w-full grayscale brightness-0 invert object-contain"
@@ -403,7 +403,7 @@ export default function Home() {
             <div className="w-full md:w-[34.02vw] shrink-0 mb-[40px] md:mb-0">
               <img
                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/697673e1-ba24-4763-4a6f-f2f4fadbda00/public"
-                alt="Why it matters"
+                alt="Underwater snorkeler holding plastic bottle caps and marine plastic waste"
                 className="w-full h-auto aspect-[490/545] object-cover"
               />
             </div>
@@ -740,13 +740,13 @@ export default function Home() {
                         <div className="relative inline-block w-[12px] h-[12px] ml-1">
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt="icon hover"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
@@ -758,7 +758,7 @@ export default function Home() {
 
                 {/* Image */}
                 <div className="w-full aspect-[362/391]">
-                  <img src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ed81f80c-aa41-49b4-922a-4899bc32d300/public" alt="Transformations" className="w-full h-full object-cover" />
+                  <img src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ed81f80c-aa41-49b4-922a-4899bc32d300/public" alt="Woman refilling a reusable bottle at a black WAE drinking water station in a modern office" className="w-full h-full object-cover" />
                 </div>
 
                 {/* Volume 2 */}
@@ -776,13 +776,13 @@ export default function Home() {
                         <div className="relative inline-block w-[12px] h-[12px] ml-1">
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt="icon hover"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
@@ -807,13 +807,13 @@ export default function Home() {
                         <div className="relative inline-block w-[12px] h-[12px] ml-1">
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt="icon default"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
                           <img
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt="icon hover"
+                            alt=""
                             className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                             style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                           />
@@ -855,7 +855,7 @@ export default function Home() {
               <div className="w-[49.87vw] shrink-0 flex justify-end">
                 <img
                   src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ed81f80c-aa41-49b4-922a-4899bc32d300/public"
-                  alt="Transformations"
+                  alt="Woman refilling a reusable bottle at a black WAE drinking water station in a modern office"
                   className="w-full h-auto object-contain"
                 />
               </div>
@@ -926,13 +926,13 @@ export default function Home() {
                             <div className="relative inline-block w-[12px] h-[12px] ml-1">
                               <img
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt="icon default"
+                                alt=""
                                 className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                                 style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                               />
                               <img
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                                alt="icon hover"
+                                alt=""
                                 className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                                 style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                               />
@@ -1022,13 +1022,13 @@ export default function Home() {
                     <div className="relative inline-block w-[12px] h-[12px] ml-1">
                       <img
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt="icon default"
+                        alt=""
                         className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                         style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                       />
                       <img
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                        alt="icon hover"
+                        alt=""
                         className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                         style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                       />

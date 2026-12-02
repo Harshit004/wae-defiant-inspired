@@ -42,13 +42,13 @@ const DarkSectionButton = ({
             <div className="relative inline-block w-[12px] h-[12px] ml-1 shrink-0">
                 <img
                     src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                    alt="icon default"
+                    alt=""
                     className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                     style={{ opacity: hovered ? 0 : 1, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                 />
                 <img
                     src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                    alt="icon hover"
+                    alt=""
                     className="w-full h-full object-contain absolute top-0 left-0 pt-[1px]"
                     style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.5s', filter: 'invert(1)' }}
                 />
@@ -67,7 +67,7 @@ const LinkedInButton = ({ href, className = "" }: { href: string; className?: st
         >
             <Image
                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/042c1bc2-c4d9-4047-a3a8-d4ccf1a59900/public"
-                alt="LinkedIn"
+                alt="LinkedIn profile"
                 width={32}
                 height={32}
                 className="w-full h-full object-contain filter invert"
@@ -76,14 +76,21 @@ const LinkedInButton = ({ href, className = "" }: { href: string; className?: st
     );
 };
 
-const timelineData = [
+const timelineData: Array<{
+    yearLabel: string;
+    title: string;
+    items: string[];
+    image: string;
+    imageAlt?: string;
+}> = [
     {
         yearLabel: "2010-12",
         title: "2010 - 2012",
         items: [
             "WAE incorporated, a company from water intake to water reuse"
         ],
-        image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0e555203-dfe1-4a2a-d603-1cf72a9cf700/public"
+        image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0e555203-dfe1-4a2a-d603-1cf72a9cf700/public",
+        imageAlt: "Water recycling symbol splashing over ocean waves"
     },
     {
         yearLabel: "2013-14",
@@ -195,7 +202,7 @@ const TimelineSection = () => {
                 {/* Content */}
                 <div className="flex flex-col md:flex-row gap-0 md:gap-[4vw] items-start">
                     <div className="w-full md:w-[60%] relative aspect-[16/9] mb-[20px] md:mb-0">
-                        <Image src={activeData.image} alt={activeData.title} fill className="object-cover transition-opacity duration-500" />
+                        <Image src={activeData.image} alt={activeData.imageAlt || activeData.title} fill className="object-cover transition-opacity duration-500" />
                     </div>
                     <div className="w-full md:w-[40%] flex flex-col justify-between h-auto min-h-0 md:min-h-[300px]">
                         <div>
@@ -240,6 +247,7 @@ const TimelineSection = () => {
 const businessModelsData = [
     {
         icon: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/4b160f1a-eedc-4e04-0a1f-58eee7f8ab00/public",
+        iconAlt: "Icon of two plastic bottles with an upward arrow",
         title: "Single-use plastic is an institutional problem",
         titleDesktop: <>Single-use plastic is an<br />institutional problem</>,
         content: (
@@ -258,6 +266,7 @@ const businessModelsData = [
     },
     {
         icon: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b5de6636-9ffb-43dd-adab-dae732151200/public",
+        iconAlt: "Icon of a water dispenser in a circle",
         title: "The bottled gets replaced with infrastructure",
         titleDesktop: <>The bottled gets replaced with<br />infrastructure</>,
         content: (
@@ -277,6 +286,7 @@ const businessModelsData = [
     },
     {
         icon: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/38c6f634-25c1-46cf-4e3f-703d0c08de00/public",
+        iconAlt: "Icon of a magnifying glass and wrenches",
         title: "How the model works in practice",
         titleDesktop: <>How the model works in<br />practice</>,
         content: (
@@ -318,7 +328,7 @@ const BusinessModelSection = () => {
                     {businessModelsData.map((model, idx) => (
                         <div key={idx} className="w-[25.55vw] pl-[3vw] border-l border-white/20 flex flex-col">
                             <div className="mb-[32px]">
-                                <img src={model.icon} className="w-[57px] h-[57px] object-contain" alt="Icon" />
+                                <img src={model.icon} className="w-[57px] h-[57px] object-contain" alt={model.iconAlt} />
                             </div>
                             <h3 className="font-['Manrope',sans-serif] font-normal text-[28px] leading-[110%] mb-[24px]">
                                 {model.titleDesktop}
@@ -341,7 +351,7 @@ const BusinessModelSection = () => {
                                     className="w-full py-4 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer outline-none"
                                 >
                                     <div className="flex items-center gap-3 pr-2">
-                                        <img src={model.icon} className="w-[24px] h-[24px] object-contain shrink-0" alt="Icon" />
+                                        <img src={model.icon} className="w-[24px] h-[24px] object-contain shrink-0" alt={model.iconAlt} />
                                         <span className="font-['Inter_Tight',sans-serif] font-normal text-[14px] leading-[120%] text-white">
                                             {model.title}
                                         </span>
@@ -364,7 +374,12 @@ const BusinessModelSection = () => {
     );
 };
 
-const awardsData = [
+const awardsData: Array<{
+    title: string;
+    year: string;
+    image: string;
+    imageAlt?: string;
+}> = [
     {
         title: "Brand Disruption Award",
         year: "2026",
@@ -373,7 +388,8 @@ const awardsData = [
     {
         title: "Design & Creativity",
         year: "2026",
-        image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ef384b0c-e715-4d9b-1e40-32c79b5d9600/public"
+        image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ef384b0c-e715-4d9b-1e40-32c79b5d9600/public",
+        imageAlt: "The Economic Times Awards for Design and Creativity trophy for Aquasmith Atmospheric Water Generator by WAE Ltd."
     },
     {
         title: "Design Excellence Award",
@@ -423,7 +439,7 @@ const AwardsSection = () => {
                     {awardsData.map((award, index) => (
                         <div key={index} className="flex flex-col border-l border-white/20 pl-[2.01vw]">
                             <div className="w-full aspect-[340/407] relative mb-[35px] max-w-[340px]">
-                                <Image src={award.image} alt={award.title} fill className="object-cover" />
+                                <Image src={award.image} alt={award.imageAlt || award.title} fill className="object-cover" />
                             </div>
                             <p style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 400, fontSize: 'clamp(24px, 1.66vw, 36px)', lineHeight: '130%', color: '#fff' }} className="pr-4">
                                 {award.title}<br />
@@ -447,7 +463,7 @@ const AwardsSection = () => {
                                 className="w-[calc(50%-8px)] sm:w-[220px] shrink-0 snap-start flex flex-col cursor-pointer"
                             >
                                 <div className="w-full aspect-[340/407] relative mb-3 bg-black/40">
-                                    <Image src={award.image} alt={award.title} fill className="object-cover" />
+                                    <Image src={award.image} alt={award.imageAlt || award.title} fill className="object-cover" />
                                 </div>
                                 <p className="font-['Manrope',sans-serif] font-normal text-[15px] leading-[125%] text-white">
                                     {award.title}<br />
@@ -635,7 +651,7 @@ const ThisIsUs: FC = () => {
                                 <div className="w-[calc(50%-2.415%)] md:w-[calc(50%-1.875vw)] aspect-[162/242] md:aspect-[410/517] relative shrink-0">
                                     <Image
                                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/945f5796-0664-44a9-b951-7759f4d39400/public"
-                                        alt="A. Vikram Joshe"
+                                        alt="Anupam Vikram Joshi, Founder of WAE"
                                         fill
                                         className="object-cover"
                                     />
@@ -871,7 +887,7 @@ const ThisIsUs: FC = () => {
                             <div className="w-full relative aspect-[16/9] md:aspect-[767/433]">
                                 <Image
                                     src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/09994f88-82ea-4103-7333-6c7f1bb6ab00/public"
-                                    alt="Serving with Purpose"
+                                    alt="People gathered beside a WAE mobile water purification truck"
                                     fill
                                     className="object-cover"
                                 />

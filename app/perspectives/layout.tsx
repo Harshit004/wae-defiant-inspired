@@ -3,10 +3,10 @@ import type React from "react"
 
 export const metadata: Metadata = {
   title: {
-    default: "WAE Insights | Research for a More Sustainable Future",
+    default: "Insights & Articles | WAE | Sustainable Water by WAE",
     template: "%s",
   },
-  description: "Discover expert insights on climate, water, and sustainability through research-driven stories shaping the future of our planet.",
+  description: "Read ideas and analysis from WAE on water conservation, climate policy, sustainable industry and the technologies shaping water management. Learn more.",
   keywords: "Climate, Water, Sustainability, Future of our planet",
   alternates: {
     canonical: "/perspectives",

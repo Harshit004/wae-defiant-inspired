@@ -133,7 +133,7 @@ export default function CareersPage() {
                 </p>
               </div>
               <div className="w-full aspect-[714/400] md:aspect-[714/323] relative">
-                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/506b5538-f8a1-4939-283f-d4247ef42700/public" alt="Why WAE" fill className="object-cover" />
+                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/506b5538-f8a1-4939-283f-d4247ef42700/public" alt="Group of WAE women team members in navy polos standing in the WAE office" fill className="object-cover" />
               </div>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function CareersPage() {
                 </p>
               </div>
               <div className="w-full aspect-[714/400] md:aspect-[714/323] relative">
-                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2046008a-784e-4094-1836-67664786db00/public" alt="Life @ WAE" fill className="object-cover object-top" />
+                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2046008a-784e-4094-1836-67664786db00/public" alt="WAE team members collaborating around computer workstations in an open office" fill className="object-cover object-top" />
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@ export default function CareersPage() {
                 </p>
               </div>
               <div className="w-full aspect-[714/400] md:aspect-[714/323] relative">
-                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b801b465-2033-4b22-9c44-c9504923f500/public" alt="Join WAE" fill className="object-cover" />
+                <Image src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b801b465-2033-4b22-9c44-c9504923f500/public" alt="Two WAE colleagues collaborating over a laptop in an office" fill className="object-cover" />
               </div>
             </div>
           </div>
@@ -261,12 +261,21 @@ export default function CareersPage() {
               </p>
               <div className="w-full mt-0 md:mt-[41px] flex items-center justify-start gap-[16px] md:justify-between md:gap-0">
                 {[
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public"
-                ].map((src, idx) => (
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
+                    alt: "Great Place To Work Certified 2023-24 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
+                    alt: "Great Place To Work Certified 2024 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public",
+                    alt: "Great Place To Work Certified 2025-26 India badge"
+                  }
+                ].map((badge, idx) => (
                   <div key={idx} className="relative w-[72px] md:w-[5.9vw] aspect-[85/154]">
-                    <Image src={src} alt="Great Place to Work Badge" fill className="object-contain" />
+                    <Image src={badge.src} alt={badge.alt} fill className="object-contain" />
                   </div>
                 ))}
               </div>

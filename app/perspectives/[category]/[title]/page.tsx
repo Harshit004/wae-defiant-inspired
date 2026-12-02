@@ -6,6 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { BLOGS, WRITERS, BlogPost, Writer } from "@/data/blogs"
 import ShareArticleButton from "@/components/share-article-button"
+import { PERSPECTIVES_ARTICLE_SEO } from "@/lib/perspectives-seo"
 
 interface PageProps {
   params: Promise<{
@@ -49,34 +50,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .replace(/(^-|-$)/g, "")
   const canonicalUrl = `https://www.waecorp.com/perspectives/${categorySlug}/${post.id}`
 
+  const seoOverride = PERSPECTIVES_ARTICLE_SEO[post.id] || PERSPECTIVES_ARTICLE_SEO[title]
+  const metaTitle = seoOverride?.title || `${post.title} | WAE Insights`
+  const metaDescription = seoOverride?.description || post.description
+
   return {
-    title: `${post.title} | WAE Insights`,
-    description: post.description,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title: metaTitle,
+      description: metaDescription,
       url: canonicalUrl,
       siteName: "WAE Corp",
       type: "article",
       publishedTime: post.createdAt,
       images: post.heroImage
         ? [
-            {
-              url: post.heroImage,
-              width: 1200,
-              height: 630,
-              alt: post.title,
-            },
-          ]
+          {
+            url: post.heroImage,
+            width: 1200,
+            height: 630,
+            alt: post.title,
+          },
+        ]
         : [],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.description,
+      title: metaTitle,
+      description: metaDescription,
       images: post.heroImage ? [post.heroImage] : [],
     },
   }
@@ -189,7 +194,7 @@ export default async function DynamicBlogPost({ params }: PageProps) {
           {blogData.heroImage ? (
             <Image
               src={blogData.heroImage}
-              alt={blogData.title}
+              alt={blogData.title.replace(/\s+Tst$/i, "")}
               width={1440}
               height={810}
               priority
@@ -282,13 +287,12 @@ export default async function DynamicBlogPost({ params }: PageProps) {
                         return (
                           <p
                             key={blockIdx}
-                            className={`font-manrope font-normal text-[14px] leading-[1.5] text-[#AEAEAE] ${
-                              isFirst
-                                ? "mt-0"
-                                : isAfterHeading
+                            className={`font-manrope font-normal text-[14px] leading-[1.5] text-[#AEAEAE] ${isFirst
+                              ? "mt-0"
+                              : isAfterHeading
                                 ? "mt-[16px] md:mt-[20px]"
                                 : "mt-[12px]"
-                            }`}
+                              }`}
                           >
                             {block.text}
                           </p>
@@ -299,9 +303,8 @@ export default async function DynamicBlogPost({ params }: PageProps) {
                         return (
                           <h2
                             key={blockIdx}
-                            className={`font-inter-tight font-normal text-[18px] leading-[1.3] text-white ${
-                              isFirst ? "mt-0" : "mt-[32px] md:mt-[46px]"
-                            } mb-[16px] md:mb-[20px]`}
+                            className={`font-inter-tight font-normal text-[18px] leading-[1.3] text-white ${isFirst ? "mt-0" : "mt-[32px] md:mt-[46px]"
+                              } mb-[16px] md:mb-[20px]`}
                           >
                             {block.text}
                           </h2>
@@ -312,13 +315,12 @@ export default async function DynamicBlogPost({ params }: PageProps) {
                         return (
                           <ul
                             key={blockIdx}
-                            className={`list-disc pl-5 font-manrope font-normal text-[14px] leading-[1.5] text-[#AEAEAE] ${
-                              isFirst
-                                ? "mt-0"
-                                : isAfterHeading
+                            className={`list-disc pl-5 font-manrope font-normal text-[14px] leading-[1.5] text-[#AEAEAE] ${isFirst
+                              ? "mt-0"
+                              : isAfterHeading
                                 ? "mt-[16px] md:mt-[20px]"
                                 : "mt-[12px]"
-                            }`}
+                              }`}
                           >
                             {block.items?.map((item, itemIdx) => (
                               <li
@@ -436,7 +438,7 @@ export default async function DynamicBlogPost({ params }: PageProps) {
                           >
                             <Image
                               src={post.heroImage}
-                              alt={post.title}
+                              alt={post.title.replace(/\s+Tst$/i, "")}
                               fill
                               className="object-cover grayscale group-hover:grayscale-0 transition-all [transition-duration:800ms] ease-in-out"
                             />

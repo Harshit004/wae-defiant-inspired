@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "WAE | Activist-Led Sustainable Hydration Solutions",
-  description: "Redefining water through sustainable hydration solutions, WAE is an activist company committed to innovation and lasting impact.",
+  title: "Sustainable Drinking Water Solutions for Businesses | WAE",
+  description: "WAE designs drinking water stations, office dispensers, fountains, taps and in-house glass bottling systems. Find the right solution for your space. Learn more.",
   keywords: "Sustainable Hydration Solutions",
   icons: {
     icon: [
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.waecorp.com",
     siteName: "WAE",
-    title: "WAE | Activist-Led Sustainable Hydration Solutions",
-    description: "Redefining water through sustainable hydration solutions, WAE is an activist company committed to innovation and lasting impact.",
+    title: "Sustainable Drinking Water Solutions for Businesses | WAE",
+    description: "WAE designs drinking water stations, office dispensers, fountains, taps and in-house glass bottling systems. Find the right solution for your space. Learn more.",
     images: [
       {
         url: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WAE | Activist-Led Sustainable Hydration Solutions",
-    description: "Redefining water through sustainable hydration solutions, WAE is an activist company committed to innovation and lasting impact.",
+    title: "Sustainable Drinking Water Solutions for Businesses | WAE",
+    description: "WAE designs drinking water stations, office dispensers, fountains, taps and in-house glass bottling systems. Find the right solution for your space. Learn more.",
     images: ["https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public"],
   },
 }

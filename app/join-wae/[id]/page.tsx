@@ -170,12 +170,21 @@ export default function JobDescriptionPage() {
               </p>
               <div className="w-full mt-0 md:mt-[41px] flex items-center justify-start gap-[16px] md:justify-between md:gap-0">
                 {[
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
-                  "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public"
-                ].map((src, idx) => (
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/328dea5e-933c-4d22-7648-58fa383fcd00/public",
+                    alt: "Great Place To Work Certified 2023-24 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/fc64655e-82b3-415f-8f3c-051764640c00/public",
+                    alt: "Great Place To Work Certified 2024 India badge"
+                  },
+                  {
+                    src: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a5a770a-3e51-44f4-8d03-84c884f42d00/public",
+                    alt: "Great Place To Work Certified 2025-26 India badge"
+                  }
+                ].map((badge, idx) => (
                   <div key={idx} className="relative w-[72px] md:w-[5.9vw] aspect-[85/154]">
-                    <Image src={src} alt="Great Place to Work Badge" fill className="object-contain" />
+                    <Image src={badge.src} alt={badge.alt} fill className="object-contain" />
                   </div>
                 ))}
               </div>
