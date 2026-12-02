@@ -3789,7 +3789,7 @@ export default function Home() {
                         fontFamily: "'Inter Tight', sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
-                        fontSize: "clamp(22px, 2.22vw, 32px)",
+                        fontSize: "clamp(22px, 2.08vw, 30px)",
                         lineHeight: "105%",
                         letterSpacing: "0%",
                         verticalAlign: "middle",
