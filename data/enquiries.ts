@@ -6720,5 +6720,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-02T05:32:48.041Z"
+  },
+  "7bec6b77-0b7c-4d39-8c45-28fe1d6c2f23": {
+    "id": "7bec6b77-0b7c-4d39-8c45-28fe1d6c2f23",
+    "fullName": "Amarpreet",
+    "companyName": "Tellecalling",
+    "email": "kauramarpreet387@gmail.com",
+    "phone": "7347361735",
+    "city": "Amritsar",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Need work",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T09:46:41.462Z"
   }
 };
