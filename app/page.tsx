@@ -1932,37 +1932,6 @@ export default function Home() {
                   , our systems are engineered for higher recovery, lower resource intensity, lifecycle efficiency and measurable decarbonisation.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "14px",
-                      lineHeight: "130%",
-                      letterSpacing: "0px",
-                      verticalAlign: "middle",
-                      color: "#AEAEAE",
-                    }}
-                  >
-                    Explore the Product Architecture......
-                  </span>
-                  <span
-                    aria-disabled="true"
-                    className="inline-flex items-center transition-colors cursor-default"
-                    style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "14px",
-                      lineHeight: "130%",
-                      letterSpacing: "0px",
-                      verticalAlign: "middle",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    <span>Read more</span>
-                  </span>
-                </div>
-
                 {/* 58px above the nav arrows */}
                 <div style={{ height: "58px" }} />
 
