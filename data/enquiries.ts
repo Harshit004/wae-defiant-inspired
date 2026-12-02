@@ -6732,5 +6732,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Need work",
     "type": "contact-us",
     "createdAt": "2026-12-02T09:46:41.462Z"
+  },
+  "127ac9a2-68d9-488d-930c-e1d60ef14d46": {
+    "id": "127ac9a2-68d9-488d-930c-e1d60ef14d46",
+    "fullName": "Raju",
+    "companyName": "Nimmakaraju",
+    "email": "nimmakaraju02@gmail.com",
+    "phone": "7989791803",
+    "city": "Rajesh",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIoeDQy7-0mAMVUrDYBR0SaRNrEAEYASAAEgKNHPD_BwE",
+    "message": "Kavali",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T10:21:25.259Z"
   }
 };
