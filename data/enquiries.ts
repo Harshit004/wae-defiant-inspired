@@ -6698,5 +6698,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": ".....",
     "type": "contact-us",
     "createdAt": "2026-12-02T03:05:15.916Z"
+  },
+  "d798d115-a670-4966-a373-c05a352eefc7": {
+    "id": "d798d115-a670-4966-a373-c05a352eefc7",
+    "fullName": "Rohit Gajmer",
+    "companyName": "Momobite",
+    "email": "rohitgajmer051@gmail.com",
+    "phone": "7584911883",
+    "city": "Siliguri",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411097&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI9u7Vj-WzmAMVAMdzAR1UNBiQEAEYASAAEgKuTPD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-02T03:35:16.396Z"
   }
 };
