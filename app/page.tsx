@@ -207,8 +207,8 @@ const figmaProducts: {
 }[] = [
     {
       id: "trublu",
-      category: "Dispensing Systems",
-      name: "Trublu",
+      category: "Trublu",
+      name: "Dispensing Systems",
       image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/462f5160-0083-4cbe-d589-efe921b19200/public",
       href: "/portfolio/trublu",
     },
@@ -1410,17 +1410,8 @@ export default function Home() {
                       color: "#AAAAAA",
                     }}
                   >
-                    {prod.id === "trublu" ? (
-                      <>
-                        <span className="font-medium uppercase text-white">Trublu</span>{" "}
-                        — {prod.category}
-                      </>
-                    ) : (
-                      <>
-                        <span className="font-medium uppercase text-white">{prod.category}</span>{" "}
-                        — {prod.name}
-                      </>
-                    )}
+                    <span className="font-semibold uppercase text-white">{prod.category}</span>{" "}
+                    — <span className="lowercase">{prod.name}</span>
                   </p>
                 </div>
               </div>
@@ -1586,30 +1577,32 @@ export default function Home() {
                     <span
                       style={{
                         fontFamily: "'Manrope', sans-serif",
+                        fontWeight: 600,
+                        fontStyle: "normal",
+                        fontSize: "16px",
+                        lineHeight: "110%",
+                        letterSpacing: "0px",
+                        verticalAlign: "middle",
+                        textTransform: "uppercase",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      {prod.category}{" "}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Manrope', sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontSize: "16px",
                         lineHeight: "110%",
                         letterSpacing: "0px",
                         verticalAlign: "middle",
+                        textTransform: "lowercase",
                         color: "#AEAEAE",
                       }}
                     >
-                      {prod.category} -&nbsp;
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontWeight: 500,
-                        fontStyle: "normal",
-                        fontSize: "16px",
-                        lineHeight: "110%",
-                        letterSpacing: "0px",
-                        verticalAlign: "middle",
-                        color: "#FFFFFF",
-                      }}
-                    >
-                      {prod.name}
+                      - {prod.name}
                     </span>
                   </h3>
                 </div>
@@ -1903,8 +1896,9 @@ export default function Home() {
                   style={{
                     fontFamily: "'Manrope', sans-serif",
                     fontWeight: 400,
+                    fontStyle: "normal",
                     fontSize: "14px",
-                    lineHeight: "130%",
+                    lineHeight: "100%",
                     letterSpacing: "0px",
                     verticalAlign: "middle",
                     color: "#AEAEAE",
@@ -1917,12 +1911,12 @@ export default function Home() {
                       fontFamily: "'Manrope', sans-serif",
                       fontWeight: 700,
                       fontSize: "14px",
-                      lineHeight: "130%",
+                      lineHeight: "100%",
                       letterSpacing: "0px",
                       verticalAlign: "middle",
                     }}
                   >
-                    From turnkey EPC and retrofit to digital monitoring, O&M and Water-as-a-Service
+                    From turnkey EPC and retrofit to digital monitoring, O&amp;M and Water-as-a-Service
                   </span>
                   , our systems are engineered for higher recovery, lower resource intensity, lifecycle efficiency and measurable decarbonisation.
                 </p>
