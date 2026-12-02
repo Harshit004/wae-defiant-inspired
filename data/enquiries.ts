@@ -6686,5 +6686,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We are looking for service support for our existing model WAE DWF POU Ultra SB 8F A service and repair work. Kindy send contact details for same",
     "type": "contact-us",
     "createdAt": "2026-12-01T12:59:53.292Z"
+  },
+  "0c4c281b-fe47-4471-a676-204c350b1e07": {
+    "id": "0c4c281b-fe47-4471-a676-204c350b1e07",
+    "fullName": "Shukla Ajay",
+    "companyName": "Danone",
+    "email": "ajayranjanshukla@gmail.com",
+    "phone": "9918787764",
+    "city": "Jaunpur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIoueuhcScqRvd-i531rJa5W8BnH285ZatsZFkKsitJxZzKVbPVmIkEaAtA1EALw_wcB",
+    "message": ".....",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T03:05:15.916Z"
   }
 };
