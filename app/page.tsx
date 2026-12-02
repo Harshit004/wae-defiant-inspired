@@ -275,14 +275,21 @@ const figmaSolutions = [
     id: "membrane-separation",
     number: "03",
     title: "Membrane\n& Separation Technologies",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/22594f18-48bf-45ab-8999-25f5bffd4200/public",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/27964100-32be-4cd5-9057-7d7768bc7800/public",
     href: "/portfolio",
   },
   {
     id: "heat-pump",
     number: "04",
     title: "Heat-Pump\nWater Heating Systems",
-    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/6aa9acc7-c143-4e67-878c-29e696fbf300/public",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c73b388f-832c-43d4-2175-dd83d06e4600/public",
+    href: "/portfolio",
+  },
+  {
+    id: "turnkey-glass-bottling",
+    number: "05",
+    title: "Turnkey Glass Bottling Plants\nFor Hospitality - Primus",
+    image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/af5aaabb-4d16-4beb-6395-524dc36d0a00/public",
     href: "/portfolio",
   },
 ]
@@ -1780,6 +1787,8 @@ export default function Home() {
                 unoptimized
                 className="object-cover"
               />
+              {/* Pre-hover dark overlay #00000099 */}
+              <div className="absolute inset-0 bg-[#00000099] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
@@ -2019,6 +2028,9 @@ export default function Home() {
                       fill
                       className="object-cover"
                     />
+
+                    {/* Pre-hover dark overlay #00000099 */}
+                    <div className="absolute inset-0 bg-[#00000099] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
 
                     {/* Gradient Overlay subtly spreading from bottom to 93% of the top - disappears on hover */}
                     <div

@@ -179,22 +179,6 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
                   Feel free to look around while we put the finishing touches on new features and content.
                 </p>
 
-                <p
-                  style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontWeight: 500,
-                    fontStyle: "normal",
-                    fontSize: "12px",
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
-                    verticalAlign: "middle",
-                    color: "#FFFFFF",
-                  }}
-                  className="mb-[clamp(12px,1.5vh,16px)] text-left"
-                >
-                  The refreshed site goes live on 1 January 2027.
-                </p>
-
                 {/* Bottom Action: Continue Browsing */}
                 <button
                   type="button"
@@ -211,7 +195,7 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
                   }}
                   className="text-[12px] font-semibold leading-[100%] text-white text-left hover:underline underline-offset-4 transition-all cursor-pointer w-fit p-0 focus:outline-none"
                 >
-                  Continue browsing
+                  Continue browsing...
                 </button>
               </div>
             </div>
