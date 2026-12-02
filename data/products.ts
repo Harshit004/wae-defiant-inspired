@@ -235,7 +235,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "id": "sigma",
         "name": "Sigma",
         "category": "free-standing",
-        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/78b96e03-c922-4523-81fe-da49cd8b7000/public",
         "hoverImage": null,
         "displayOrder": 7
       }
@@ -3332,10 +3332,10 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "categoryName": "Water Dispenser & Cooler-TRUBLU",
     "heroSubtitle": "",
     "images": [
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c50c87e-618b-413b-06b5-afc197db2d00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d6b83a2f-b8ac-42eb-50a1-31c0e95dba00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8d6b35d7-cbaa-4a79-461a-3c29cbeded00/public",
-      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/af42a92a-f07f-4fdb-6c46-0e3c6d690d00/public"
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/78b96e03-c922-4523-81fe-da49cd8b7000/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/37b99e53-3c8e-49d7-4957-f9226c515300/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5a0ba5f5-ba5c-46a5-5904-fbd039b89700/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8c6db462-da22-4244-1b24-631b92ad3800/public"
     ],
     "featuresList": [
       {
@@ -3372,7 +3372,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "specifications": {
       "storageCapacity": [
         {
-          "variant": "Aurella",
+          "variant": "Sigma",
           "hot": "4",
           "cold": "3",
           "ambient": "3.5"
@@ -3387,7 +3387,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       "refrigerant": "RZ 134a1/8 HP",
       "dimensions": [
         {
-          "variant": "Aurella",
+          "variant": "Sigma",
           "weight": "-",
           "height": "1477",
           "width": "516",
