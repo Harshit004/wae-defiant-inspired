@@ -209,48 +209,48 @@ const figmaProducts: {
       id: "trublu",
       category: "Trublu",
       name: "Dispensing Systems",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/462f5160-0083-4cbe-d589-efe921b19200/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d9ba7459-c0b3-424d-0c4f-b12d37d5c100/public",
       href: "/portfolio/trublu",
     },
     {
       id: "watermatic",
       category: "WATERMATIC",
       name: "Drinking Water Faucets",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/44d78286-f6ee-43a3-4b07-0107e6796400/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/60176850-616f-4513-5dbd-5ac86cdba700/public",
       href: "/portfolio/watermatic",
     },
     {
       id: "bluwae",
       category: "Bluwae",
       name: "Hydration Systems",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/aff0b296-99ba-4ed0-4bd4-919c3e20b200/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/e0013d1e-0cbd-4240-83da-18bf2be5f000/public",
       href: "/portfolio/bluwae",
     },
     {
       id: "zvr",
       category: "ZVR",
       name: "Public Utility Systems",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/8b279fd6-4db8-4ae9-67f3-b87880c53600/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/85ecf834-217b-43e6-75c2-f033f51c0400/public",
       href: "/portfolio/zvr",
     },
     {
       id: "aquasmith",
       category: "Aquasmith",
       name: "Air to Water Generators",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ae63033b-d3bd-4cb4-0b76-8d9029d3b400/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d49ede83-b14b-4f8c-e262-425f448c9300/public",
     },
     {
       id: "quantm",
       category: "Quantm",
       name: "Glass Bottling Plants",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/317c1fa3-5c94-48a7-c76a-f451944afa00/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1368114f-0b3a-4b4b-2710-fde8a4589d00/public",
       href: "/portfolio/glass-bottling",
     },
     {
       id: "hydroscience",
       category: "Hydroscience",
       name: "Filters & Membrane",
-      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/10e0c9db-97fd-4c60-7506-53a46620a700/public",
+      image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d47bf3df-56c9-411e-e4b7-214851959800/public",
     },
   ]
 
@@ -1391,15 +1391,17 @@ export default function Home() {
         >
           {figmaProducts.map((prod) => {
             const cardInner = (
-              <div className="flex flex-col w-[315px] flex-shrink-0 snap-start">
+              <div className="group flex flex-col w-[315px] flex-shrink-0 snap-start">
                 <div className="relative w-[315px] h-[430px] bg-[#0B141E] overflow-hidden flex items-center justify-center border border-white/5">
                   <Image
                     src={prod.image}
                     alt={`${prod.category} - ${prod.name}`}
                     fill
                     unoptimized
-                    className="object-cover"
+                    className="object-cover z-0"
                   />
+                  {/* Overlay #000000B2 (disappears on hover) */}
+                  <div className="absolute inset-0 bg-[#000000B2] pointer-events-none z-10 transition-opacity duration-300 group-hover:opacity-0" />
                 </div>
                 <div className="pt-[18px]">
                   <p
