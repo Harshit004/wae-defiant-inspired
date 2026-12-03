@@ -10,7 +10,7 @@ import Link from "next/link"
 import ConnectWithUs from "@/components/connect-with-us"
 import ContactSectionDark from "@/components/contact-section-dark"
 import Header from "@/components/header"
-import { useParams } from "next/navigation"
+import { useParams, notFound } from "next/navigation"
 import { CATEGORIES } from "@/data/products"
 import { getProductImageAlt } from "@/lib/product-utils"
 
@@ -119,8 +119,12 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light" }) 
 function ProductListingContent() {
     // State variables
     const params = useParams()
-    const categoryId = (params.category as string) || "bluwae"
-    const currentCategory = CATEGORIES[categoryId] || CATEGORIES.bluwae
+    const rawCategoryId = typeof params.category === "string" ? decodeURIComponent(params.category).trim() : ""
+    const currentCategory = CATEGORIES[rawCategoryId] || CATEGORIES[rawCategoryId.toLowerCase()]
+    if (!currentCategory) {
+        notFound()
+    }
+    const categoryId = currentCategory.id
 
     const [activeSection, setActiveSection] = useState(0)
     const [currentTime, setCurrentTime] = useState("")
@@ -333,7 +337,20 @@ function ProductListingContent() {
                         });
                     })()}
 
-                    {filteredProducts.length > 0 && (
+                    {filteredProducts.length === 0 ? (
+                        <div className="py-[48px] md:py-[72px] border-t border-b border-white/10">
+                            <p className="font-inter-tight font-normal text-[18px] md:text-[24px] text-white/80 m-0 mb-[12px]">
+                                {currentCategory.products.length === 0
+                                    ? "Products coming soon"
+                                    : "No matching products found"}
+                            </p>
+                            <p className="font-manrope font-normal text-[13px] md:text-[14px] text-[#AEAEAE] m-0">
+                                {currentCategory.products.length === 0
+                                    ? "This category does not have any listed products yet. Explore our other solutions in the portfolio."
+                                    : "Try clearing your search or filter to see all products in this category."}
+                            </p>
+                        </div>
+                    ) : (
                         <div className="w-full h-[1px] bg-white/10 mt-[40px] md:mt-[65px]" />
                     )}
                 </div>

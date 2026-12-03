@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import ProductDescriptionPageClient from "./ClientPage"
 import { PRODUCTS } from "@/data/products"
 
@@ -292,11 +293,18 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
     const category = resolvedParams.category;
     const product = resolvedParams.product;
 
-    const rawKey = product ? product.toLowerCase().trim() : '';
+    const rawKey = product ? decodeURIComponent(product).toLowerCase().trim() : '';
     const aliasKey = slugAliases[rawKey] || rawKey;
     const seo = productSEO[aliasKey as keyof typeof productSEO] || productSEO[rawKey as keyof typeof productSEO];
 
-    const currentProduct = PRODUCTS[aliasKey] || PRODUCTS[rawKey] || Object.values(PRODUCTS).find(p => p.id === rawKey || p.id === aliasKey);
+    const currentProduct =
+        PRODUCTS[product] ||
+        PRODUCTS[rawKey] ||
+        PRODUCTS[aliasKey] ||
+        Object.values(PRODUCTS).find(p => p.id.toLowerCase() === rawKey || p.id.toLowerCase() === aliasKey);
+    if (!currentProduct) {
+        notFound();
+    }
     const productName = currentProduct?.name || (seo?.title ? seo.title.split('|')[0].trim() : (product ? product.toUpperCase() : 'Product'));
     const productDesc = seo?.description || currentProduct?.featuresList?.[0]?.description || "Explore sustainable drinking water systems by WAE.";
     const productImg = currentProduct?.images?.[0] || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public";

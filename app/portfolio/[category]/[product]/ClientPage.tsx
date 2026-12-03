@@ -6,7 +6,7 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { useParams } from "next/navigation"
+import { useParams, notFound } from "next/navigation"
 import Link from "next/link"
 import { PRODUCTS } from "@/data/products"
 import { getProductImageAlt, getProductUrl } from "@/lib/product-utils"
@@ -56,8 +56,16 @@ function ProductDescriptionPageContent() {
         return () => window.removeEventListener('resize', handleResize)
     }, [])
     const params = useParams()
-    const productId = (params.product as string) || "assistflow"
-    const currentProduct = PRODUCTS[productId] || PRODUCTS.assistflow
+    const rawProductId = typeof params.product === "string" ? decodeURIComponent(params.product).trim() : ""
+    const lowerProductId = rawProductId.toLowerCase()
+    const currentProduct =
+        PRODUCTS[rawProductId] ||
+        PRODUCTS[lowerProductId] ||
+        Object.values(PRODUCTS).find((p) => p.id.toLowerCase() === lowerProductId)
+    if (!currentProduct) {
+        notFound()
+    }
+    const productId = currentProduct.id
 
     const heroImage = currentProduct.heroImage || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1c69c6e9-f765-4d92-a80d-ef0688cd6600/public"
     const heroSubtext = currentProduct.heroSubtext || "Experience on-demand"

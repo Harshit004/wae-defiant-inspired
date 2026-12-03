@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import ProductListingClient from "./ClientPage"
+import { CATEGORIES } from "@/data/products"
 
 const productSEO = {
     bluwae: {
@@ -110,7 +112,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function PortfolioCategoryPage({ params }: { params: Promise<{ category: string }> }) {
     const { category } = await params;
-    const categoryTitle = productSEO[category?.toLowerCase() as keyof typeof productSEO]?.title?.split('|')[0]?.trim() || (category ? category.toUpperCase() : 'Category');
+    const rawCat = category ? decodeURIComponent(category).trim() : '';
+    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()];
+    if (!currentCategory) {
+        notFound();
+    }
+
+    const categoryTitle = productSEO[category?.toLowerCase() as keyof typeof productSEO]?.title?.split('|')[0]?.trim() || currentCategory.title || (category ? category.toUpperCase() : 'Category');
     const canonicalUrl = `https://www.waecorp.com/portfolio/${category}`;
 
     const breadcrumbsSchema = {
