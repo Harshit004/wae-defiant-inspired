@@ -1438,18 +1438,57 @@ export default function Home() {
           })}
         </div>
 
-        {/* Mobile Product Pagination Dots */}
-        <div className="mt-[22px] flex justify-center items-center gap-[3px]">
-          {figmaProducts.slice(0, 4).map((_, idx) => {
-            const activeDot = Math.min(productMobileActiveIndex, 3)
-            return (
-              <div
-                key={idx}
-                className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+        {/* Mobile Product Navigation & Pagination (Figma #13571:3289) */}
+        <div className="mt-[22px] px-[24px] flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              productMobileScrollRef.current?.scrollBy({ left: -325, behavior: "smooth" })
+            }}
+            disabled={productMobileActiveIndex === 0}
+            aria-label="Previous product"
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
+              productMobileActiveIndex === 0
+                ? "border-white/25 text-white/25 cursor-not-allowed"
+                : "border-white text-white cursor-pointer"
+            }`}
+          >
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div className="flex items-center gap-[3px]">
+            {figmaProducts.slice(0, 4).map((_, idx) => {
+              const activeDot = Math.min(productMobileActiveIndex, 3)
+              return (
+                <div
+                  key={idx}
+                  className={`h-[4.65px] rounded-full transition-all duration-300 ${
+                    idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
                   }`}
-              />
-            )
-          })}
+                />
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              productMobileScrollRef.current?.scrollBy({ left: 325, behavior: "smooth" })
+            }}
+            disabled={productMobileActiveIndex >= figmaProducts.length - 1}
+            aria-label="Next product"
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
+              productMobileActiveIndex >= figmaProducts.length - 1
+                ? "border-white/25 text-white/25 cursor-not-allowed"
+                : "border-white text-white cursor-pointer"
+            }`}
+          >
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -1813,15 +1852,54 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Mobile Solutions Pagination Dots */}
-        <div className="mt-[22px] flex justify-center items-center gap-[3px]">
-          {figmaSolutions.map((_, idx) => (
-            <div
-              key={idx}
-              className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+        {/* Mobile Solutions Navigation & Pagination (Figma #13571:3298) */}
+        <div className="mt-[22px] px-[24px] flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              solutionMobileScrollRef.current?.scrollBy({ left: -324, behavior: "smooth" })
+            }}
+            disabled={solutionMobileActiveIndex === 0}
+            aria-label="Previous solution"
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
+              solutionMobileActiveIndex === 0
+                ? "border-white/25 text-white/25 cursor-not-allowed"
+                : "border-white text-white cursor-pointer"
+            }`}
+          >
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div className="flex items-center gap-[3px]">
+            {figmaSolutions.map((_, idx) => (
+              <div
+                key={idx}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${
+                  idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
                 }`}
-            />
-          ))}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              solutionMobileScrollRef.current?.scrollBy({ left: 324, behavior: "smooth" })
+            }}
+            disabled={solutionMobileActiveIndex >= figmaSolutions.length - 1}
+            aria-label="Next solution"
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
+              solutionMobileActiveIndex >= figmaSolutions.length - 1
+                ? "border-white/25 text-white/25 cursor-not-allowed"
+                : "border-white text-white cursor-pointer"
+            }`}
+          >
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -2473,16 +2551,34 @@ export default function Home() {
           overflow: "hidden",
         }}
       >
-        {/* Background SVG with gradient mask for smooth blending */}
+        {/* Desktop Background SVG with gradient mask for smooth blending */}
         <img
           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/374f4710-d942-4059-e39c-b5fc24283700/public"
-          alt="Impact Background"
-          className="absolute md:top-0 top-1/2 md:right-0 -right-[12.72vw] md:translate-y-0 -translate-y-1/2 md:h-full h-[104.97vw] w-auto opacity-70 object-cover object-right pointer-events-none select-none z-0"
+          alt=""
+          className="hidden md:block absolute top-0 right-0 h-full w-auto opacity-70 object-cover object-right pointer-events-none select-none z-0"
           style={{
             WebkitMaskImage: "linear-gradient(to right, transparent, black 15%)",
             maskImage: "linear-gradient(to right, transparent, black 15%)",
           }}
         />
+
+        {/* Mobile Background Gradient & Image (Figma 13571:2855 & 13571:2856) */}
+        <div
+          className="md:hidden absolute inset-0 pointer-events-none z-0"
+          style={{
+            background: "linear-gradient(145deg, rgba(0, 54, 80, 1) 0%, rgba(7, 20, 27, 1) 38%, rgba(0, 0, 0, 1) 72%)",
+          }}
+        />
+        <div className="md:hidden absolute top-[176px] -left-[16px] w-[calc(100%+16px)] h-[505px] pointer-events-none select-none z-0 opacity-[0.22] overflow-hidden">
+          <Image
+            src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
+            alt=""
+            fill
+            unoptimized
+            className="object-cover object-[32%_center]"
+          />
+          <div className="absolute inset-0 bg-black/20" />
+        </div>
 
         {/* Desktop Layout */}
         <div
@@ -3226,7 +3322,7 @@ export default function Home() {
 
 
       {/* MOBILE MEDIA & UPDATES SECTION */}
-      <section className="bg-black text-white md:hidden px-[24px] pt-[62px] pb-[12px] border-t border-[#2C2C2C] relative">
+      <section className="bg-black text-white md:hidden px-[24px] pt-[62px] pb-[64px] border-t border-[#2C2C2C] relative overflow-hidden">
         <p
           style={{
             fontFamily: "'Inter Tight', sans-serif",
@@ -3301,11 +3397,11 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Bottom gradient fade + Explore more CTA */}
+        {/* Bottom gradient fade + Explore more CTA (Figma #13697:4359) */}
         <div
-          className="relative -mx-[24px] -mt-[110px] pt-[120px] pb-[28px] flex justify-center pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-[209px] z-10 flex items-end justify-center pb-[28px] pointer-events-none"
           style={{
-            background: "linear-gradient(0deg, rgba(15, 15, 15, 1) 1%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%)",
+            background: "linear-gradient(0deg, rgba(15, 15, 15, 1) 1%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%)",
           }}
         >
           <div className="pointer-events-auto">
