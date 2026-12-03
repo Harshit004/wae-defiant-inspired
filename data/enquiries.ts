@@ -6744,5 +6744,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Kavali",
     "type": "contact-us",
     "createdAt": "2026-12-02T10:21:25.259Z"
+  },
+  "cc0aaffd-c66c-4114-9093-f323cb900785": {
+    "id": "cc0aaffd-c66c-4114-9093-f323cb900785",
+    "fullName": "Arti",
+    "companyName": "Kumari",
+    "email": "manya28032026@gmail.com",
+    "phone": "7599334133",
+    "city": "Aligarh",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=CjwKCAiAoL_YBhAnEiwADSU8Eok03Iv385Zp94wAM8YBLZGQSudqCCiQoFonMlEvh455BbHf6XzMYRoCqp8QAvD_BwE",
+    "message": "Fucha hasbend pice",
+    "type": "contact-us",
+    "createdAt": "2026-12-03T04:59:58.454Z"
   }
 };
