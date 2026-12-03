@@ -6767,5 +6767,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLziNd0xmcxMK4qJhwSh6p_H0&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx4y_S7V8zq1XMURXXarxeb8hAwshPN75nGnMMCDJjh3ayvTZHEBBjQaAvelEALw_wcB",
     "type": "product",
     "createdAt": "2026-12-03T14:31:59.062Z"
+  },
+  "fe2dd27a-0799-4954-8b9a-4831421457e4": {
+    "id": "fe2dd27a-0799-4954-8b9a-4831421457e4",
+    "fullName": "Haresh Panchal",
+    "companyName": "Deesa",
+    "email": "hp8059989@gmail.com",
+    "phone": "9925749407",
+    "city": "Desha",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Yes",
+    "type": "contact-us",
+    "createdAt": "2026-12-03T14:45:20.935Z"
   }
 };
