@@ -79,9 +79,10 @@ interface HoverButtonProps {
   theme?: "light" | "dark" | "transparent-white" | "transparent-white-black-hover"
   disabled?: boolean
   onClick?: () => void
+  mobileCompact?: boolean
 }
 
-const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", disabled = false, onClick }) => {
+const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", disabled = false, onClick, mobileCompact = false }) => {
   const [hovered, setHovered] = useState<boolean>(false)
 
   const isHovered = !disabled && hovered
@@ -95,17 +96,25 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", di
         if (!disabled) setHovered(true)
       }}
       onMouseLeave={() => setHovered(false)}
-      className="w-fit "
+      className={
+        mobileCompact
+          ? "w-fit h-[32px] px-[8px] py-[6px] gap-[8px] text-[12px] md:h-auto md:px-[16px] md:py-[10.5px] md:gap-[0.55vw] md:text-[10px]"
+          : "w-fit "
+      }
       style={{
         transition: "background-color 0.65s ease, color 0.65s ease, border-color 0.65s ease",
         pointerEvents: disabled ? "none" : "auto",
         display: "inline-flex",
         alignItems: "center",
-        gap: "0.55vw",
-        padding: "10.5px 16px",
+        ...(mobileCompact
+          ? {}
+          : {
+              gap: "0.55vw",
+              padding: "10.5px 16px",
+              fontSize: "10px",
+            }),
         fontFamily: "'Manrope', sans-serif",
         fontWeight: 500,
-        fontSize: "10px",
         lineHeight: "100%",
         textTransform: "none",
         backgroundColor:
@@ -764,8 +773,8 @@ export default function Home() {
                     priority
                     unoptimized
                     className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
-                        ? "object-[72%_center] md:object-center"
-                        : "object-center"
+                      ? "object-[72%_center] md:object-center"
+                      : "object-center"
                       }`}
                   />
 
@@ -802,10 +811,10 @@ export default function Home() {
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
                     <div
                       className={`px-[28px] w-full ${HERO_SLIDES[currentSlide].id === 2
-                          ? "pt-[min(30.4svh,259px)]"
-                          : HERO_SLIDES[currentSlide].id === 3
-                            ? "pt-[min(56.2svh,479px)]"
-                            : "pt-[min(18.6svh,159px)]"
+                        ? "pt-[min(30.4svh,259px)]"
+                        : HERO_SLIDES[currentSlide].id === 3
+                          ? "pt-[min(56.2svh,479px)]"
+                          : "pt-[min(18.6svh,159px)]"
                         }`}
                     >
                       <div className="max-w-[316px] flex flex-col gap-[22px]">
@@ -902,10 +911,10 @@ export default function Home() {
                   {/* Desktop Slide Content & Legend positioned statically within hero */}
                   <div
                     className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
-                        ? "md:pt-[clamp(165px,18.4vw,295px)]"
-                        : HERO_SLIDES[currentSlide].id === 3
-                          ? "md:pt-[clamp(150px,16.74vw,270px)]"
-                          : "md:pt-[clamp(170px,20.42vw,320px)]"
+                      ? "md:pt-[clamp(165px,18.4vw,295px)]"
+                      : HERO_SLIDES[currentSlide].id === 3
+                        ? "md:pt-[clamp(150px,16.74vw,270px)]"
+                        : "md:pt-[clamp(170px,20.42vw,320px)]"
                       }`}
                   >
                     {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
@@ -933,8 +942,8 @@ export default function Home() {
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1
                             className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
-                                ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
-                                : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
+                              ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
+                              : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
                               }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
@@ -949,10 +958,10 @@ export default function Home() {
                         {HERO_SLIDES[currentSlide].subhead && (
                           <p
                             className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
-                                ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
-                                : HERO_SLIDES[currentSlide].id === 4
-                                  ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
-                                  : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
+                              ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
+                              : HERO_SLIDES[currentSlide].id === 4
+                                ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
+                                : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
                               }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
@@ -1142,8 +1151,8 @@ export default function Home() {
                     type="button"
                     onClick={() => setCurrentSlide(idx)}
                     className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
-                        ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
-                        : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
+                      ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
+                      : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
                       }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
@@ -1195,7 +1204,7 @@ export default function Home() {
             {pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start pt-[62px] pb-[26px] px-[24px] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
+                className={`min-w-full md:min-w-0 snap-center snap-always flex flex-col items-start justify-start pt-[62px] pb-[42px] px-[24px] md:py-[clamp(64px,8.26vw,119px)] md:px-[clamp(36px,6.32vw,120px)] ${idx < 2 ? "md:border-r md:border-[#FFFFFF4D]" : ""
                   } hover:bg-[linear-gradient(146.59deg,#004063_4.52%,#000000_49.04%)] cursor-pointer group`}
               >
                 <div className="flex flex-col w-full h-full justify-between">
@@ -1221,7 +1230,7 @@ export default function Home() {
                     >
                       {pillar.subtitle}
                     </h3>
-                    <div className="h-[14px] md:h-[clamp(8px,0.83vw,12px)]" />
+                    <div className="h-[22px] md:h-[clamp(8px,0.83vw,12px)]" />
                     <p
                       className="text-[#AEAEAE] group-hover:text-white text-[12px] md:text-[clamp(11px,0.83vw,14px)] leading-[145%] md:leading-[130%] font-normal transition-colors"
                       style={{
@@ -1244,16 +1253,16 @@ export default function Home() {
                       {pillar.desc2}
                     </p>
                   </div>
-                  <div className="mt-[28px] md:mt-[clamp(40px,4.72vw,68px)]">
+                  <div className="mt-[36px] md:mt-[clamp(40px,4.72vw,68px)]">
                     <Link href={pillar.href} className="contents">
-                      <HoverButton theme="transparent-white">
+                      <HoverButton theme="transparent-white" mobileCompact>
                         {(hovered) => (
                           <>
                             Know more
                             <div className="relative inline-block w-4 h-4">
                               <Image
                                 src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt=""
+                                alt={`${pillar.title} icon`}
                                 width={16}
                                 height={16}
                                 className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1266,7 +1275,7 @@ export default function Home() {
                               >
                                 <Image
                                   src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                                  alt=""
+                                  alt={`${pillar.title} icon hover`}
                                   width={16}
                                   height={16}
                                   className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1284,7 +1293,7 @@ export default function Home() {
           </div>
 
           {/* Mobile carousel indicator dots */}
-          <div className="w-full md:hidden px-[24px] pt-[12px] pb-[56px] flex justify-start items-center gap-[3px]">
+          <div className="w-full md:hidden px-[24px] pt-0 pb-[62px] flex justify-start items-center gap-[3px]">
             {pillars.map((_, i) => (
               <div
                 key={i}
@@ -1297,10 +1306,10 @@ export default function Home() {
       </section>
 
       {/* ── PRODUCT SECTION (MOBILE - FIGMA NODE 13571:3104) ── */}
-      <section className="md:hidden bg-[#0F0F0F] text-white pt-[56px] pb-[32px] overflow-hidden">
+      <section className="md:hidden bg-[#0F0F0F] text-white pt-[50px] pb-[32px] overflow-hidden">
         <div className="px-[24px]">
           <div className="flex items-start justify-between gap-4">
-            <div className="max-w-[215px]">
+            <div className="max-w-[203px]">
               <h3
                 style={{
                   fontFamily: "'Inter Tight', sans-serif",
@@ -1318,7 +1327,7 @@ export default function Home() {
                   fontFamily: "'Inter Tight', sans-serif",
                   fontWeight: 500,
                   fontSize: "28px",
-                  lineHeight: "105%",
+                  lineHeight: "115%",
                   color: "#FFFFFF",
                 }}
               >
@@ -1328,18 +1337,18 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="pt-[28px] flex-shrink-0">
+            <div className="pt-[47px] flex-shrink-0">
               <Link href="/portfolio" className="contents">
-                <HoverButton theme="transparent-white">
+                <HoverButton theme="transparent-white" mobileCompact>
                   {(hovered) => (
                     <>
                       Know more
-                      <div className="relative inline-block w-3.5 h-3.5">
+                      <div className="relative inline-block w-3 h-3">
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                          alt=""
-                          width={14}
-                          height={14}
+                          alt="icon default"
+                          width={12}
+                          height={12}
                           className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
                         />
                       </div>
@@ -1350,7 +1359,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-[28px]">
+          <div className="mt-[62px]">
             <p
               style={{
                 fontFamily: "'Manrope', sans-serif",
@@ -1361,7 +1370,7 @@ export default function Home() {
               }}
             >
               WAE&apos;s portfolio brings together in-situ purification, water conditioning, thermal management, carbonation and hygienic dispensing to deliver application-specific potable water—
-              <span style={{ fontWeight: 400 }}>mineralised or alkaline – Still or sparkling</span>
+              <strong className="font-bold text-[#AEAEAE]">mineralised or alkaline – Still or sparkling</strong>
               {productDescExpanded ? (
                 <>
                   —in conformity with <span style={{ fontWeight: 400 }}>BIS IS 10500 standards</span>.{" "}
@@ -1447,11 +1456,10 @@ export default function Home() {
             }}
             disabled={productMobileActiveIndex === 0}
             aria-label="Previous product"
-            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
-              productMobileActiveIndex === 0
-                ? "border-white/25 text-white/25 cursor-not-allowed"
-                : "border-white text-white cursor-pointer"
-            }`}
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${productMobileActiveIndex === 0
+              ? "border-white/25 text-white/25 cursor-not-allowed"
+              : "border-white text-white cursor-pointer"
+              }`}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M15 19l-7-7 7-7" />
@@ -1464,9 +1472,8 @@ export default function Home() {
               return (
                 <div
                   key={idx}
-                  className={`h-[4.65px] rounded-full transition-all duration-300 ${
-                    idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
-                  }`}
+                  className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === activeDot ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                    }`}
                 />
               )
             })}
@@ -1479,11 +1486,10 @@ export default function Home() {
             }}
             disabled={productMobileActiveIndex >= figmaProducts.length - 1}
             aria-label="Next product"
-            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
-              productMobileActiveIndex >= figmaProducts.length - 1
-                ? "border-white/25 text-white/25 cursor-not-allowed"
-                : "border-white text-white cursor-pointer"
-            }`}
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${productMobileActiveIndex >= figmaProducts.length - 1
+              ? "border-white/25 text-white/25 cursor-not-allowed"
+              : "border-white text-white cursor-pointer"
+              }`}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M9 5l7 7-7 7" />
@@ -1545,7 +1551,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt=""
+                            alt="icon default"
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1558,7 +1564,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
+                              alt="icon hover"
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1685,8 +1691,8 @@ export default function Home() {
               onClick={() => handleProductScrollNav("left")}
               disabled={!productCanScrollLeft}
               className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollLeft
-                  ? "border-white/20 text-white/20 cursor-not-allowed"
-                  : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
+                ? "border-white/20 text-white/20 cursor-not-allowed"
+                : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
                 }`}
               aria-label="Previous products"
             >
@@ -1699,8 +1705,8 @@ export default function Home() {
               onClick={() => handleProductScrollNav("right")}
               disabled={!productCanScrollRight}
               className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!productCanScrollRight
-                  ? "border-white/20 text-white/20 cursor-not-allowed"
-                  : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
+                ? "border-white/20 text-white/20 cursor-not-allowed"
+                : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
                 }`}
               aria-label="Next products"
             >
@@ -1716,7 +1722,7 @@ export default function Home() {
       <section className="md:hidden bg-[#0F0F0F] text-white pt-[48px] pb-[48px] overflow-hidden">
         <div className="px-[24px]">
           <div className="flex items-start justify-between gap-4">
-            <div className="max-w-[215px]">
+            <div className="max-w-[203px]">
               <span
                 style={{
                   fontFamily: "'Inter Tight', sans-serif",
@@ -1735,7 +1741,7 @@ export default function Home() {
                   fontFamily: "'Inter Tight', sans-serif",
                   fontWeight: 500,
                   fontSize: "28px",
-                  lineHeight: "105%",
+                  lineHeight: "115%",
                   color: "#FFFFFF",
                 }}
               >
@@ -1745,17 +1751,17 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="pt-[28px] flex-shrink-0">
-              <HoverButton theme="transparent-white" onClick={() => setSolutionsModalOpen(true)}>
+            <div className="pt-[47px] flex-shrink-0">
+              <HoverButton theme="transparent-white" mobileCompact onClick={() => setSolutionsModalOpen(true)}>
                 {(hovered) => (
                   <>
                     Know more
-                    <div className="relative inline-block w-3.5 h-3.5">
+                    <div className="relative inline-block w-3 h-3">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt=""
-                        width={14}
-                        height={14}
+                        alt="icon default"
+                        width={12}
+                        height={12}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
                       />
                     </div>
@@ -1765,7 +1771,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-[28px]">
+          <div className="mt-[62px]">
             <p
               style={{
                 fontFamily: "'Manrope', sans-serif",
@@ -1861,11 +1867,10 @@ export default function Home() {
             }}
             disabled={solutionMobileActiveIndex === 0}
             aria-label="Previous solution"
-            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
-              solutionMobileActiveIndex === 0
-                ? "border-white/25 text-white/25 cursor-not-allowed"
-                : "border-white text-white cursor-pointer"
-            }`}
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${solutionMobileActiveIndex === 0
+              ? "border-white/25 text-white/25 cursor-not-allowed"
+              : "border-white text-white cursor-pointer"
+              }`}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M15 19l-7-7 7-7" />
@@ -1876,9 +1881,8 @@ export default function Home() {
             {figmaSolutions.map((_, idx) => (
               <div
                 key={idx}
-                className={`h-[4.65px] rounded-full transition-all duration-300 ${
-                  idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
-                }`}
+                className={`h-[4.65px] rounded-full transition-all duration-300 ${idx === solutionMobileActiveIndex ? "w-[12.8px] bg-[#D9D9D9]" : "w-[4.65px] bg-[#5A5A5A]"
+                  }`}
               />
             ))}
           </div>
@@ -1890,11 +1894,10 @@ export default function Home() {
             }}
             disabled={solutionMobileActiveIndex >= figmaSolutions.length - 1}
             aria-label="Next solution"
-            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${
-              solutionMobileActiveIndex >= figmaSolutions.length - 1
-                ? "border-white/25 text-white/25 cursor-not-allowed"
-                : "border-white text-white cursor-pointer"
-            }`}
+            className={`w-[27px] h-[27px] rounded-full border flex items-center justify-center transition-colors ${solutionMobileActiveIndex >= figmaSolutions.length - 1
+              ? "border-white/25 text-white/25 cursor-not-allowed"
+              : "border-white text-white cursor-pointer"
+              }`}
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M9 5l7 7-7 7" />
@@ -1952,7 +1955,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt=""
+                            alt="icon default"
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -1965,7 +1968,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
+                              alt="icon hover"
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2020,8 +2023,8 @@ export default function Home() {
                     onClick={() => handleSolutionScrollNav("left")}
                     disabled={!solutionCanScrollLeft}
                     className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollLeft
-                        ? "border-white/20 text-white/20 cursor-not-allowed"
-                        : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
+                      ? "border-white/20 text-white/20 cursor-not-allowed"
+                      : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
                       }`}
                     aria-label="Previous solutions"
                   >
@@ -2034,8 +2037,8 @@ export default function Home() {
                     onClick={() => handleSolutionScrollNav("right")}
                     disabled={!solutionCanScrollRight}
                     className={`w-[41px] h-[41px] rounded-full border flex items-center justify-center transition-colors ${!solutionCanScrollRight
-                        ? "border-white/20 text-white/20 cursor-not-allowed"
-                        : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
+                      ? "border-white/20 text-white/20 cursor-not-allowed"
+                      : "border-white text-white hover:bg-white hover:text-black cursor-pointer"
                       }`}
                     aria-label="Next solutions"
                   >
@@ -2241,7 +2244,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt=""
+                            alt="icon default"
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2254,7 +2257,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
+                              alt="icon hover"
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2528,7 +2531,7 @@ export default function Home() {
                     <div className="relative inline-block w-3.5 h-3.5">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt=""
+                        alt="icon default"
                         width={14}
                         height={14}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2632,7 +2635,7 @@ export default function Home() {
                       <div className="relative inline-block w-4 h-4">
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                          alt=""
+                          alt="icon default"
                           width={16}
                           height={16}
                           className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2645,7 +2648,7 @@ export default function Home() {
                         >
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt=""
+                            alt="icon hover"
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -2715,7 +2718,7 @@ export default function Home() {
         </div>
 
         {/* Mobile Layout */}
-        <div className="w-full md:hidden flex flex-col relative z-10 py-[77px] px-[25px]">
+        <div className="w-full md:hidden flex flex-col relative z-10 pt-[77px] pb-[62px] px-[25px] border-t border-[#2C2C2C]">
           <p
             style={{
               fontFamily: "'Inter Tight', sans-serif",
@@ -2754,16 +2757,16 @@ export default function Home() {
           </p>
           <div className="mt-[28px]">
             <Link href="/sustainability" className="contents">
-              <HoverButton theme="transparent-white">
+              <HoverButton theme="transparent-white" mobileCompact>
                 {(hovered) => (
                   <>
                     Know more
-                    <div className="relative inline-block w-3.5 h-3.5">
+                    <div className="relative inline-block w-3 h-3">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt=""
-                        width={14}
-                        height={14}
+                        alt="icon default"
+                        width={12}
+                        height={12}
                         className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
                       />
                     </div>
@@ -2775,7 +2778,7 @@ export default function Home() {
 
           {/* Stacked 1-col stats */}
           <div className="flex flex-col w-full mt-[60px]">
-            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
+            <div className="h-[125px] border-b-[0.8px] border-white/25 flex flex-col justify-center">
               <Counter
                 value={1012120.45}
                 suffix="+"
@@ -2796,7 +2799,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
+            <div className="h-[125px] border-b-[0.8px] border-white/25 flex flex-col justify-center">
               <Counter
                 value={12185.45}
                 suffix="+"
@@ -2817,7 +2820,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="h-[125px] border-b border-white/25 flex flex-col justify-center">
+            <div className="h-[125px] border-b-[0.8px] border-white/25 flex flex-col justify-center">
               <Counter
                 value={22253.65}
                 suffix="+"
@@ -2889,7 +2892,7 @@ export default function Home() {
                     <div className="relative inline-block w-4 h-4 ml-2">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt=""
+                        alt="icon default"
                         width={16}
                         height={16}
                         className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -2902,7 +2905,7 @@ export default function Home() {
                       >
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt=""
+                          alt="icon hover"
                           width={16}
                           height={16}
                           className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -2938,7 +2941,7 @@ export default function Home() {
                         {blog.heroImage ? (
                           <Image
                             src={blog.heroImage}
-                            alt={blog.title.replace(/\s+Tst$/i, "")}
+                            alt={blog.title}
                             fill
                             className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                           />
@@ -3053,7 +3056,7 @@ export default function Home() {
               return (
                 <div
                   key={blog.id}
-                  className="w-[330px] flex-shrink-0 snap-start border-r border-[#333333] pr-[14px] flex flex-col justify-between"
+                  className="w-[330px] min-h-[455px] flex-shrink-0 snap-start border-r border-[#333333] pr-[14px] flex flex-col justify-between"
                 >
                   <Link href={blogUrl} className="contents">
                     <div className="group cursor-pointer flex flex-col h-full justify-between">
@@ -3062,7 +3065,7 @@ export default function Home() {
                           {blog.heroImage ? (
                             <Image
                               src={blog.heroImage}
-                              alt={blog.title.replace(/\s+Tst$/i, "")}
+                              alt={blog.title}
                               fill
                               className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                             />
@@ -3102,14 +3105,14 @@ export default function Home() {
 
                       <div className="pt-[30px]">
                         <span
+                          className="inline-block underline underline-offset-[3px] decoration-1"
                           style={{
                             fontFamily: "'Manrope', sans-serif",
                             fontWeight: 400,
                             fontSize: "12px",
                             lineHeight: "18px",
                             color: "#FFFFFF",
-                            textDecoration: "underline",
-                            textUnderlineOffset: "3px",
+                            textDecorationSkipInk: "auto",
                           }}
                         >
                           Read Article
@@ -3177,7 +3180,7 @@ export default function Home() {
                     <div className="relative inline-block w-4 h-4">
                       <Image
                         src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                        alt=""
+                        alt="icon default"
                         width={16}
                         height={16}
                         className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -3190,7 +3193,7 @@ export default function Home() {
                       >
                         <Image
                           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt=""
+                          alt="icon hover"
                           width={16}
                           height={16}
                           className={hovered ? "brightness-0" : "brightness-0 invert"}
@@ -3385,7 +3388,7 @@ export default function Home() {
                   <div className="relative w-3.5 h-3.5 flex-shrink-0">
                     <Image
                       src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                      alt=""
+                      alt="arrow"
                       width={14}
                       height={14}
                       className="brightness-0 invert"
@@ -3520,7 +3523,7 @@ export default function Home() {
             <span>JOIN US</span>
             <Image
               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-              alt=""
+              alt="join us arrow"
               width={10}
               height={10}
               className="brightness-0 invert"
@@ -3580,7 +3583,7 @@ export default function Home() {
                         <div className="relative inline-block w-4 h-4 ml-2">
                           <Image
                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                            alt=""
+                            alt="icon default"
                             width={16}
                             height={16}
                             className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
@@ -3593,7 +3596,7 @@ export default function Home() {
                           >
                             <Image
                               src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
+                              alt="icon hover"
                               width={16}
                               height={16}
                               className={hovered ? "filter-wae-blue" : "brightness-0 invert"}
