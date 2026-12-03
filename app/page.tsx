@@ -1253,7 +1253,7 @@ export default function Home() {
                       {pillar.desc2}
                     </p>
                   </div>
-                  <div className="mt-[36px] md:mt-[clamp(40px,4.72vw,68px)]">
+                  <div className="mt-[63px] md:mt-[clamp(40px,4.72vw,68px)]">
                     <Link href={pillar.href} className="contents">
                       <HoverButton theme="transparent-white" mobileCompact>
                         {(hovered) => (
@@ -2718,7 +2718,7 @@ export default function Home() {
         </div>
 
         {/* Mobile Layout */}
-        <div className="w-full md:hidden flex flex-col relative z-10 pt-[77px] pb-[62px] px-[25px] border-t border-[#2C2C2C]">
+        <div className="w-full md:hidden flex flex-col relative z-10 pt-[77px] pb-0 px-[25px] border-t border-[#2C2C2C]">
           <p
             style={{
               fontFamily: "'Inter Tight', sans-serif",
