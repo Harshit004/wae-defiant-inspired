@@ -6756,5 +6756,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Fucha hasbend pice",
     "type": "contact-us",
     "createdAt": "2026-12-03T04:59:58.454Z"
+  },
+  "ed2812b8-cee9-4c2e-be51-796fc0a224fa": {
+    "id": "ed2812b8-cee9-4c2e-be51-796fc0a224fa",
+    "fullName": "Himanshu Gupta",
+    "companyName": "Rama Foods",
+    "email": "himanshu.hg187@gmail.com",
+    "phone": "8505948068",
+    "city": "Jhansi",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLziNd0xmcxMK4qJhwSh6p_H0&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx4y_S7V8zq1XMURXXarxeb8hAwshPN75nGnMMCDJjh3ayvTZHEBBjQaAvelEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-03T14:31:59.062Z"
   }
 };
