@@ -109,10 +109,10 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", di
         ...(mobileCompact
           ? {}
           : {
-              gap: "0.55vw",
-              padding: "10.5px 16px",
-              fontSize: "10px",
-            }),
+            gap: "0.55vw",
+            padding: "10.5px 16px",
+            fontSize: "10px",
+          }),
         fontFamily: "'Manrope', sans-serif",
         fontWeight: 500,
         lineHeight: "100%",
@@ -2844,7 +2844,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="w-full bg-black">
+      <div className="hidden md:block w-full bg-black">
         <div className="w-full h-px bg-white/20" />
       </div>
 
@@ -3056,7 +3056,7 @@ export default function Home() {
               return (
                 <div
                   key={blog.id}
-                  className="w-[330px] min-h-[455px] flex-shrink-0 snap-start border-r border-[#333333] pr-[14px] flex flex-col justify-between"
+                  className="w-[330px] min-h-[455px] flex-shrink-0 snap-start border-r-[0.8px] border-[#333333] last:border-r-0 pr-[14px] last:pr-0 flex flex-col justify-between"
                 >
                   <Link href={blogUrl} className="contents">
                     <div className="group cursor-pointer flex flex-col h-full justify-between">
