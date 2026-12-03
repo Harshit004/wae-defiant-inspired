@@ -6720,5 +6720,41 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-02T05:32:48.041Z"
+  },
+  "7bec6b77-0b7c-4d39-8c45-28fe1d6c2f23": {
+    "id": "7bec6b77-0b7c-4d39-8c45-28fe1d6c2f23",
+    "fullName": "Amarpreet",
+    "companyName": "Tellecalling",
+    "email": "kauramarpreet387@gmail.com",
+    "phone": "7347361735",
+    "city": "Amritsar",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Need work",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T09:46:41.462Z"
+  },
+  "127ac9a2-68d9-488d-930c-e1d60ef14d46": {
+    "id": "127ac9a2-68d9-488d-930c-e1d60ef14d46",
+    "fullName": "Raju",
+    "companyName": "Nimmakaraju",
+    "email": "nimmakaraju02@gmail.com",
+    "phone": "7989791803",
+    "city": "Rajesh",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIoeDQy7-0mAMVUrDYBR0SaRNrEAEYASAAEgKNHPD_BwE",
+    "message": "Kavali",
+    "type": "contact-us",
+    "createdAt": "2026-12-02T10:21:25.259Z"
+  },
+  "cc0aaffd-c66c-4114-9093-f323cb900785": {
+    "id": "cc0aaffd-c66c-4114-9093-f323cb900785",
+    "fullName": "Arti",
+    "companyName": "Kumari",
+    "email": "manya28032026@gmail.com",
+    "phone": "7599334133",
+    "city": "Aligarh",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=CjwKCAiAoL_YBhAnEiwADSU8Eok03Iv385Zp94wAM8YBLZGQSudqCCiQoFonMlEvh455BbHf6XzMYRoCqp8QAvD_BwE",
+    "message": "Fucha hasbend pice",
+    "type": "contact-us",
+    "createdAt": "2026-12-03T04:59:58.454Z"
   }
 };
