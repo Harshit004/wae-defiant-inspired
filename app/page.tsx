@@ -8,6 +8,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
 import StatusQuoPopup from "@/components/StatusQuoPopup"
+import LightweightRipple from "@/components/LightweightRipple"
 import { BLOGS } from "@/data/blogs"
 import ContactSectionDark from "@/components/contact-section-dark"
 
@@ -702,26 +703,12 @@ export default function Home() {
                 <>
                   {/* Mobile Background */}
                   <div className="md:hidden absolute top-[107px] bottom-0 left-0 right-0 w-full opacity-40">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
-                      alt="Landing Hero Banner"
-                      fill
-                      priority
-                      unoptimized
-                      className="object-cover object-center"
-                    />
+                    <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public" />
                   </div>
 
                   {/* Desktop Background */}
                   <div className="hidden md:block absolute top-[130px] left-0 right-0 w-full aspect-[1440/691] opacity-95">
-                    <Image
-                      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
-                      alt="Landing Hero Banner"
-                      fill
-                      priority
-                      unoptimized
-                      className="object-cover object-center"
-                    />
+                    <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public" />
                   </div>
 
                   {/* Hero Content Text */}
@@ -766,17 +753,7 @@ export default function Home() {
               ) : (
                 <div className="relative w-full h-full bg-black">
                   {/* Background image spans full screen width & natural 1440:872 height without bottom cropping */}
-                  <Image
-                    src={HERO_SLIDES[currentSlide].image!}
-                    alt={HERO_SLIDES[currentSlide].headline?.replace(/\n/g, " ") || `Hero Banner ${currentSlide + 1}`}
-                    fill
-                    priority
-                    unoptimized
-                    className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
-                      ? "object-[72%_center] md:object-center"
-                      : "object-center"
-                      }`}
-                  />
+                  <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
 
                   {/* Top and bottom gradients for Carbon Neutral Water banner */}
                   {HERO_SLIDES[currentSlide].id === 2 && (
