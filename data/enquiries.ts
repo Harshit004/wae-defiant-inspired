@@ -6848,5 +6848,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI5vCrnfi4mAMVNdhzAR2fMjj_EAEYASAAEgInJ_D_BwE",
     "type": "product",
     "createdAt": "2026-12-04T04:44:23.002Z"
+  },
+  "7c389ec0-a592-46a0-9b57-40f831eec8e2": {
+    "id": "7c389ec0-a592-46a0-9b57-40f831eec8e2",
+    "fullName": "Prathap",
+    "companyName": "Bhavani Technologies Private Limited",
+    "email": "bhavanitechnologiespvtltd@gmail.com",
+    "phone": "9353673756",
+    "city": "Mysuru",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Required Distributionship",
+    "type": "contact-us",
+    "createdAt": "2026-12-04T05:05:19.980Z"
   }
 };
