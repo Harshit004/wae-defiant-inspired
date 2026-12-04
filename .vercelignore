@@ -1,0 +1,6 @@
+.codegraph/
+.figma-tmp/
+.git/
+*.sock
+tsconfig.tsbuildinfo
+diff.txt

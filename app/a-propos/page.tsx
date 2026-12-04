@@ -1,0 +1,1101 @@
+"use client"
+
+import type { FC, ReactNode } from "react"
+import Link from "next/link"
+import Header from "@/components/header"
+import Footer from "@/components/footer"
+import images from "@/data/images.json"
+
+const CONTAINER = "w-full px-6 sm:px-8 md:px-[7.5vw]"
+
+interface TeamMember {
+  name: string
+  role: string
+  image: string
+  linkedin?: string
+}
+
+const RETAINED_PILLARS = [
+  {
+    number: "01",
+    title: "Environmental Stewardship (Planet) -",
+    description:
+      "Operating within planetary boundaries: decarbonizing across Scope 1, 2 and 3 emissions, setting science-based targets toward net zero, protecting water and biodiversity, and designing waste out of the value chain. Nature is not an externality; it is the ultimate balance sheet.",
+  },
+  {
+    number: "02",
+    title: "Social Equity (People) -",
+    description:
+      "Creating shared value for every stakeholder: safe and dignified work, diversity, equity and inclusion, human rights due diligence across the supply chain, and a just transition that leaves no community behind. A business licensed by society must return value to society.",
+  },
+  {
+    number: "03",
+    title: "Economic Resilience (Profit) -",
+    description:
+      "Generating durable, long-term value instead of short-term extraction: responsible growth, integrated risk management and investment in natural and human capital. Profit is not the purpose; it is the means by which purpose endures. Together these form the first triad, the what of sustainability: the outcomes WAE exists to deliver.",
+  },
+]
+
+const ADDED_PILLARS = [
+  {
+    number: "04",
+    title: "Ethical Governance (Integrity) -",
+    description:
+      "Embedding transparent oversight, principled decision-making, regulatory discipline, and institutional accountability across every level of enterprise—ensuring that sustainability commitments are verifiable, defensible, and backed by governance systems.",
+  },
+  {
+    number: "05",
+    title: "Cultural Continuity (Identity) -",
+    description:
+      "Honouring the heritage, knowledge and values of the communities where WAE operates, and building an internal culture in which sustainability is a shared mindset, not a compliance exercise.",
+  },
+  {
+    number: "06",
+    title: "Technological Innovation (Ingenuity) -",
+    description:
+      "Harnessing clean technology, digitalisation, data and circular design to decouple growth from resource consumption. Innovation is the multiplier that converts commitment into capability and ambition into measurable impact.",
+  },
+]
+
+const HEXAGON_VERTICES = [
+  { label: "Environmental Stewardship", sub: "Planet", position: "top-0 left-1/2 -translate-x-1/2 text-center" },
+  { label: "Social Equity", sub: "People", position: "top-[24%] right-0 text-center" },
+  { label: "Cultural Continuity", sub: "Identity", position: "bottom-[24%] right-0 text-center" },
+  { label: "Ethical Governance", sub: "Integrity", position: "bottom-0 left-1/2 -translate-x-1/2 text-center" },
+  { label: "Technological Innovation", sub: "Ingenuity", position: "bottom-[24%] left-0 text-center" },
+  { label: "Economic Resilience", sub: "Prosperity", position: "top-[24%] left-0 text-center" },
+]
+
+const EXECUTIVE_LEADERSHIP: TeamMember[] = [
+  {
+    name: "Alka Mehta",
+    role: "Executive director",
+    image: images["a-propos/team-alka-mehta.png"],
+  },
+  {
+    name: "Nayna Swati Dewesar",
+    role: "Corporate Finance & Commercial",
+    image: images["a-propos/team-nayna-dewesar.png"],
+    linkedin: "https://www.linkedin.com/in/nayna-swati-dewesar-62414a35",
+  },
+  {
+    name: "Satinder Kaur",
+    role: "Chief Revenue Officer",
+    image: images["a-propos/team-satinder-kaur.png"],
+    linkedin: "https://www.linkedin.com/in/ksatinder",
+  },
+  {
+    name: "Meenakshi Bora",
+    role: "VP - Client Relations & Operations",
+    image: images["a-propos/team-meenakshi-bora.png"],
+    linkedin: "https://www.linkedin.com/in/meenakshi-bora-005909aa/",
+  },
+]
+
+const DIRECTORS: TeamMember[] = [
+  {
+    name: "Avnesh Sharma",
+    role: "Director - Customer Value Management",
+    image: images["a-propos/team-avnesh-sharma.png"],
+    linkedin: "https://www.linkedin.com/in/avneshsharma",
+  },
+  {
+    name: "Saumya Saran",
+    role: "Director - Business Partnership",
+    image: images["a-propos/team-saumya-saran.png"],
+  },
+  {
+    name: "Rashmi Bhatia",
+    role: "Director - Finance & Accounts",
+    image: images["a-propos/team-rashmi-bhatia.png"],
+    linkedin: "https://www.linkedin.com/in/rashmi-bhatia-6987695a/",
+  },
+  {
+    name: "Vinita Malik",
+    role: "Director - Strategy & Operations",
+    image: images["a-propos/team-vinita-malik.png"],
+  },
+]
+
+const AVPS: TeamMember[] = [
+  {
+    name: "Narender Kumar",
+    role: "AVP - Production",
+    image: images["a-propos/team-narender-kumar.png"],
+  },
+  {
+    name: "Shivika Singh",
+    role: "AVP - Marketing",
+    image: images["a-propos/team-shivika-singh.png"],
+  },
+  {
+    name: "Shivani Sharma",
+    role: "AVP - Operations",
+    image: images["a-propos/team-shivani-sharma.png"],
+  },
+  {
+    name: "Mamta Gautam",
+    role: "AVP - Sales",
+    image: images["a-propos/team-mamta-gautam.png"],
+  },
+  {
+    name: "Susheta Nailwal",
+    role: "AVP - Sales",
+    image: images["a-propos/team-susheta-nailwal.png"],
+  },
+  {
+    name: "Akash Jain",
+    role: "AVP - Sales",
+    image: images["a-propos/team-akash-jain.png"],
+  },
+  {
+    name: "Ritendra Sharma",
+    role: "AVP - Sales",
+    image: images["a-propos/team-ritendra-sharma.png"],
+  },
+  {
+    name: "Biswajit Sen Chowdhury",
+    role: "AVP - HR",
+    image: images["a-propos/team-biswajit-chowdhury.png"],
+  },
+]
+
+const DarkActionButton: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
+  <Link
+    href={href}
+    className="group inline-flex items-center gap-2 border border-white px-4 py-2.5 text-[10px] font-['Manrope',sans-serif] font-medium text-white transition-colors duration-300 hover:bg-white hover:text-black"
+  >
+    <span>{children}</span>
+    <svg
+      width="8"
+      height="8"
+      viewBox="0 0 8 8"
+      fill="none"
+      aria-hidden="true"
+      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+      <path d="M1 7L7 1M7 1H2M7 1V6" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  </Link>
+)
+
+const LinkedInBadge: FC<{ href?: string; name: string; size?: "sm" | "md" }> = ({
+  href,
+  name,
+  size = "sm",
+}) => {
+  const dimensions = size === "md" ? "w-8 h-8" : "w-6 h-6"
+  const iconSize = size === "md" ? 16 : 12
+
+  const glyph = (
+    <svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+    </svg>
+  )
+
+  if (!href) {
+    return (
+      <span
+        aria-label={`${name} LinkedIn`}
+        className={`${dimensions} inline-flex items-center justify-center border border-white text-white/80 shrink-0`}
+      >
+        {glyph}
+      </span>
+    )
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} on LinkedIn`}
+      className={`${dimensions} inline-flex items-center justify-center border border-white text-white transition-colors duration-300 hover:bg-white hover:text-black shrink-0`}
+    >
+      {glyph}
+    </a>
+  )
+}
+
+const SixHandsMark: FC = () => (
+  <svg
+    width="125"
+    height="133"
+    viewBox="0 0 125 133"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M74.6993 8.45328L112.495 30.7682L112.514 22.3198L74.7138 0L36.8219 22.1531L36.793 36.5296L43.9049 40.7366L81.8692 18.5394L74.6849 14.298L52.2578 27.4094L52.2722 21.5647L74.6993 8.45328Z"
+      fill="white"
+    />
+    <path
+      d="M19.42 26.5562L57.3505 4.4718L50.1516 0.235352L12.2211 22.3149L12.168 66.7192L24.4123 73.9368L31.5533 69.7837L31.6064 25.2961L24.3979 29.4933L24.3689 55.7701L19.3862 52.8379L19.42 26.5562Z"
+      fill="white"
+    />
+    <path
+      d="M7.21819 84.2314L7.34855 39.8271L0.13519 44.0342L0 88.4384L37.8388 110.69L50.1169 103.526L50.1459 95.1707L12.2347 72.8803L12.2106 81.3139L34.6039 94.4842L29.6115 97.3967L7.21819 84.2314Z"
+      fill="white"
+    />
+    <path
+      d="M50.3038 123.799L12.5037 101.479L12.4844 109.932L50.2845 132.252L88.1764 110.094L88.2054 95.7178L81.0934 91.5107L43.1339 113.708L50.3135 117.949L72.7406 104.838L72.7261 110.688L50.3038 123.799Z"
+      fill="white"
+    />
+    <path
+      d="M105.58 105.691L67.6445 127.776L74.8434 132.017L112.779 109.937L112.827 65.5331L100.583 58.3154L93.4417 62.4685L93.3886 106.951L100.597 102.759L100.626 76.4821L105.609 79.4143L105.58 105.691Z"
+      fill="white"
+    />
+    <path
+      d="M117.783 48.0187L117.653 92.423L124.866 88.2111L125.001 43.8068L87.1626 21.5605L74.8893 28.7243L74.8555 37.0795L112.767 59.3699L112.791 50.9313L90.3975 37.7659L95.3947 34.8534L117.783 48.0187Z"
+      fill="white"
+    />
+  </svg>
+)
+
+const TeamPortraitCard: FC<{
+  member: TeamMember
+  aspectClass: string
+  imageClassName?: string
+  compact?: boolean
+}> = ({ member, aspectClass, imageClassName = "object-cover object-top", compact = false }) => (
+  <article className="flex flex-col">
+    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-6`}>
+      <img
+        src={member.image}
+        alt={member.name}
+        loading="lazy"
+        className={`w-full h-full ${imageClassName}`}
+      />
+    </div>
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <h3
+          className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] ${
+            compact ? "text-[18px] md:text-[22px]" : "text-[20px] md:text-[22px]"
+          }`}
+        >
+          {member.name}
+        </h3>
+        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[12px] text-white/85 leading-[1.2]">
+          {member.role}
+        </p>
+      </div>
+      <LinkedInBadge href={member.linkedin} name={member.name} size={compact ? "sm" : "md"} />
+    </div>
+  </article>
+)
+
+const AProposPage: FC = () => {
+  return (
+    <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-hidden">
+      <Header transparentBg />
+
+      {/* 1. HERO / THE IDENTITY */}
+      <section className="w-full pt-[128px] md:pt-[223px] pb-16 md:pb-[130px]">
+        <div className={CONTAINER}>
+          <p className="font-['Inter_Tight',sans-serif] font-medium text-[14px] md:text-[16px] text-[#AEAEAE99] mb-6 md:mb-9">
+            The Identity
+          </p>
+          <h1
+            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-10 md:mb-[68px]"
+            style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
+          >
+            Six Hands, One Horizon : The WAE
+            <br className="hidden md:inline" /> Brand Narrative
+          </h1>
+          <div className="w-full aspect-[1224/555] bg-[#141414] overflow-hidden">
+            <img
+              src={images["a-propos/hero-banner.png"]}
+              alt="Six Hands, One Horizon — WAE Brand Narrative"
+              fetchPriority="high"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. PROLOGUE : THE GEOMETRY OF SUSTAINABILITY */}
+      <section className="w-full pb-20 md:pb-[102px]">
+        <div className={CONTAINER}>
+          <p className="font-['Manrope',sans-serif] font-normal text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+            The Geometry of Sustainability
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
+            <div className="lg:col-span-6 lg:pr-12 lg:border-r lg:border-white/30 flex flex-col justify-between">
+              <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                Prologue : The Logic of Six.
+              </h2>
+              <div className="mt-12 lg:mt-24">
+                <SixHandsMark />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 lg:pl-12 flex flex-col">
+              <div className="pb-12 md:pb-[58px] border-b border-white/30">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-6">
+                  Six. The perfect number
+                </h3>
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                  <p>
+                    Wholesome in form. Freedom in motion. Balance by Design. It needs nothing outside itself
+                    to be complete. <span className="text-white font-medium">Pythagoras</span> read in it the
+                    harmony of parts with the whole, and{" "}
+                    <span className="text-white font-medium">Saint Augustine</span> wrote that creation was
+                    completed in six days because six signifies perfection.
+                  </p>
+                  <p>
+                    This principle of systemic completeness and interdependence provides the conceptual
+                    architecture for WAE’s sustainability identity.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-12 md:pt-[58px]">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-6">
+                  The Mark: Six Hands, One Covenant
+                </h3>
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                  <p>
+                    The new WAE logo joins six hands in a single form: six commitments, one indivisible purpose.
+                  </p>
+                  <p>
+                    The hand is humanity&apos;s oldest symbol of agency, stewardship and pledge. Six hands
+                    converging declare that sustainability is not a department or a disclosure. It is a
+                    collective act of custodianship shared by everyone.
+                  </p>
+                  <p className="text-white font-semibold pt-2">The mark carries three readings:</p>
+                  <p>
+                    <span className="text-white">• Unity in plurality - </span>
+                    Each hand is distinct, yet none completes the form alone. This is systems thinking made
+                    visible: value emerges from interdependence, not isolation.
+                  </p>
+                  <p>
+                    <span className="text-white">• Reciprocity - </span>
+                    Hands reaching toward one another both give and receive. The mark expresses a regenerative,
+                    not extractive, relationship with people and planet.
+                  </p>
+                  <p>
+                    <span className="text-white">• Continuity - </span>
+                    The circle has no beginning and no end. It echoes the circular economy and the
+                    intergenerational promise of the{" "}
+                    <span className="text-white">
+                      Brundtland Report: meeting today&apos;s needs without compromising the ability of future
+                      generations to meet theirs.
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. THE PILLARS & HEXAGONAL COVENANT (GRADIENT BAND) */}
+      <div
+        className="w-full"
+        style={{
+          background: "linear-gradient(146deg, rgba(0, 64, 99, 1) 5%, rgba(0, 0, 0, 1) 56%)",
+        }}
+      >
+        {/* 3A & 3B: RETAINED & ADDED PILLARS */}
+        <section className="w-full pt-20 md:pt-[92px] pb-20 md:pb-[102px]">
+          <div className={CONTAINER}>
+            <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+              <p className="font-['Manrope',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                The Pillars
+              </p>
+
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-14 md:mb-[115px]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white max-w-[820px]">
+                  The Foundation : Three Pillars Retained
+                </h2>
+                <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                  WAE keeps its three original pillars because they remain the load-bearing structure of
+                  sustainability, codified in John Elkington&apos;s{" "}
+                  <span className="text-white font-medium">
+                    Triple Bottom Line of People, Planet and Profit
+                  </span>
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 mb-24 md:mb-[126px]">
+                {RETAINED_PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.number}
+                    className="border-l border-white/30 pl-6 md:pl-12 md:pr-10 flex flex-col"
+                  >
+                    <span className="font-['Inter_Tight',sans-serif] font-medium text-[32px] md:text-[40px] leading-none text-white mb-10 md:mb-14">
+                      {pillar.number}
+                    </span>
+                    <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                      <span className="text-white font-medium">{pillar.title}</span> {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-14 md:mb-[125px]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white max-w-[650px]">
+                  The Evolution : Three Pillars Added
+                </h2>
+                <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                  The first three pillars define what sustainability must achieve; the three new pillars
+                  define how it is secured, sustained and given meaning. WAE adds them to create the hexagon.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">
+                {ADDED_PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.number}
+                    className="border-l border-white/30 pl-6 md:pl-12 md:pr-10 flex flex-col"
+                  >
+                    <span className="font-['Inter_Tight',sans-serif] font-medium text-[32px] md:text-[40px] leading-none text-white mb-10 md:mb-14">
+                      {pillar.number}
+                    </span>
+                    <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                      <span className="text-white font-medium">{pillar.title}</span> {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3C: POLICY LIBRARY / THE HEXAGONAL COVENANT */}
+        <section className="w-full pb-20 md:pb-[96px]">
+          <div className={CONTAINER}>
+            <div className="border-t border-white/30 pt-20 md:pt-[94px]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-5">
+                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[14px] md:text-[16px] text-[#AEAEAE99] mb-4">
+                    Policy Library
+                  </p>
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-8">
+                    The Hexagonal Covenant
+                  </h2>
+                  <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[432px] mb-12 md:mb-28">
+                    The six pillars are not a list but a system: each is load-bearing, and removing any one
+                    collapses the structure.
+                  </p>
+
+                  <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[385px]">
+                    <p>
+                      <span className="text-white font-bold">The WAE hexagon -</span> six pillars around one
+                      purpose
+                    </p>
+                    <p>
+                      The retained triad defines the outcomes; the new triad provides the conditions that make
+                      them last. Governance keeps environmental claims honest, culture gives social
+                      commitments their roots, and technology turns economic resilience into scalable,
+                      low-carbon growth.
+                    </p>
+                    <p className="text-white font-medium">
+                      Six hands. Six sustainability vectors. One integrated system.
+                    </p>
+                    <p>
+                      A visual codification of WAE’s purpose: to be sustainable in everything we do, and in
+                      every ambition we pursue
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 flex flex-col items-center">
+                  <div className="relative w-full max-w-[700px] md:py-16 md:px-24 flex items-center justify-center">
+                    <div className="w-full max-w-[384px] aspect-[384/425]">
+                      <img
+                        src={images["a-propos/hexagonal-covenant.png"]}
+                        alt="The WAE Hexagonal Covenant"
+                        loading="lazy"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+
+                    {/* Desktop radial labels */}
+                    {HEXAGON_VERTICES.map((vertex) => (
+                      <div
+                        key={vertex.label}
+                        className={`hidden md:block absolute ${vertex.position} max-w-[165px]`}
+                      >
+                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[14px] leading-[1.3] text-white">
+                          {vertex.label}
+                        </p>
+                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[10px] leading-[1.3] text-white/75 mt-1">
+                          {vertex.sub}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Mobile legend */}
+                  <div className="grid grid-cols-2 gap-4 w-full mt-8 md:hidden">
+                    {HEXAGON_VERTICES.map((vertex) => (
+                      <div key={vertex.label} className="border-l border-white/30 pl-3">
+                        <p className="font-['Inter_Tight',sans-serif] text-[13px] text-white leading-[1.2]">
+                          {vertex.label}
+                        </p>
+                        <p className="font-['Inter_Tight',sans-serif] text-[11px] text-[#AEAEAE] mt-1">
+                          {vertex.sub}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* 4. THE ACTIVIST ENTERPRISE */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-5">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.2] text-white mb-8 md:mb-10">
+                  The Activist Enterprise
+                </h2>
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[506px] mb-10">
+                  <p>
+                    In contemporary organisational discourse, the notion of corporate activism has evolved
+                    beyond episodic advocacy or reputational positioning. It now represents a structured,
+                    values-driven commitment by enterprises to actively participate in shaping social,
+                    environmental, economic, and institutional outcomes.
+                  </p>
+                  <p>
+                    Within this paradigm, WAE positions itself as an activist company not in the sense of
+                    ideological alignment or performative engagement, but as an organisation that recognises
+                    its agency, responsibility, and influence within the broader ecosystem in which it
+                    operates.
+                  </p>
+                  <p>
+                    WAE’s activism is grounded in principled action, evidence-based decision-making, and
+                    long-term stewardship. It reflects an understanding that corporations today are not merely
+                    economic entities, but institutional actors whose decisions reverberate across
+                    communities, markets, governance structures, and future generations.
+                  </p>
+                </div>
+                <DarkActionButton href="/activism">Know More</DarkActionButton>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="w-full aspect-[643/546] overflow-hidden bg-black">
+                  <img
+                    src={images["a-propos/activist-enterprise.png"]}
+                    alt="Breaking ocean wave representing WAE corporate activism"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE PRACTICE : FROM WATER INTAKE TO WATER REUSE */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+            <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-4">
+              The Practice
+            </p>
+            <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-10 md:mb-12">
+              From Water Intake to Water Reuse
+            </h2>
+
+            <div className="w-full aspect-[1230/596] mb-10 md:mb-12 overflow-hidden">
+              <img
+                src={images["a-propos/practice-diagram.png"]}
+                alt="Water lifecycle diagram from aquifers and purification to potable distribution, wastewater recycling, and discharge"
+                loading="lazy"
+                className="w-full h-full object-contain"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+              <div className="space-y-4">
+                <p>
+                  Water can no longer be managed as a linear sequence of abstraction, treatment, consumption
+                  and discharge. Under increasing hydrological stress and regulatory pressure, it must be
+                  engineered as a continuously managed circular asset.
+                </p>
+                <p>
+                  WAE approaches the water cycle as an integrated continuum—from source characterisation and
+                  intake engineering to treatment, utilisation, recovery, advanced purification and beneficial
+                  reuse. Treatment architectures are configured around source-water chemistry, hydraulic
+                  variability and end-use requirements, integrating filtration, membrane processes, ion
+                  exchange, adsorption, oxidation and disinfection.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <p>
+                  A key expression of this philosophy is WAE’s in-situ purification, hydration and dispensing
+                  platform, which converts drinking water from a transported packaged commodity into an
+                  engineered on-premise service.
+                </p>
+                <p>
+                  Point-of-use systems, fountains and in-house glass bottling plants enable purification,
+                  chilling, carbonation, bottling and dispensing at source — reducing packaging, logistics,
+                  storage dependency and lifecycle carbon impact.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <p>
+                  Beyond treatment, WAE applies mass-balance modelling, water-quality mapping and process
+                  integration to identify opportunities for reduction, recovery and cascading reuse.
+                </p>
+                <p>Wastewater is therefore reframed as a recoverable process stream.</p>
+                <p>
+                  The objective is not simply to treat water, but to engineer its complete journey—from intake
+                  to utilisation, recovery and regeneration.
+                </p>
+                <p className="text-white font-bold">
+                  A continuous loop of purification, productivity and reuse.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. THE MAKING : MAKE IN INDIA */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+            <p className="font-['Manrope',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-6">
+              The making
+            </p>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-20 md:pb-[92px]">
+              <div className="lg:col-span-4 flex flex-col justify-between gap-10">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                  Make in India
+                  <br />
+                  Measured against
+                  <br />
+                  the world.
+                </h2>
+                <div className="w-[210px] md:w-[242px] aspect-[242/121]">
+                  <img
+                    src={images["a-propos/make-in-india-badge.png"]}
+                    alt="Make in India"
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                <p>
+                  For WAE, Make in India is not merely about the geography of manufacture; it is about
+                  engineering sovereignty—the capability to conceptualise, design, manufacture, digitise and
+                  continuously improve technologies within an indigenous industrial ecosystem.
+                </p>
+                <p>
+                  Our manufacturing philosophy is rooted in materials intelligence, precision engineering and
+                  durability. WAE consciously privileges metals over plastics, employing stainless steel,
+                  engineered alloys and high-integrity materials wherever technically appropriate. The
+                  objective is to move beyond short-lifecycle polymeric architectures towards products
+                  designed for structural longevity, reparability, recyclability and circular material
+                  recovery.
+                </p>
+                <p>
+                  This physical engineering philosophy is increasingly integrated with Industry 4.0
+                  architecture. CAD/CAE-led product development, CNC fabrication, robotic and precision
+                  manufacturing, sensorisation, embedded controls, industrial IoT, machine connectivity, data
+                  acquisition and AI-enabled analytics are progressively converging across WAE’s manufacturing
+                  and product platforms. Digital traceability and lifecycle intelligence allow equipment to
+                  evolve from static
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                <p>hardware into connected, measurable and continuously optimisable assets.</p>
+                <p>
+                  Across water purification, hydration, dispensing, bottling and process systems, WAE
+                  integrates mechanical engineering, electronics, instrumentation, automation, software and
+                  manufacturing science within a unified technology stack.
+                </p>
+                <p>
+                  For WAE, localisation does not mean reproducing imported technology domestically. It means
+                  building the intellectual and industrial capability to engineer differently, manufacture
+                  intelligently and continuously advance the technology itself.
+                </p>
+                <p>
+                  This convergence enables WAE to retain greater control across the technology lifecycle,
+                  from material selection and component development to manufacturing, connectivity and
+                  performance optimisation. By integrating physical engineering with digital intelligence, WAE
+                  builds systems that are not only manufactured in India, but engineered to evolve, adapt and
+                  deliver lasting value.
+                </p>
+                <p className="text-white font-bold">
+                  Made in India. Engineered in metal. Connected by intelligence. Built to endure.
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-white/30 pt-16 md:pt-[70px]">
+              <div className="w-full aspect-[1227/547] overflow-hidden mb-10 md:mb-[62px]">
+                <img
+                  src={images["a-propos/production-banner.png"]}
+                  alt="WAE precision metal manufacturing facility"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <p className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[40px] leading-[1.2] text-right text-[#AEAEAE99]">
+                “WAE was built as an activist <span className="text-white">organisation</span>, not a
+                product company. That origin shapes everything: material choices, partnerships, pricing
+                philosophy, and where we deploy.
+                <br />
+                <br />
+                It is not <span className="text-white">positioning</span>.
+                <br />
+                It is <span className="text-white">structure</span>.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[82px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
+              <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
+                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                  The Ethos
+                </p>
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                  What We Hold to Be True.
+                </h2>
+              </div>
+
+              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                <p className="text-white font-bold">
+                  Jean-Paul Sartre wrote that “existence precedes essence.”
+                </p>
+                <p>
+                  We find an institutional truth in that thought: an enterprise is not defined by what it
+                  claims to be, but by what it chooses to become through its actions. It has meaning only when
+                  the value it creates exceeds the resources it consumes and the consequences it leaves
+                  behind.
+                </p>
+                <p>
+                  For WAE, sustainability therefore cannot be a declared identity preceding behaviour. Our
+                  essence must be earned through what we engineer, the materials we choose, the resources we
+                  conserve, the waste we eliminate, the people we advance and the consequences we leave
+                  behind.
+                </p>
+                <p className="text-white font-bold pt-2">
+                  Our purpose is consequently simple, but deliberately demanding:
+                </p>
+                <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
+              </div>
+
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-10">
+                <div className="space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                  <p>
+                    Not sustainability as positioning.
+                    <br />
+                    Not sustainability as compliance.
+                    <br />
+                    But sustainability as a continuous act of becoming—where science, engineering and
+                    responsible enterprise progressively reduce the distance between what we believe and what
+                    we actually do.
+                  </p>
+                  <p className="text-white font-bold">
+                    We exist. We choose. We engineer. And through those choices, we become WAE.
+                  </p>
+                </div>
+
+                <div className="w-full aspect-[445/334] overflow-hidden">
+                  <img
+                    src={images["a-propos/ethos-visual.png"]}
+                    alt="Architectural perspective symbolizing purpose and movement"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. THE COLLECTIVE & LEADERSHIP */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+            {/* Collective Intro */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 md:pb-20">
+              <div className="lg:col-span-5 flex flex-col items-start">
+                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                  The Collective
+                </p>
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-10">
+                  Different minds.
+                  <br />
+                  One purpose.
+                </h2>
+                <DarkActionButton href="/careers">Join Team</DarkActionButton>
+              </div>
+
+              <div className="lg:col-span-7 border-b border-white/30 pb-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                <div className="space-y-4">
+                  <p>
+                    WAE is not organised around people who simply work together. It is built around people who
+                    think, question and create together. The Collectives bring together engineers, designers,
+                    scientists, technologists, makers, operators, strategists and storytellers—distinct
+                    disciplines connected by a common instinct to challenge the status quo.
+                  </p>
+                  <p>
+                    We believe consequential ideas rarely emerge from silos. They are created at the
+                    intersections—where engineering meets ecology, manufacturing meets digital intelligence,
+                    science meets design, and
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  <p>individual expertise becomes collective capability.</p>
+                  <p>
+                    What holds WAE together is therefore more than hierarchy or function. It is a shared
+                    architecture of curiosity, competence, responsibility and purpose.
+                  </p>
+                  <p className="text-white font-bold">
+                    Different minds. Different disciplines. One continuum of thought.
+                  </p>
+                  <p>
+                    Because the most enduring systems are never engineered by individuals alone.
+                    <br />
+                    They are engineered collectively.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* The Founder */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-20 md:pb-28">
+              <div className="lg:col-span-5">
+                <div className="relative w-full aspect-[458/709] bg-white overflow-hidden">
+                  <img
+                    src={images["a-propos/founder-vikram-joshe.png"]}
+                    alt="A. Vikram Joshe, Managing Director & CEO of WAE"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div
+                    className="absolute inset-x-0 bottom-0 px-8 md:px-14 pb-9 pt-40"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(15, 15, 15, 1) 100%)",
+                    }}
+                  >
+                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[24px] md:text-[32px] leading-[1.1] text-white">
+                      A. Vikram Joshe
+                    </h3>
+                    <p className="mt-3 font-['Manrope',sans-serif] font-normal text-[15px] md:text-[18px] leading-[1.1] text-[#AEAEAE]">
+                      Managing Director &amp; CEO
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col justify-between h-full">
+                <div className="flex items-start justify-between gap-4 mb-16 md:mb-28">
+                  <div>
+                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                      The Founder
+                    </h3>
+                    <p className="mt-4 font-['Manrope',sans-serif] font-normal text-[16px] md:text-[18px] leading-[1.1] text-[#AEAEAE]">
+                      The Territory Ahead
+                    </p>
+                  </div>
+                  <LinkedInBadge
+                    href="https://www.linkedin.com/in/avikramjoshie/"
+                    name="A. Vikram Joshe"
+                    size="md"
+                  />
+                </div>
+
+                <div className="border-b border-white/30 pb-14 md:pb-20">
+                  <p className="font-['Manrope',sans-serif] font-bold text-[17px] md:text-[20px] leading-[1.3] text-white mb-9">
+                    Mark Twain ends Huckleberry Finn with an irresistible instinct: “to light out for the
+                    Territory ahead of the rest.” I have always found something profoundly entrepreneurial in
+                    that thought—the willingness to leave the familiar before certainty has arrived. That, in
+                    many ways, is how I see WAE.
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                    <div className="space-y-4">
+                      <p>
+                        Our territory ahead is not geographic. It lies at the unexplored intersections of
+                        water, materials, climate science, engineering, manufacturing and digital
+                        intelligence—where convention begins to lose its authority and better possibilities
+                        emerge. We do not want WAE to become an enterprise that merely responds to markets.
+                        Markets invariably describe what is already visible. Science allows us to investigate
+                        what is not.
+                      </p>
+                      <p>
+                        Our purpose therefore remains our compass: to be sustainable in everything we do and
+                        every ambition we pursue. That means questioning disposability when permanence can be
+                        engineered. Transporting water when it can be purified in situ. Discharging resources
+                        when they can be recovered.
+                      </p>
+                    </div>
+                    <div className="space-y-4">
+                      <p>
+                        Choosing plastic when metal can endure. Accepting linear systems when circular ones
+                        can be designed.
+                      </p>
+                      <p>
+                        For us, sustainability is not the territory we occupy for commercial advantage. It is
+                        the direction in which we choose to travel. Profit must follow as the reward for
+                        meaningful endeavour, not become the reason for it. WAE should remain curious enough
+                        to venture beyond the obvious, scientific enough to distinguish possibility from
+                        rhetoric, and entrepreneurial enough to turn possibility into consequence.
+                      </p>
+                      <p className="text-white font-bold">
+                        There will always be territory ahead.
+                        <br />
+                        Our obligation is to keep lighting out for it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Executive Leadership (2x2 large cards) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-12 mb-20 md:mb-28">
+              {EXECUTIVE_LEADERSHIP.map((member) => (
+                <TeamPortraitCard
+                  key={member.name}
+                  member={member}
+                  aspectClass="aspect-[595/334]"
+                  imageClassName="object-contain object-bottom"
+                />
+              ))}
+            </div>
+
+            {/* Directors (4 columns) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 mb-20 md:mb-28">
+              {DIRECTORS.map((member) => (
+                <TeamPortraitCard
+                  key={member.name}
+                  member={member}
+                  aspectClass="aspect-[280/288]"
+                  imageClassName="object-contain object-bottom"
+                  compact
+                />
+              ))}
+            </div>
+
+            {/* AVPs (4 columns) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
+              {AVPS.map((member) => (
+                <TeamPortraitCard
+                  key={member.name}
+                  member={member}
+                  aspectClass="aspect-[280/183]"
+                  imageClassName="object-contain object-bottom"
+                  compact
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. THE CODE : THE ARCHITECTURE OF RESPONSIBILITY */}
+      <section className="w-full pb-20 md:pb-[130px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
+              <div className="lg:col-span-3 lg:pr-8 flex flex-col justify-between gap-12">
+                <div>
+                  <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                    The Code
+                  </p>
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                    The Architecture of Responsibility
+                  </h2>
+                </div>
+                <p className="font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                  Governance at WAE is the discipline through which purpose acquires accountability. It
+                  defines how authority is exercised, decisions are challenged, risks are governed and
+                  commitments are translated into measurable action. Our approach integrates ethical
+                  leadership, transparent oversight,
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 lg:px-8 flex flex-col justify-between gap-12">
+                <div className="relative w-full max-w-[384px] aspect-[384/445] overflow-hidden">
+                  <img
+                    src={images["a-propos/the-code-visual.png"]}
+                    alt="Classical philosopher statue representing ethical governance"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/35 pointer-events-none" />
+                </div>
+
+                <div>
+                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[22px] md:text-[32px] leading-[1.2] text-[#AEAEAE]">
+                    “If it is not <span className="text-white">right</span>, do not{" "}
+                    <span className="text-white">do it</span>; if it is not{" "}
+                    <span className="text-white">true</span>, do not say it.”
+                  </p>
+                  <p className="mt-6 font-['Inter_Tight',sans-serif] font-medium text-[14px] text-white">
+                    -Marcus Aurelius, Meditations, XII.17
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 lg:border-l lg:border-white/30 lg:pl-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                <p>
+                  regulatory discipline, stakeholder responsibility and long-term stewardship ensuring that
+                  growth never outruns accountability.
+                </p>
+                <p>
+                  At WAE, values are meaningful only when they survive contact with decisions. The Code is
+                  where our institutional philosophy becomes operational, translated into policies, standards,
+                  responsibilities and behavioural expectations that govern how we work, engineer, procure,
+                  employ, collaborate and grow.
+                </p>
+                <p>
+                  For us, governance is not bureaucracy around enterprise. It is the architecture that allows
+                  an institution to remain credible as it scales. Our policies therefore do more than define
+                  what is permitted.
+                </p>
+                <p>
+                  They establish what WAE considers responsible, defensible and institutionally consistent
+                  from water stewardship and material choices to workplace conduct, ethical sourcing,
+                  information governance, safety and accountability.
+                </p>
+                <p>
+                  Standards should not merely constrain behaviour; they should elevate it. Because culture may
+                  begin with belief, but institutions endure through systems.
+                </p>
+                <p>
+                  The Code is where WAE’s principles acquire structure and where responsibility becomes
+                  non-negotiable.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  )
+}
+
+export default AProposPage
