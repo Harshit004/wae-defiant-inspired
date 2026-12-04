@@ -6860,5 +6860,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Required Distributionship",
     "type": "contact-us",
     "createdAt": "2026-12-04T05:05:19.980Z"
+  },
+  "ed9f53ce-75e1-4497-872e-3945d611a4f8": {
+    "id": "ed9f53ce-75e1-4497-872e-3945d611a4f8",
+    "fullName": "Girraj Prasad",
+    "companyName": "Girraj Prasad",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Alwar",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "X। homeguard",
+    "type": "contact-us",
+    "createdAt": "2026-12-04T10:32:00.804Z"
   }
 };
