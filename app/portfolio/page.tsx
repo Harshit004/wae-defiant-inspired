@@ -115,6 +115,69 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light" }) 
 };
 
 
+interface PortfolioProduct {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  imageUrl: string;
+  href: string;
+}
+
+const KnowMoreArrow: FC<{ hovered: boolean }> = ({ hovered }) => (
+  <div className="relative inline-block w-4 h-4">
+    <Image
+      src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
+      alt=""
+      width={16}
+      height={16}
+    />
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: hovered ? 1 : 0 }}
+      transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
+      className="absolute top-0 left-0"
+    >
+      <Image
+        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
+        alt=""
+        width={16}
+        height={16}
+      />
+    </motion.div>
+  </div>
+);
+
+/**
+ * Standard 2-column category card used in the portfolio grid rows.
+ */
+const PortfolioGridCard: FC<{ product: PortfolioProduct }> = ({ product }) => (
+  <div className="flex flex-col gap-0 pb-[48px] mb-[4px] border-b border-white/10 md:pb-0 md:mb-0 md:border-b-0 items-start">
+    <div className="relative overflow-hidden group w-full h-[300px] md:w-[41.18vw] md:h-[500px] mb-[40px] md:mb-[24px]">
+      <Image
+        src={product.imageUrl}
+        alt={product.title}
+        fill
+        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
+      />
+    </div>
+    <h3 className="font-inter font-normal text-[28px] md:text-[18px] leading-[105%] align-middle m-0 mb-[24px] md:mb-[26px] text-white">
+      {product.title}
+    </h3>
+    <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-[1.5] align-middle text-[#AEAEAE] m-0 mb-[58px] md:mb-[62px]">
+      {product.description}
+    </p>
+    <HoverButton href={product.href} theme="transparent-white-black-hover">
+      {(hovered) => (
+        <>
+          Know More
+          <KnowMoreArrow hovered={hovered} />
+        </>
+      )}
+    </HoverButton>
+  </div>
+);
+
 export default function Home() {
   // State variables
   const [activeSection, setActiveSection] = useState(0)
@@ -161,48 +224,48 @@ export default function Home() {
   const prevScrollY = useRef(0)
 
   // Data for portfolio products categories
-  const portfolioProducts = [
+  const portfolioProducts: PortfolioProduct[] = [
     {
       id: "bluwae",
       title: CATEGORIES.bluwae?.title || "Drinking water station - BLUWAE",
       subtitle: "Experience on-demand",
       description: CATEGORIES.bluwae?.description || "Point-of-Use drinking water stations with in-built 5-stage RO purification, LED UVC protection, and optional Germ Guardian™ hygiene technology.",
-      imageUrl: CATEGORIES.bluwae?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2906d7ca-fcf2-48a0-99d8-7f584fce1600/public",
+      imageUrl: CATEGORIES.bluwae?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2906d7ca-fcf2-48a0-99d8-7f584fce1600/public",
       href: "/portfolio/bluwae"
     },
     {
       id: "trublu",
       title: CATEGORIES.trublu?.title || "Water dispenser & cooler - TRUBLU",
       description: CATEGORIES.trublu?.description || "Plumbed-in water dispensers with in-tank LED-UVC protection, optional bottom-loading configuration, and advanced Germ Guardian™ hygiene technology.",
-      imageUrl: CATEGORIES.trublu?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/793725fe-6912-4073-982d-dcb813491f00/public",
+      imageUrl: CATEGORIES.trublu?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/793725fe-6912-4073-982d-dcb813491f00/public",
       href: "/portfolio/trublu"
     },
     {
       id: "zvr",
       title: CATEGORIES.zvr?.title || "Drinking water fountain - ZVR",
       description: CATEGORIES.zvr?.description || "Direct-drinking stations with bubbler taps, featuring repository installed purification, chilling, and heating systems concealed seamlessly behind the wall.",
-      imageUrl: CATEGORIES.zvr?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c274a381-1fe3-48ce-37e1-296ff4719900/public",
+      imageUrl: CATEGORIES.zvr?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c274a381-1fe3-48ce-37e1-296ff4719900/public",
       href: "/portfolio/zvr"
     },
     {
       id: "watermatic",
       title: CATEGORIES.watermatic?.title || "Drinking water faucets - WATERMATIC",
       description: CATEGORIES.watermatic?.description || "Drinking water taps featuring sensor touch or push operation for hygienic dispensing, effortless usability, and seamless modern hydration experiences.",
-      imageUrl: CATEGORIES.watermatic?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
+      imageUrl: CATEGORIES.watermatic?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
       href: "/portfolio/watermatic"
     },
     {
-      id: "pus",
-      title: CATEGORIES.pus?.title || "Compact purification units - WAEAU",
-      description: CATEGORIES.pus?.description || "Robust, research-backed water systems engineered for public infrastructure—ensuring continuous access to safe, purified drinking water in all conditions.",
-      imageUrl: CATEGORIES.pus?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ba89e9ca-9003-4c4b-2775-d4a5a11e9600/public",
-      href: "/portfolio/pus"
+      id: "aquasmith-water-from-air",
+      title: CATEGORIES["aquasmith-water-from-air"]?.title?.trim() || "AquaSmith – Water from Air",
+      description: CATEGORIES["aquasmith-water-from-air"]?.description?.trim() || "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities.",
+      imageUrl: CATEGORIES["aquasmith-water-from-air"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/25ae2b04-cc2f-4e73-800f-064bb7282700/public",
+      href: "/portfolio/aquasmith-water-from-air"
     },
     {
       id: "glass-bottling",
       title: CATEGORIES["glass-bottling"]?.title || "Glass bottling plant",
       description: CATEGORIES["glass-bottling"]?.description || "Compact modular glass bottling plants enabling sustainable premium in-house bottled water production for hospitality, corporate, and luxury environments.",
-      imageUrl: CATEGORIES["glass-bottling"]?.imageUrl || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/42d01f61-a806-4ec1-9fe4-98b693036f00/public",
+      imageUrl: CATEGORIES["glass-bottling"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/42d01f61-a806-4ec1-9fe4-98b693036f00/public",
       href: "/portfolio/glass-bottling"
     }
   ];
@@ -476,27 +539,7 @@ export default function Home() {
                     {(hovered) => (
                       <>
                         Know More
-                        <div className="relative inline-block w-4 h-4">
-                          <Image
-                            src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public" // White default
-                            alt=""
-                            width={16}
-                            height={16}
-                          />
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: hovered ? 1 : 0 }}
-                            transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                            className="absolute top-0 left-0"
-                          >
-                            <Image
-                              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public" // Black hover
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                          </motion.div>
-                        </div>
+                        <KnowMoreArrow hovered={hovered} />
                       </>
                     )}
                   </HoverButton>
@@ -507,206 +550,16 @@ export default function Home() {
             {/* 2. Grid Row 1: TRUBLU and ZVR (Two Columns) */}
             {(filterProduct(portfolioProducts[1]) || filterProduct(portfolioProducts[2])) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-[80px] md:pb-[80px] md:border-b md:border-white/10">
-                {/* Left Column (TRUBLU) */}
-                {filterProduct(portfolioProducts[1]) ? (
-                  <div className="flex flex-col gap-0 pb-[48px] mb-[4px] border-b border-white/10 md:pb-0 md:mb-0 md:border-b-0 items-start">
-                    <div className="relative overflow-hidden group w-full h-[300px] md:w-[41.18vw] md:h-[500px] mb-[40px] md:mb-[24px]">
-                      <Image
-                        src={portfolioProducts[1].imageUrl}
-                        alt={portfolioProducts[1].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
-                      />
-                    </div>
-                    <h3 className="font-inter font-normal text-[28px] md:text-[18px] leading-[105%] align-middle m-0 mb-[24px] md:mb-[26px] text-white">
-                      {portfolioProducts[1].title}
-                    </h3>
-                    <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-[1.5] align-middle text-[#AEAEAE] m-0 mb-[58px] md:mb-[62px]">
-                      {portfolioProducts[1].description}
-                    </p>
-                    <HoverButton href={portfolioProducts[1].href} theme="transparent-white-black-hover">
-                      {(hovered) => (
-                        <>
-                          Know More
-                          <div className="relative inline-block w-4 h-4">
-                            <Image
-                              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: hovered ? 1 : 0 }}
-                              transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                              className="absolute top-0 left-0"
-                            >
-                              <Image
-                                src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt=""
-                                width={16}
-                                height={16}
-                              />
-                            </motion.div>
-                          </div>
-                        </>
-                      )}
-                    </HoverButton>
-                  </div>
-                ) : <div />}
-
-                {/* Right Column (ZVR) */}
-                {filterProduct(portfolioProducts[2]) ? (
-                  <div className="flex flex-col gap-0 pb-[48px] mb-[4px] border-b border-white/10 md:pb-0 md:mb-0 md:border-b-0 items-start">
-                    <div className="relative overflow-hidden group w-full h-[300px] md:w-[41.18vw] md:h-[500px] mb-[40px] md:mb-[24px]">
-                      <Image
-                        src={portfolioProducts[2].imageUrl}
-                        alt={portfolioProducts[2].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
-                      />
-                    </div>
-                    <h3 className="font-inter font-normal text-[28px] md:text-[18px] leading-[105%] align-middle m-0 mb-[24px] md:mb-[26px] text-white">
-                      {portfolioProducts[2].title}
-                    </h3>
-                    <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-[1.5] align-middle text-[#AEAEAE] m-0 mb-[58px] md:mb-[62px]">
-                      {portfolioProducts[2].description}
-                    </p>
-                    <HoverButton href={portfolioProducts[2].href} theme="transparent-white-black-hover">
-                      {(hovered) => (
-                        <>
-                          Know More
-                          <div className="relative inline-block w-4 h-4">
-                            <Image
-                              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: hovered ? 1 : 0 }}
-                              transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                              className="absolute top-0 left-0"
-                            >
-                              <Image
-                                src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt=""
-                                width={16}
-                                height={16}
-                              />
-                            </motion.div>
-                          </div>
-                        </>
-                      )}
-                    </HoverButton>
-                  </div>
-                ) : <div />}
+                {filterProduct(portfolioProducts[1]) ? <PortfolioGridCard product={portfolioProducts[1]} /> : <div />}
+                {filterProduct(portfolioProducts[2]) ? <PortfolioGridCard product={portfolioProducts[2]} /> : <div />}
               </div>
             )}
 
-            {/* 3. Grid Row 2: WATERMATIC and PUS (Two Columns) */}
+            {/* 3. Grid Row 2: WATERMATIC and AQUASMITH (Two Columns) */}
             {(filterProduct(portfolioProducts[3]) || filterProduct(portfolioProducts[4])) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-[80px] md:pb-[80px] md:border-b md:border-white/10">
-                {/* Left Column (WATERMATIC) */}
-                {filterProduct(portfolioProducts[3]) ? (
-                  <div className="flex flex-col gap-0 pb-[48px] mb-[4px] border-b border-white/10 md:pb-0 md:mb-0 md:border-b-0 items-start">
-                    <div className="relative overflow-hidden group w-full h-[300px] md:w-[41.18vw] md:h-[500px] mb-[40px] md:mb-[24px]">
-                      <Image
-                        src={portfolioProducts[3].imageUrl}
-                        alt={portfolioProducts[3].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
-                      />
-                    </div>
-                    <h3 className="font-inter font-normal text-[28px] md:text-[18px] leading-[105%] align-middle m-0 mb-[24px] md:mb-[26px] text-white">
-                      {portfolioProducts[3].title}
-                    </h3>
-                    <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-[1.5] align-middle text-[#AEAEAE] m-0 mb-[58px] md:mb-[62px]">
-                      {portfolioProducts[3].description}
-                    </p>
-                    <HoverButton href={portfolioProducts[3].href} theme="transparent-white-black-hover">
-                      {(hovered) => (
-                        <>
-                          Know More
-                          <div className="relative inline-block w-4 h-4">
-                            <Image
-                              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: hovered ? 1 : 0 }}
-                              transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                              className="absolute top-0 left-0"
-                            >
-                              <Image
-                                src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                                alt=""
-                                width={16}
-                                height={16}
-                              />
-                            </motion.div>
-                          </div>
-                        </>
-                      )}
-                    </HoverButton>
-                  </div>
-                ) : <div />}
-
-                {/* Right Column (PUS) */}
-                {filterProduct(portfolioProducts[4]) ? (
-                  <div className="flex flex-col gap-0 pb-[48px] mb-[4px] border-b border-white/10 md:pb-0 md:mb-0 md:border-b-0 items-start">
-                    <div className="relative overflow-hidden group w-full h-[300px] md:w-[41.18vw] md:h-[500px] mb-[40px] md:mb-[24px]">
-                      <Image
-                        src={portfolioProducts[4].imageUrl}
-                        alt={portfolioProducts[4].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
-                      />
-                    </div>
-                    <h3 className="font-inter font-normal text-[28px] md:text-[18px] leading-[105%] align-middle m-0 mb-[24px] md:mb-[26px] text-white">
-                      {portfolioProducts[4].title}
-                    </h3>
-                    <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-[1.5] align-middle text-[#AEAEAE] m-0 mb-[58px] md:mb-[62px]">
-                      {portfolioProducts[4].description}
-                    </p>
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      className="w-fit"
-                      style={{
-                        pointerEvents: "none",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.55vw",
-                        padding: "10.5px 16px",
-                        fontFamily: "'Manrope', sans-serif",
-                        fontWeight: 500,
-                        fontSize: "10px",
-                        lineHeight: "100%",
-                        textTransform: "none",
-                        backgroundColor: "transparent",
-                        border: "1px solid #FFFFFF33",
-                        color: "#FFFFFF",
-                        cursor: "default",
-                      }}
-                    >
-                      Coming Soon
-                      <div className="relative inline-block w-4 h-4" style={{ opacity: 0.2 }}>
-                        <Image
-                          src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                          alt=""
-                          width={16}
-                          height={16}
-                        />
-                      </div>
-                    </button>
-                  </div>
-                ) : <div />}
+                {filterProduct(portfolioProducts[3]) ? <PortfolioGridCard product={portfolioProducts[3]} /> : <div />}
+                {filterProduct(portfolioProducts[4]) ? <PortfolioGridCard product={portfolioProducts[4]} /> : <div />}
               </div>
             )}
 
@@ -734,27 +587,7 @@ export default function Home() {
                     {(hovered) => (
                       <>
                         Know More
-                        <div className="relative inline-block w-4 h-4">
-                          <Image
-                            src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/b65e6ab9-db4f-4c7a-ee12-08b6d540ab00/public"
-                            alt=""
-                            width={16}
-                            height={16}
-                          />
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: hovered ? 1 : 0 }}
-                            transition={{ delay: hovered ? 0.3 : 0, duration: 0.5 }}
-                            className="absolute top-0 left-0"
-                          >
-                            <Image
-                              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531927db-f544-4083-04ff-c05ab2bc2600/public"
-                              alt=""
-                              width={16}
-                              height={16}
-                            />
-                          </motion.div>
-                        </div>
+                        <KnowMoreArrow hovered={hovered} />
                       </>
                     )}
                   </HoverButton>
