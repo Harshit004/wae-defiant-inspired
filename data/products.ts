@@ -397,7 +397,16 @@ export const CATEGORIES: Record<string, CategoryData> = {
     "paragraphs": [
       "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. AquaSmith offers water on demand via its integrated standalone system, and is fitted with advanced condensation technology, multi-stage purification and UV-C sterilisation. The standalone and DUO versions provide a intelligent and eco-friendly supply for households, workspaces, commercial kitchens, hospitality facilities and off grid uses, thereby avoiding an extra power connection.\n"
     ],
-    "products": []
+    "products": [
+      {
+        "id": "aquasmith",
+        "name": "AQUASMITH",
+        "category": "free-standing",
+        "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c37215ac-10e4-4e1a-ada3-77af1fa91c00/public",
+        "hoverImage": null,
+        "displayOrder": 0
+      }
+    ]
   }
 };
 
@@ -3416,5 +3425,96 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "displayImageIndex": 0,
     "hoverImageIndex": null,
     "displayOrder": 7
+  },
+  "aquasmith": {
+    "id": "aquasmith",
+    "name": "AQUASMITH",
+    "categoryName": "AQUASMIH - Water from Air",
+    "heroSubtitle": "An atmospheric water generator that converts air into clean, mineralized drinking water through multi-stage purification.",
+    "images": [
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c37215ac-10e4-4e1a-ada3-77af1fa91c00/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ea2e08b8-b6f7-4b62-1d86-ea58b5abdc00/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f6030928-d150-42e1-9f8b-2064df7dd400/public",
+      "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/3c0a07b9-a49e-4d09-2d84-5fad5d68df00/public"
+    ],
+    "featuresList": [
+      {
+        "title": "Atmospheric Water Generation",
+        "description": "Extracts moisture from ambient air through condensation to generate drinking water.",
+        "isDisplayed": true
+      },
+      {
+        "title": "Integrated Standalone Design",
+        "description": "Combines condensation, filtration, mineralization and dispensing in a single compact unit.",
+        "isDisplayed": false
+      },
+      {
+        "title": "Multi-Stage Purification",
+        "description": "Water undergoes multi-stage filtration and UV sterilization before dispensing.",
+        "isDisplayed": true
+      },
+      {
+        "title": "Touchless Dispensing",
+        "description": "Enables convenient, hands-free water dispensing with quiet and compact operation.",
+        "isDisplayed": false
+      },
+      {
+        "title": "Mineralized Drinking Water",
+        "description": "Delivers clean, mineralized drinking water on demand.",
+        "isDisplayed": true
+      },
+      {
+        "title": "Dual Unit Configuration",
+        "description": "The DUO features an outdoor condenser and an indoor unit for water purification and delivery.",
+        "isDisplayed": false
+      }
+    ],
+    "specifications": {
+      "storageCapacity": [
+        {
+          "variant": "AQUASMITH DUO",
+          "hot": "1",
+          "cold": "3",
+          "ambient": "25"
+        }
+      ],
+      "waterTemp": {
+        "cold": "5°C - 20°C",
+        "hot": "30°C - 65°C"
+      },
+      "greenCertification": "Confirms to green product certification, flow rate: 2 LPM",
+      "dripTray": "",
+      "refrigerant": "R-134a",
+      "dimensions": [
+        {
+          "variant": "AQUASMITH DUO",
+          "weight": "200.0",
+          "height": "1631",
+          "width": "535",
+          "depth": "654"
+        }
+      ],
+      "powerRequirement": "Hertz 50/Volts 230-240",
+      "purificationSystem": "Multigrade filter | CTO | RO | Post carbon filter | Intank LED UV-C sterilization (Chemical-free and eco-friendly)",
+      "pointOfUseSterilization": "Germ Guardian™ (Optional)"
+    },
+    "status": "Live",
+    "description": "",
+    "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccb3c1f2-8204-48d1-5754-5ed22ea9e000/public",
+    "heroTagline": "One Unit. The Complete Process.\nWater on Demand.",
+    "heroSubtext": "Water from Air",
+    "heroCtaText": "Contact Us",
+    "heroCtaLink": "https://www.waecorp.com/contact-us",
+    "showcaseCtaText": "Enquire Now",
+    "showcaseCtaLink": "",
+    "brochurePdf": "/api/brochure?url=https%3A%2F%2Fud2wphafvarszdv4.private.blob.vercel-storage.com%2Fuploads%2F1796361123662_AQUASMITH.pdf",
+    "variants": {
+      "hot": true,
+      "cold": true,
+      "ambient": true
+    },
+    "displayImageIndex": 0,
+    "hoverImageIndex": null,
+    "displayOrder": 0
   }
 };
