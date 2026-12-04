@@ -400,10 +400,10 @@ export const CATEGORIES: Record<string, CategoryData> = {
     "products": [
       {
         "id": "aquasmith",
-        "name": "AQUASMITH",
+        "name": "AQUASMITH/ AQUASMITH DUO",
         "category": "free-standing",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c37215ac-10e4-4e1a-ada3-77af1fa91c00/public",
-        "hoverImage": null,
+        "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ea2e08b8-b6f7-4b62-1d86-ea58b5abdc00/public",
         "displayOrder": 0
       }
     ]
@@ -3428,8 +3428,8 @@ export const PRODUCTS: Record<string, ProductDetails> = {
   },
   "aquasmith": {
     "id": "aquasmith",
-    "name": "AQUASMITH",
-    "categoryName": "AQUASMIH - Water from Air",
+    "name": "AQUASMITH/ AQUASMITH DUO",
+    "categoryName": "AQUASMITH - Water from Air",
     "heroSubtitle": "An atmospheric water generator that converts air into clean, mineralized drinking water through multi-stage purification.",
     "images": [
       "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c37215ac-10e4-4e1a-ada3-77af1fa91c00/public",
@@ -3444,8 +3444,8 @@ export const PRODUCTS: Record<string, ProductDetails> = {
         "isDisplayed": true
       },
       {
-        "title": "Integrated Standalone Design",
-        "description": "Combines condensation, filtration, mineralization and dispensing in a single compact unit.",
+        "title": "Standalone unit",
+        "description": "Combines condensation, filtration, mineralization and dispensing in a single compact unit produces water upto 2 LPH",
         "isDisplayed": false
       },
       {
@@ -3464,8 +3464,8 @@ export const PRODUCTS: Record<string, ProductDetails> = {
         "isDisplayed": true
       },
       {
-        "title": "Dual Unit Configuration",
-        "description": "The DUO features an outdoor condenser and an indoor unit for water purification and delivery.",
+        "title": "Duo Unit",
+        "description": "The DUO rethinks the water from air system by splitting it into two purpose built units.\nAn outdoor condenser draws directly from open ambient air where humidity is richest, while an\nindoor unit handles purification and delivery.",
         "isDisplayed": false
       }
     ],
@@ -3483,7 +3483,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
         "hot": "30°C - 65°C"
       },
       "greenCertification": "Confirms to green product certification, flow rate: 2 LPM",
-      "dripTray": "",
+      "dripTray": "800ml",
       "refrigerant": "R-134a",
       "dimensions": [
         {
@@ -3501,8 +3501,8 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "status": "Live",
     "description": "",
     "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccb3c1f2-8204-48d1-5754-5ed22ea9e000/public",
-    "heroTagline": "One Unit. The Complete Process.\nWater on Demand.",
-    "heroSubtext": "Water from Air",
+    "heroTagline": "One Unit. The Complete Process. Water on Demand.",
+    "heroSubtext": "Water from thin Air",
     "heroCtaText": "Contact Us",
     "heroCtaLink": "https://www.waecorp.com/contact-us",
     "showcaseCtaText": "Enquire Now",
@@ -3514,7 +3514,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       "ambient": true
     },
     "displayImageIndex": 0,
-    "hoverImageIndex": null,
+    "hoverImageIndex": 1,
     "displayOrder": 0
   }
 };
