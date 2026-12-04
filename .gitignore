@@ -22,6 +22,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Figma MCP temporary staging assets
+.figma-tmp/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
