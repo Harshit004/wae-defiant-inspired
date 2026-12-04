@@ -6803,5 +6803,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "X। homeguard",
     "type": "contact-us",
     "createdAt": "2026-12-04T00:48:34.729Z"
+  },
+  "a5d89084-f136-4bee-a0de-cc4cde7ca79f": {
+    "id": "a5d89084-f136-4bee-a0de-cc4cde7ca79f",
+    "fullName": "Jay",
+    "companyName": "Yug",
+    "email": "jay5511@gmail.com",
+    "phone": "7349676437",
+    "city": "Kolkata",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx7lMC0-dXe3-qwu_UDWWlYOss1CKiThZP6KLRu3WNUv-Xvf1qELtToaAuFbEALw_wcB",
+    "message": "Pannel",
+    "type": "contact-us",
+    "createdAt": "2026-12-04T02:29:27.847Z"
   }
 };
