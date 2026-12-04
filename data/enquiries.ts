@@ -6826,5 +6826,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667",
     "type": "contact-us",
     "createdAt": "2026-12-04T03:50:30.607Z"
+  },
+  "b45ecd37-9fea-4162-a25b-017cc0bfde26": {
+    "id": "b45ecd37-9fea-4162-a25b-017cc0bfde26",
+    "fullName": "Anjali",
+    "companyName": "Polic",
+    "email": "anil3058544@gmail.com",
+    "phone": "9690971499",
+    "city": "Hathrs",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI1bHstvO4mAMVZseEAB1BZRRnEAEYASAAEgJfivD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-04T04:30:04.533Z"
   }
 };
