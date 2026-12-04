@@ -766,17 +766,35 @@ export default function Home() {
               ) : (
                 <div className="relative w-full h-full bg-black">
                   {/* Background image spans full screen width & natural 1440:872 height without bottom cropping */}
-                  <Image
-                    src={HERO_SLIDES[currentSlide].image!}
-                    alt={HERO_SLIDES[currentSlide].headline?.replace(/\n/g, " ") || `Hero Banner ${currentSlide + 1}`}
-                    fill
-                    priority
-                    unoptimized
-                    className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
-                      ? "object-[75%_bottom] md:object-center"
-                      : "object-center"
-                      }`}
-                  />
+                  {HERO_SLIDES[currentSlide].id === 4 ? (
+                    <>
+                      <Image
+                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/655ee930-e64c-4344-6bad-600f54bb4e00/public"
+                        alt={HERO_SLIDES[currentSlide].headline?.replace(/\n/g, " ") || "Blugrids"}
+                        fill
+                        priority
+                        unoptimized
+                        className="md:hidden object-cover object-center"
+                      />
+                      <Image
+                        src={HERO_SLIDES[currentSlide].image!}
+                        alt={HERO_SLIDES[currentSlide].headline?.replace(/\n/g, " ") || "Blugrids"}
+                        fill
+                        priority
+                        unoptimized
+                        className="hidden md:block object-cover object-center"
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={HERO_SLIDES[currentSlide].image!}
+                      alt={HERO_SLIDES[currentSlide].headline?.replace(/\n/g, " ") || `Hero Banner ${currentSlide + 1}`}
+                      fill
+                      priority
+                      unoptimized
+                      className="object-cover object-center"
+                    />
+                  )}
 
                   {/* Top and bottom gradients for Carbon Neutral Water banner */}
                   {HERO_SLIDES[currentSlide].id === 2 && (
