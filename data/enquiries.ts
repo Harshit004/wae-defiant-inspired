@@ -6837,5 +6837,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI1bHstvO4mAMVZseEAB1BZRRnEAEYASAAEgJfivD_BwE",
     "type": "product",
     "createdAt": "2026-12-04T04:30:04.533Z"
+  },
+  "ff194b87-07c3-43cb-899f-0350e99fe421": {
+    "id": "ff194b87-07c3-43cb-899f-0350e99fe421",
+    "fullName": "Shabnam",
+    "companyName": "Shabnam",
+    "email": "sh259651ansari029@gmail.com",
+    "phone": "9625216979",
+    "city": "Faridabad",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341411091&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI5vCrnfi4mAMVNdhzAR2fMjj_EAEYASAAEgInJ_D_BwE",
+    "type": "product",
+    "createdAt": "2026-12-04T04:44:23.002Z"
   }
 };
