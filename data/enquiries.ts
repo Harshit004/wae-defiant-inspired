@@ -6815,5 +6815,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Pannel",
     "type": "contact-us",
     "createdAt": "2026-12-04T02:29:27.847Z"
+  },
+  "98064931-6c34-48b1-942c-504491c05a91": {
+    "id": "98064931-6c34-48b1-942c-504491c05a91",
+    "fullName": "Pavy",
+    "companyName": "Dd corporation",
+    "email": "praveeny46@gmail.com",
+    "phone": "8887981069",
+    "city": "Lucknow",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667",
+    "type": "contact-us",
+    "createdAt": "2026-12-04T03:50:30.607Z"
   }
 };
