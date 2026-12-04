@@ -248,6 +248,7 @@ const figmaProducts: {
       category: "Aquasmith",
       name: "Air to Water Generators",
       image: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d49ede83-b14b-4f8c-e262-425f448c9300/public",
+      href: "/portfolio/aquasmith-water-from-air",
     },
     {
       id: "quantm",
@@ -799,9 +800,8 @@ export default function Home() {
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
                     <div className="px-[24px] w-full pt-[min(22svh,190px)]">
                       <div
-                        className={`flex flex-col gap-[22px] ${
-                          HERO_SLIDES[currentSlide].id === 4 ? "max-w-[345px]" : "max-w-[316px]"
-                        }`}
+                        className={`flex flex-col gap-[22px] ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[345px]" : "max-w-[316px]"
+                          }`}
                       >
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1

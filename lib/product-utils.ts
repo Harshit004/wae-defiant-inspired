@@ -43,9 +43,11 @@ export function getCategoryUrl(categoryId: string): string {
 }
 
 export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
+  "aquasmith": "AQUASMITH atmospheric water generator",
   "aquarius-series": "AQUARIUS SERIES premium water bottling plant",
   "primus": "PRIMUS fully automatic glass bottling plant",
   "quantm": "QUANTM compact glass bottling plant",
+  "sp-lmeister": "SPÜLMEISTER bottle washing system",
   "spiulmeister": "SPÜLMEISTER bottle washing system",
   "s-wasser-mini": "SÜẞWASSER glass bottling system with dual-output dispensing",
   "aenon": "AENON water cooler with dispenser from TRUBLU",

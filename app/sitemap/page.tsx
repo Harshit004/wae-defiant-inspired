@@ -45,6 +45,7 @@ const sitemapData = [
       { text: "Water Dispenser & Cooler - TRUBLU", href: "/portfolio/trublu" },
       { text: "Drinking Water Fountain - ZVR", href: "/portfolio/zvr" },
       { text: "Drinking Water Faucets - WATERMATIC", href: "/portfolio/watermatic" },
+      { text: "AquaSmith – Water from Air", href: "/portfolio/aquasmith-water-from-air" },
       { text: "Glass Bottling Plant", href: "/portfolio/glass-bottling" },
     ]
   },
@@ -54,7 +55,7 @@ const sitemapData = [
       { text: "PRIMUS", href: "/portfolio/glass-bottling/primus" },
       { text: "AQUARIUS Series", href: "/portfolio/glass-bottling/aquarius-series" },
       { text: "QUANTM", href: "/portfolio/glass-bottling/quantm" },
-      { text: "SPÜLMEISTER", href: "/portfolio/glass-bottling/spiulmeister" },
+      { text: "SPÜLMEISTER", href: "/portfolio/glass-bottling/sp-lmeister" },
       { text: "SÜẞWASSER", href: "/portfolio/glass-bottling/s-wasser-mini" },
     ]
   },

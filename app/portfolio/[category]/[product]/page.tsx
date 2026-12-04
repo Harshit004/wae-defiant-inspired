@@ -192,6 +192,7 @@ const productSEO = {
 }
 
 const slugAliases: Record<string, string> = {
+    "sp-lmeister": "spuilmeister",
     "spiulmeister": "spuilmeister",
     "spulmeister": "spuilmeister",
     "s-wasser-mini": "subwasser",
@@ -255,7 +256,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
     const rawKey = product ? product.toLowerCase().trim() : "";
     const aliasKey = slugAliases[rawKey] || rawKey;
-    const productData = PRODUCTS[aliasKey] || PRODUCTS[rawKey];
+    const productLookupKey = (rawKey === "spiulmeister" || rawKey === "spulmeister") ? "sp-lmeister" : rawKey;
+    const productData = PRODUCTS[productLookupKey] || PRODUCTS[aliasKey] || PRODUCTS[rawKey];
     const ogImage = productData?.heroImage || productData?.images?.[0] || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public";
 
     return {
@@ -295,10 +297,12 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
 
     const rawKey = product ? decodeURIComponent(product).toLowerCase().trim() : '';
     const aliasKey = slugAliases[rawKey] || rawKey;
+    const productLookupKey = (rawKey === "spiulmeister" || rawKey === "spulmeister") ? "sp-lmeister" : rawKey;
     const seo = productSEO[aliasKey as keyof typeof productSEO] || productSEO[rawKey as keyof typeof productSEO];
 
     const currentProduct =
         PRODUCTS[product] ||
+        PRODUCTS[productLookupKey] ||
         PRODUCTS[rawKey] ||
         PRODUCTS[aliasKey] ||
         Object.values(PRODUCTS).find(p => p.id.toLowerCase() === rawKey || p.id.toLowerCase() === aliasKey);

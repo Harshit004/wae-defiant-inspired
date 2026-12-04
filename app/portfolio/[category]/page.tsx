@@ -80,32 +80,38 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
         }
     }
 
+    const rawCat = category ? decodeURIComponent(category).trim() : '';
+    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()];
+    const catTitle = currentCategory?.title?.trim() ? `${currentCategory.title.trim()} | WAE` : "Portfolio | WAE";
+    const catDescription = currentCategory?.description?.trim() || "Explore WAE's purpose-led products and solutions.";
+    const catImage = currentCategory?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public";
+
     return {
-        title: "Portfolio | WAE",
-        description: "Explore WAE's purpose-led products and solutions.",
-        keywords: "Portfolio, Products, WAE",
+        title: catTitle,
+        description: catDescription,
+        keywords: currentCategory ? `${currentCategory.title.trim()}, Portfolio, Products, WAE` : "Portfolio, Products, WAE",
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
             type: "website",
             url: canonicalUrl,
-            title: "Portfolio | WAE",
-            description: "Explore WAE's purpose-led products and solutions.",
+            title: catTitle,
+            description: catDescription,
             images: [
                 {
-                    url: "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public",
+                    url: catImage,
                     width: 1200,
                     height: 630,
-                    alt: "Portfolio | WAE",
+                    alt: catTitle,
                 }
             ]
         },
         twitter: {
             card: "summary_large_image",
-            title: "Portfolio | WAE",
-            description: "Explore WAE's purpose-led products and solutions.",
-            images: ["https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public"],
+            title: catTitle,
+            description: catDescription,
+            images: [catImage],
         }
     }
 }

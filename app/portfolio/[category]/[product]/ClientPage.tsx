@@ -58,8 +58,10 @@ function ProductDescriptionPageContent() {
     const params = useParams()
     const rawProductId = typeof params.product === "string" ? decodeURIComponent(params.product).trim() : ""
     const lowerProductId = rawProductId.toLowerCase()
+    const productLookupKey = (lowerProductId === "spiulmeister" || lowerProductId === "spulmeister") ? "sp-lmeister" : lowerProductId
     const currentProduct =
         PRODUCTS[rawProductId] ||
+        PRODUCTS[productLookupKey] ||
         PRODUCTS[lowerProductId] ||
         Object.values(PRODUCTS).find((p) => p.id.toLowerCase() === lowerProductId)
     if (!currentProduct) {
@@ -1173,6 +1175,12 @@ function ProductDescriptionPageContent() {
             </section>
 
             {/* DISCOVER MORE RECOMMENDATIONS */}
+            {(() => {
+                const relatedProducts = Object.values(PRODUCTS)
+                    .filter(p => p.id !== currentProduct.id && p.categoryName?.toLowerCase().replace(" series", "") === currentProduct.categoryName?.toLowerCase().replace(" series", ""))
+                    .slice(0, 3);
+                if (relatedProducts.length === 0) return null;
+                return (
             <section className="relative w-full py-[12vh] border-t border-white/10" style={{
                 background: isMobile ? "linear-gradient(146.59deg, #004063 4.52%, #0F0F0F 49.04%)" : "radial-gradient(circle at 10% 20%, rgba(0, 64, 99, 0.4) 0%, rgba(0, 0, 0, 1) 90%)"
             }}>
@@ -1193,7 +1201,7 @@ function ProductDescriptionPageContent() {
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-[50px] md:gap-[2.5vw]">
-                        {Object.values(PRODUCTS).filter(p => p.id !== currentProduct.id && p.categoryName?.toLowerCase().replace(" series", "") === currentProduct.categoryName?.toLowerCase().replace(" series", "")).slice(0, 3).map((item, index) => (
+                        {relatedProducts.map((item, index) => (
                             <Link
                                 href={getProductUrl(item.id)}
                                 key={index}
@@ -1241,6 +1249,8 @@ function ProductDescriptionPageContent() {
                     </div>
                 </div>
             </section>
+                );
+            })()}
 
             {/* FOOTER */}
             <Footer />
