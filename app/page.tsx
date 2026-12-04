@@ -725,7 +725,7 @@ export default function Home() {
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[min(28svh,239px)] md:justify-center md:pt-[30px] pb-[30px]">
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[min(22svh,190px)] md:justify-center md:pt-[30px] pb-[30px]">
                     <div className="w-full px-[24px] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
                       <div
                         className="w-[316px] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
@@ -809,16 +809,12 @@ export default function Home() {
 
                   {/* Mobile Slide Content (Figma 13571:3413 / 3705 / 3508 / 3603) */}
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
-                    <div
-                      className={
-                        HERO_SLIDES[currentSlide].id === 3
-                          ? "absolute inset-x-0 bottom-[clamp(196px,25.7svh,219px)] px-[28px] w-full"
-                          : HERO_SLIDES[currentSlide].id === 2
-                            ? "px-[28px] w-full pt-[min(27svh,259px)]"
-                            : "px-[28px] w-full pt-[min(18.6svh,159px)]"
-                      }
-                    >
-                      <div className="max-w-[316px] flex flex-col gap-[22px]">
+                    <div className="px-[24px] w-full pt-[min(22svh,190px)]">
+                      <div
+                        className={`flex flex-col gap-[22px] ${
+                          HERO_SLIDES[currentSlide].id === 4 ? "max-w-[345px]" : "max-w-[316px]"
+                        }`}
+                      >
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1
                             className="whitespace-pre-line text-white m-0"
@@ -860,8 +856,13 @@ export default function Home() {
                                 fontSize:
                                   HERO_SLIDES[currentSlide].id === 3
                                     ? "clamp(22px, 7.12vw, 28px)"
-                                    : "clamp(22px, 7.63vw, 30px)",
-                                lineHeight: "115%",
+                                    : "30px",
+                                lineHeight:
+                                  HERO_SLIDES[currentSlide].id === 4
+                                    ? "100%"
+                                    : "115%",
+                                letterSpacing: "0%",
+                                verticalAlign: "middle",
                                 color: "#C1C1C1",
                               }}
                             >
