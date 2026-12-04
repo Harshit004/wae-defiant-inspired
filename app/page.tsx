@@ -725,8 +725,8 @@ export default function Home() {
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[239px] md:justify-center md:pt-[30px] pb-[30px]">
-                    <div className={`${containerClass} md:flex-1 flex flex-col justify-center`}>
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[min(28svh,239px)] md:justify-center md:pt-[30px] pb-[30px]">
+                    <div className="w-full px-[24px] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
                       <div
                         className="w-[316px] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
                         style={{
@@ -773,7 +773,7 @@ export default function Home() {
                     priority
                     unoptimized
                     className={`object-cover ${HERO_SLIDES[currentSlide].id === 4
-                      ? "object-[72%_center] md:object-center"
+                      ? "object-[75%_bottom] md:object-center"
                       : "object-center"
                       }`}
                   />
@@ -807,15 +807,16 @@ export default function Home() {
                     }}
                   />
 
-                  {/* Mobile Slide Content (Figma 13571:3413) */}
+                  {/* Mobile Slide Content (Figma 13571:3413 / 3705 / 3508 / 3603) */}
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
                     <div
-                      className={`px-[28px] w-full ${HERO_SLIDES[currentSlide].id === 2
-                        ? "pt-[min(30.4svh,259px)]"
-                        : HERO_SLIDES[currentSlide].id === 3
-                          ? "pt-[min(56.2svh,479px)]"
-                          : "pt-[min(18.6svh,159px)]"
-                        }`}
+                      className={
+                        HERO_SLIDES[currentSlide].id === 3
+                          ? "absolute inset-x-0 bottom-[clamp(196px,25.7svh,219px)] px-[28px] w-full"
+                          : HERO_SLIDES[currentSlide].id === 2
+                            ? "px-[28px] w-full pt-[min(27svh,259px)]"
+                            : "px-[28px] w-full pt-[min(18.6svh,159px)]"
+                      }
                     >
                       <div className="max-w-[316px] flex flex-col gap-[22px]">
                         {HERO_SLIDES[currentSlide].headline && (
@@ -874,7 +875,7 @@ export default function Home() {
                     {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
                     {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
                       <div
-                        className="absolute left-[28px] bottom-[72px] max-w-[288px]"
+                        className="absolute left-[28px] bottom-[clamp(48px,8.4svh,72px)] max-w-[288px]"
                         style={{
                           fontFamily: "'Inter Tight', sans-serif",
                           fontSize: "12px",
@@ -891,7 +892,7 @@ export default function Home() {
                     {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
                     {HERO_SLIDES[currentSlide].id === 3 && (
                       <div
-                        className="absolute left-[24px] bottom-[43px] max-w-[239px]"
+                        className="absolute left-[24px] bottom-[clamp(40px,5svh,46px)] max-w-[239px]"
                         style={{
                           fontFamily: "'Inter Tight', sans-serif",
                           fontWeight: 400,
@@ -1119,7 +1120,7 @@ export default function Home() {
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
           <div className="absolute inset-0 pointer-events-none z-[20]">
-            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(140px,22.3svh,190px)] md:pb-8">
+            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(168px,22.3svh,190px)] md:pb-8">
               {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
               <button
                 type="button"
