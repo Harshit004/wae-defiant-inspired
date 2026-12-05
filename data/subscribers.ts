@@ -1084,5 +1084,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-03",
     "time": "22:46:31",
     "pageLink": "/"
+  },
+  {
+    "id": "6528fbad-5bf6-4060-983b-fc06c4ff9a5a",
+    "email": "avanishyadav5g@gmail.com",
+    "date": "2026-12-05",
+    "time": "12:56:59",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
   }
 ];
