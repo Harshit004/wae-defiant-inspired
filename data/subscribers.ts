@@ -1091,5 +1091,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-05",
     "time": "12:56:59",
     "pageLink": "/portfolio/glass-bottling/aquarius-series"
+  },
+  {
+    "id": "575b1f1d-85f1-4787-bd45-40530b3c686f",
+    "email": "vetrivelk@titan.co.in",
+    "date": "2026-12-06",
+    "time": "22:30:33",
+    "pageLink": "/portfolio/bluwae"
   }
 ];
