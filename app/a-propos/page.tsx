@@ -1,6 +1,6 @@
 "use client"
 
-import type { FC, ReactNode } from "react"
+import type { CSSProperties, FC, ReactNode } from "react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -296,6 +296,34 @@ const TeamPortraitCard: FC<{
   </article>
 )
 
+const CroppedStreamVideo: FC<{
+  src: string
+  title: string
+  paddingTop: string
+  className?: string
+  style?: CSSProperties
+}> = ({ src, title, paddingTop, className = "", style }) => (
+  <div className={`relative overflow-hidden bg-[#141414] ${className}`} style={style}>
+    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full" style={{ paddingTop }}>
+      <iframe
+        src={src}
+        title={title}
+        style={{
+          border: "none",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          height: "100%",
+          width: "100%",
+          pointerEvents: "none",
+        }}
+        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+        allowFullScreen={true}
+      />
+    </div>
+  </div>
+)
+
 const AProposPage: FC = () => {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-hidden">
@@ -308,20 +336,19 @@ const AProposPage: FC = () => {
             The Identity
           </p>
           <h1
-            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-10 md:mb-[68px]"
+            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-[68px]"
             style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
           >
             Six Hands, One Horizon : The WAE
             <br className="hidden md:inline" /> Brand Narrative
           </h1>
-          <div className="w-full aspect-[1224/555] bg-[#141414] overflow-hidden">
-            <img
-              src={images["a-propos/hero-banner.png"]}
-              alt="Six Hands, One Horizon — WAE Brand Narrative"
-              fetchPriority="high"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <CroppedStreamVideo
+            src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+            title="Six Hands, One Horizon — WAE Brand Narrative"
+            paddingTop="100%"
+            className="aspect-[1224/555]"
+            style={{ width: "clamp(240px, 100%, 1224px)" }}
+          />
         </div>
       </section>
 
@@ -479,7 +506,7 @@ const AProposPage: FC = () => {
         <section className="w-full pb-20 md:pb-[96px]">
           <div className={CONTAINER}>
             <div className="border-t border-white/30 pt-20 md:pt-[94px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className="lg:col-span-5">
                   <p className="font-['Inter_Tight',sans-serif] font-medium text-[14px] md:text-[16px] text-[#AEAEAE99] mb-4">
                     Policy Library
@@ -514,7 +541,7 @@ const AProposPage: FC = () => {
                 </div>
 
                 <div className="lg:col-span-7 flex flex-col items-center">
-                  <div className="relative w-full max-w-[700px] md:py-16 md:px-24 flex items-center justify-center">
+                  <div className="relative w-full max-w-[700px] md:pt-10 md:pb-16 md:px-24 flex items-center justify-center">
                     <div className="w-full max-w-[384px] aspect-[384/425]">
                       <img
                         src={images["a-propos/hexagonal-covenant.png"]}
@@ -564,7 +591,7 @@ const AProposPage: FC = () => {
       <section className="w-full pb-20 md:pb-[92px]">
         <div className={CONTAINER}>
           <div className="border-t border-white/30 pt-20 md:pt-[92px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5">
                 <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.2] text-white mb-8 md:mb-10">
                   The Activist Enterprise
@@ -614,11 +641,11 @@ const AProposPage: FC = () => {
             <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-4">
               The Practice
             </p>
-            <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-10 md:mb-12">
+            <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-[45px]">
               From Water Intake to Water Reuse
             </h2>
 
-            <div className="w-full aspect-[1230/596] mb-10 md:mb-12 overflow-hidden">
+            <div className="w-full aspect-[1230/596] mb-[90px] overflow-hidden">
               <img
                 src={images["a-propos/practice-diagram.png"]}
                 alt="Water lifecycle diagram from aquifers and purification to potable distribution, wastewater recycling, and discharge"
@@ -749,15 +776,13 @@ const AProposPage: FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-white/30 pt-16 md:pt-[70px]">
-              <div className="w-full aspect-[1227/547] overflow-hidden mb-10 md:mb-[62px]">
-                <img
-                  src={images["a-propos/production-banner.png"]}
-                  alt="WAE precision metal manufacturing facility"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div>
+              <CroppedStreamVideo
+                src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/47c6176f86780013990c4e69903ef685/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F47c6176f86780013990c4e69903ef685%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+                title="WAE precision metal manufacturing facility"
+                paddingTop="56.25%"
+                className="w-full aspect-[1227/547] mb-10 md:mb-[62px]"
+              />
 
               <p className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[40px] leading-[1.2] text-right text-[#AEAEAE99]">
                 “WAE was built as an activist <span className="text-white">organisation</span>, not a
