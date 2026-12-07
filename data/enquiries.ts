@@ -6930,5 +6930,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934556&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMI5Kex-LDCmAMVJPKEAB0yPTYJEAEYASAAEgKOCfD_BwE",
     "type": "product",
     "createdAt": "2026-12-07T22:52:39.040Z"
+  },
+  "3dbd1919-4742-4ccf-b576-1e026a5a19fc": {
+    "id": "3dbd1919-4742-4ccf-b576-1e026a5a19fc",
+    "fullName": "Girraj Prasad",
+    "companyName": "Girraj Prasad",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Alwar",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934523&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMIkK28iLnCmAMV69WEAB2MGy1iEAEYASAAEgJUa_D_BwE",
+    "type": "product",
+    "createdAt": "2026-12-07T23:29:13.044Z"
   }
 };
