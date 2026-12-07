@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "Article Not Found | WAE Insights",
       description: "The requested article could not be found.",
+      robots: { index: false, follow: true },
     }
   }
 

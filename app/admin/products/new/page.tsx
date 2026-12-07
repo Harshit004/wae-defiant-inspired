@@ -52,8 +52,9 @@ export default function NewProductPage() {
   const [subCategory, setSubCategory] = useState("free-standing")
   const [status, setStatus] = useState<"Live" | "Draft">("Live")
 
-  // Up to 4 images
+  // Up to 4 images + per-image alt texts
   const [images, setImages] = useState<string[]>(["", "", "", ""])
+  const [imageAlts, setImageAlts] = useState<string[]>(["", "", "", ""])
   const [displayImageIndex, setDisplayImageIndex] = useState<number>(0)
   const [hoverImageIndex, setHoverImageIndex] = useState<number | null>(null)
 
@@ -138,6 +139,13 @@ export default function NewProductPage() {
     const updated = [...images]
     updated[index] = val
     setImages(updated)
+    setIsDirty(true)
+  }
+
+  const handleImageAltChange = (index: number, val: string) => {
+    const updated = [...imageAlts]
+    updated[index] = val
+    setImageAlts(updated)
     setIsDirty(true)
   }
 
@@ -269,7 +277,15 @@ export default function NewProductPage() {
     setSaving(true)
 
     // Filter out blank images & empty features/specs rows
-    const activeImages = images.map((img) => img.trim()).filter((img) => img !== "")
+    const activeImages: string[] = []
+    const activeImageAlts: string[] = []
+    images.forEach((img, idx) => {
+      const trimmed = img.trim()
+      if (trimmed !== "") {
+        activeImages.push(trimmed)
+        activeImageAlts.push((imageAlts[idx] || "").trim())
+      }
+    })
     const activeFeatures = featuresList.map((f) => ({ title: f.title.trim(), description: f.description.trim(), isDisplayed: !!f.isDisplayed })).filter((f) => f.title !== "" || f.description !== "")
     const activeStorage = storageCapacity.map((s) => ({
       variant: s.variant.trim(),
@@ -301,6 +317,7 @@ export default function NewProductPage() {
         categoryName: categoryName.trim(),
         heroSubtitle: heroSubtitle.trim(),
         images: activeImages,
+        imageAlts: activeImageAlts,
         displayImageIndex: finalDisplayImageIndex,
         hoverImageIndex,
         featuresList: activeFeatures,
@@ -382,13 +399,13 @@ export default function NewProductPage() {
 
         {/* Form */}
         <form onSubmit={handleSave} className="w-full bg-[#04111d]/20 border border-white/5 p-8 text-left space-y-8">
-          
+
           {/* Section 1: Basic Information */}
           <div>
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider border-b border-white/5 pb-2 mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               1. Basic Information
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -468,7 +485,7 @@ export default function NewProductPage() {
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider border-b border-white/5 pb-2 mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               2. Hero Section Customization
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -561,7 +578,7 @@ export default function NewProductPage() {
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider border-b border-white/5 pb-2 mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               3. Product Display Section (Showcase) Customization
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div>
                 <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -662,21 +679,36 @@ export default function NewProductPage() {
               <label className="block text-xs font-semibold text-gray-400 mb-3 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
                 Carousel Images (Cloudflare CDN Links)
               </label>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 {images.map((imgUrl, index) => (
-                  <div key={index}>
-                    <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-                      Image Link #{index + 1}
-                    </label>
-                    <input
-                      type="url"
-                      placeholder="https://imagedelivery.net/.../public"
-                      value={imgUrl}
-                      onChange={(e) => handleImageChange(index, e.target.value)}
-                      className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
-                      style={{ fontFamily: "'Manrope', sans-serif" }}
-                    />
+                  <div key={index} className="space-y-2">
+                    <div>
+                      <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                        Image Link #{index + 1}
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://imagedelivery.net/.../public"
+                        value={imgUrl}
+                        onChange={(e) => handleImageChange(index, e.target.value)}
+                        className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                        style={{ fontFamily: "'Manrope', sans-serif" }}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                        Alt Text for Image #{index + 1}
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Describe this product image"
+                        value={imageAlts[index] || ""}
+                        onChange={(e) => handleImageAltChange(index, e.target.value)}
+                        className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2.5 outline-none focus:border-white/20 transition-all text-xs rounded-none"
+                        style={{ fontFamily: "'Manrope', sans-serif" }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -799,7 +831,7 @@ export default function NewProductPage() {
             <h2 className="text-sm font-semibold text-white uppercase tracking-wider border-b border-white/5 pb-2 mb-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
               4. Specifications & Documents Customization
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div>
                 <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -1195,7 +1227,7 @@ export default function NewProductPage() {
                   </button>
                 </div>
               </div>
-              
+
               {/* Select Hover Image */}
               <div className="mt-6 border-t border-white/5 pt-6">
                 <label className="block text-sm text-gray-400 mb-4" style={{ fontFamily: "'Inter Tight', sans-serif" }}>

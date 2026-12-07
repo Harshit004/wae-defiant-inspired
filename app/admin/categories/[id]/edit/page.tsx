@@ -4,7 +4,17 @@ import { useEffect, useState, use } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import Header from "@/components/admin/header"
-import { ChevronLeft, Trash2, Save } from "lucide-react"
+import { ChevronLeft, Trash2, Save, Plus } from "lucide-react"
+
+interface CategorySection {
+  heading: string
+  content: string
+}
+
+interface CategoryFaq {
+  question: string
+  answer: string
+}
 
 interface EditCategoryProps {
   params: Promise<{ id: string }>
@@ -15,10 +25,15 @@ export default function EditCategoryPage({ params }: EditCategoryProps) {
   const categoryId = resolvedParams.id
 
   const [title, setTitle] = useState("")
+  const [h1, setH1] = useState("")
   const [pageUrl, setPageUrl] = useState("")
   const [description, setDescription] = useState("")
   const [imageUrl, setImageUrl] = useState("")
   const [paragraphs, setParagraphs] = useState<string[]>([])
+  const [introHeading, setIntroHeading] = useState("")
+  const [introContent, setIntroContent] = useState("")
+  const [sections, setSections] = useState<CategorySection[]>([])
+  const [faqs, setFaqs] = useState<CategoryFaq[]>([])
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -37,10 +52,15 @@ export default function EditCategoryPage({ params }: EditCategoryProps) {
           const cat = data.categories.find((c: any) => c.id === categoryId)
           if (cat) {
             setTitle(cat.title)
-            setPageUrl(`/products/${cat.id}`)
+            setH1(cat.h1 || "")
+            setPageUrl(`/portfolio/${cat.id}`)
             setDescription(cat.description)
             setImageUrl(cat.imageUrl || "")
             setParagraphs(cat.paragraphs || [])
+            setIntroHeading(cat.introHeading || "")
+            setIntroContent(cat.introContent || "")
+            setSections(Array.isArray(cat.sections) ? cat.sections : [])
+            setFaqs(Array.isArray(cat.faqs) ? cat.faqs : [])
           }
         }
       } catch (err) {
@@ -77,9 +97,14 @@ export default function EditCategoryPage({ params }: EditCategoryProps) {
           action: "update",
           id: categoryId,
           title,
+          h1: h1.trim(),
           description,
           imageUrl,
-          paragraphs: paragraphs.length > 0 ? paragraphs : [description]
+          paragraphs: paragraphs.length > 0 ? paragraphs : [description],
+          introHeading: introHeading.trim(),
+          introContent: introContent.trim(),
+          sections: sections.filter((s) => s.heading.trim() || s.content.trim()),
+          faqs: faqs.filter((f) => f.question.trim() || f.answer.trim()),
         }),
       })
 
@@ -168,6 +193,21 @@ export default function EditCategoryPage({ params }: EditCategoryProps) {
               </div>
             </div>
 
+            {/* Row 1b: Custom SEO H1 */}
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Custom SEO H1 Heading
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Commercial Water Purifiers & Drinking Water Stations"
+                value={h1}
+                onChange={(e) => handleFieldChange(setH1, e.target.value)}
+                className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                style={{ fontFamily: "'Manrope', sans-serif" }}
+              />
+            </div>
+
             {/* Row 2: Summary */}
             <div>
               <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -235,6 +275,147 @@ export default function EditCategoryPage({ params }: EditCategoryProps) {
                   No image loaded. Paste a Cloudflare image CDN link above to preview.
                 </div>
               )}
+            </div>
+
+            {/* Row 4: Intro Content */}
+            <div className="border-t border-white/5 pt-6 space-y-4">
+              <h3 className="text-xs font-semibold text-white uppercase tracking-wider" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Category Introduction &amp; SEO Content
+              </h3>
+              <div>
+                <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                  Intro Heading
+                </label>
+                <input
+                  type="text"
+                  placeholder="Optional intro heading"
+                  value={introHeading}
+                  onChange={(e) => handleFieldChange(setIntroHeading, e.target.value)}
+                  className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                  style={{ fontFamily: "'Manrope', sans-serif" }}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                  Intro Copy
+                </label>
+                <textarea
+                  rows={4}
+                  placeholder="Detailed category introduction..."
+                  value={introContent}
+                  onChange={(e) => handleFieldChange(setIntroContent, e.target.value)}
+                  className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none resize-y"
+                  style={{ fontFamily: "'Manrope', sans-serif" }}
+                />
+              </div>
+            </div>
+
+            {/* Row 5: Additional Sections */}
+            <div className="border-t border-white/5 pt-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-semibold text-white uppercase tracking-wider" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                  Additional Content Sections
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => { setSections([...sections, { heading: "", content: "" }]); setIsDirty(true) }}
+                  className="border border-[#104e7a]/40 hover:bg-[#104e7a]/20 text-[#0081C9] hover:text-white px-3 py-1.5 text-[10px] font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus size={12} />
+                  <span>Add Section</span>
+                </button>
+              </div>
+              {sections.map((sec, idx) => (
+                <div key={idx} className="bg-[#051424]/40 border border-white/10 p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <input
+                      type="text"
+                      placeholder="Section Heading (H2)"
+                      value={sec.heading}
+                      onChange={(e) => {
+                        const next = [...sections]
+                        next[idx] = { ...next[idx], heading: e.target.value }
+                        setSections(next)
+                        setIsDirty(true)
+                      }}
+                      className="flex-1 bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2 outline-none text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => { setSections(sections.filter((_, i) => i !== idx)); setIsDirty(true) }}
+                      className="text-gray-500 hover:text-red-500 cursor-pointer"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                  <textarea
+                    rows={3}
+                    placeholder="Section content..."
+                    value={sec.content}
+                    onChange={(e) => {
+                      const next = [...sections]
+                      next[idx] = { ...next[idx], content: e.target.value }
+                      setSections(next)
+                      setIsDirty(true)
+                    }}
+                    className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2 outline-none text-sm resize-y"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Row 6: FAQs */}
+            <div className="border-t border-white/5 pt-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-semibold text-white uppercase tracking-wider" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                  Category FAQs
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => { setFaqs([...faqs, { question: "", answer: "" }]); setIsDirty(true) }}
+                  className="border border-[#104e7a]/40 hover:bg-[#104e7a]/20 text-[#0081C9] hover:text-white px-3 py-1.5 text-[10px] font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus size={12} />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+              {faqs.map((faq, idx) => (
+                <div key={idx} className="bg-[#051424]/40 border border-white/10 p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <input
+                      type="text"
+                      placeholder="Question"
+                      value={faq.question}
+                      onChange={(e) => {
+                        const next = [...faqs]
+                        next[idx] = { ...next[idx], question: e.target.value }
+                        setFaqs(next)
+                        setIsDirty(true)
+                      }}
+                      className="flex-1 bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2 outline-none text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => { setFaqs(faqs.filter((_, i) => i !== idx)); setIsDirty(true) }}
+                      className="text-gray-500 hover:text-red-500 cursor-pointer"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                  <textarea
+                    rows={3}
+                    placeholder="Answer..."
+                    value={faq.answer}
+                    onChange={(e) => {
+                      const next = [...faqs]
+                      next[idx] = { ...next[idx], answer: e.target.value }
+                      setFaqs(next)
+                      setIsDirty(true)
+                    }}
+                    className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2 outline-none text-sm resize-y"
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Form Actions */}

@@ -8,8 +8,8 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { useParams, notFound } from "next/navigation"
 import Link from "next/link"
-import { PRODUCTS } from "@/data/products"
-import { getProductImageAlt, getProductUrl } from "@/lib/product-utils"
+import { CATEGORIES, PRODUCTS } from "@/data/products"
+import { getProductImageAlt, getProductShortDescription, getProductUrl } from "@/lib/product-utils"
 import EnquireNowPopup from "@/components/EnquireNowPopup"
 
 // Shared container class for consistent margins and max-width using relative dimensions
@@ -56,6 +56,8 @@ function ProductDescriptionPageContent() {
         return () => window.removeEventListener('resize', handleResize)
     }, [])
     const params = useParams()
+    const rawCat = typeof params.category === "string" ? decodeURIComponent(params.category).trim() : ""
+    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()]
     const rawProductId = typeof params.product === "string" ? decodeURIComponent(params.product).trim() : ""
     const lowerProductId = rawProductId.toLowerCase()
     const productLookupKey = (lowerProductId === "spiulmeister" || lowerProductId === "spulmeister") ? "sp-lmeister" : lowerProductId
@@ -64,7 +66,12 @@ function ProductDescriptionPageContent() {
         PRODUCTS[productLookupKey] ||
         PRODUCTS[lowerProductId] ||
         Object.values(PRODUCTS).find((p) => p.id.toLowerCase() === lowerProductId)
-    if (!currentProduct) {
+    const belongsToCategory = Boolean(
+        currentCategory &&
+        currentProduct &&
+        currentCategory.products?.some((p) => p.id.toLowerCase() === currentProduct.id.toLowerCase())
+    )
+    if (!currentCategory || !currentProduct || currentProduct.status === "Draft" || !belongsToCategory) {
         notFound()
     }
     const productId = currentProduct.id
@@ -127,15 +134,16 @@ function ProductDescriptionPageContent() {
             <Header transparentBg />
 
             {/* HERO SECTION */}
-            <section
-                className="relative w-full h-[100vh] flex flex-col justify-between bg-black z-10"
-                style={{
-                    backgroundImage: `url('${heroImage}')`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat"
-                }}
-            >
+            <section className="relative w-full h-[100vh] flex flex-col justify-between bg-black z-10 overflow-hidden">
+                <Image
+                    src={heroImage}
+                    alt={`${currentProduct.name} hero banner`}
+                    fill
+                    priority
+                    fetchPriority="high"
+                    sizes="100vw"
+                    className="object-cover object-center z-0"
+                />
                 {/* Solid #00000080 Overlay between background image and text */}
                 <div className="absolute inset-0 bg-[#000000]/50 pointer-events-none z-10" style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }} />
 
@@ -201,7 +209,7 @@ function ProductDescriptionPageContent() {
                     {/* Hero Navigation / Subbar */}
                     <div className="w-full h-px bg-white/20 mb-[3vh]" />
                     <div className="flex justify-between items-center text-[0.625rem] tracking-[0.15em] text-[#AEAEAE] font-medium" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-                        <div 
+                        <div
                             style={{
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 500,
@@ -290,7 +298,7 @@ function ProductDescriptionPageContent() {
                                 >
                                     <Image
                                         src={productImages[activeImageIndex]}
-                                        alt={getProductImageAlt(currentProduct.id, currentProduct.name)}
+                                        alt={getProductImageAlt(currentProduct.id, currentProduct.name, currentProduct.imageAlts, activeImageIndex)}
                                         fill
                                         sizes="(max-width: 1024px) 100vw, 35vw"
                                         className="object-contain pointer-events-none"
@@ -368,9 +376,9 @@ function ProductDescriptionPageContent() {
 
                     {/* Right Column: Product Spec and Information */}
                     <div className="flex flex-col w-full text-left">
-                        <span 
-                            className="uppercase" 
-                            style={{ 
+                        <span
+                            className="uppercase"
+                            style={{
                                 fontFamily: "'Manrope', sans-serif",
                                 fontWeight: 400,
                                 fontSize: isMobile ? "12px" : "14px",
@@ -385,8 +393,8 @@ function ProductDescriptionPageContent() {
                         </span>
                         <h2
                             className="text-white"
-                            style={{ 
-                                fontFamily: "'Inter Tight', sans-serif", 
+                            style={{
+                                fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 400,
                                 fontSize: isMobile ? "19px" : "32px",
                                 lineHeight: "100%",
@@ -403,9 +411,9 @@ function ProductDescriptionPageContent() {
                                 .filter(feat => feat.title.toLowerCase() !== "water options" && feat.isDisplayed)
                                 .map((feat, fIdx) => (
                                     <div key={fIdx}>
-                                        <h3 
-                                            className="text-white mb-[0.5rem]" 
-                                            style={{ 
+                                        <h3
+                                            className="text-white mb-[0.5rem]"
+                                            style={{
                                                 fontFamily: "'Inter Tight', sans-serif",
                                                 fontWeight: 400,
                                                 fontSize: isMobile ? "12px" : "16px",
@@ -416,8 +424,8 @@ function ProductDescriptionPageContent() {
                                         >
                                             {feat.title}
                                         </h3>
-                                        <p 
-                                            style={{ 
+                                        <p
+                                            style={{
                                                 fontFamily: "'Manrope', sans-serif",
                                                 fontWeight: 400,
                                                 fontSize: isMobile ? "12px" : "14px",
@@ -466,7 +474,7 @@ function ProductDescriptionPageContent() {
                             <Link
                                 href={showcaseCtaLink}
                                 className="w-full border border-white/40 bg-transparent py-[1rem] text-white hover:bg-white hover:text-black transition-all duration-500 cursor-pointer flex items-center justify-center"
-                                style={{ 
+                                style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     fontWeight: 500,
                                     fontSize: isMobile ? "12px" : "10px",
@@ -482,7 +490,7 @@ function ProductDescriptionPageContent() {
                             <button
                                 onClick={() => setIsEnquirePopupOpen(true)}
                                 className="w-full border border-white/40 bg-transparent py-[1rem] text-white hover:bg-white hover:text-black transition-all duration-500 cursor-pointer flex items-center justify-center"
-                                style={{ 
+                                style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     fontWeight: 500,
                                     fontSize: isMobile ? "12px" : "10px",
@@ -553,7 +561,7 @@ function ProductDescriptionPageContent() {
                                                         color: "#FFFFFF",
                                                         marginBottom: "8px"
                                                     }}>{feat.title}</h4>
-                                                    
+
                                                     {feat.title.toLowerCase() === "water options" ? (
                                                         <div className="flex text-[12px] font-normal" style={{ fontFamily: "'Inter Tight', sans-serif", marginTop: isMobile ? "10px" : "24px", gap: isMobile ? "17px" : "35px" }}>
                                                             {showHot && (
@@ -1142,9 +1150,8 @@ function ProductDescriptionPageContent() {
                                         e.preventDefault()
                                     }
                                 }}
-                                className={`group border border-white bg-transparent text-center text-white transition-all duration-300 flex items-center justify-center gap-[0.5rem] ${
-                                    isBrochureDead ? "opacity-40 cursor-not-allowed" : "hover:bg-white hover:text-black cursor-pointer"
-                                }`}
+                                className={`group border border-white bg-transparent text-center text-white transition-all duration-300 flex items-center justify-center gap-[0.5rem] ${isBrochureDead ? "opacity-40 cursor-not-allowed" : "hover:bg-white hover:text-black cursor-pointer"
+                                    }`}
                                 style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     width: isMobile ? "max-content" : "14.722vw",
@@ -1181,74 +1188,74 @@ function ProductDescriptionPageContent() {
                     .slice(0, 3);
                 if (relatedProducts.length === 0) return null;
                 return (
-            <section className="relative w-full py-[12vh] border-t border-white/10" style={{
-                background: isMobile ? "linear-gradient(146.59deg, #004063 4.52%, #0F0F0F 49.04%)" : "radial-gradient(circle at 10% 20%, rgba(0, 64, 99, 0.4) 0%, rgba(0, 0, 0, 1) 90%)"
-            }}>
-                <div className={containerClass}>
-                    <h2
-                        className="text-white text-left"
-                        style={{
-                            fontFamily: "'Inter Tight', sans-serif",
-                            fontWeight: 400,
-                            fontSize: isMobile ? "28px" : "40px",
-                            lineHeight: isMobile ? "100%" : "105%",
-                            letterSpacing: "0%",
-                            verticalAlign: "middle",
-                            marginBottom: isMobile ? "44px" : "4rem"
-                        }}
-                    >
-                        What else you might discover?
-                    </h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-[50px] md:gap-[2.5vw]">
-                        {relatedProducts.map((item, index) => (
-                            <Link
-                                href={getProductUrl(item.id)}
-                                key={index}
-                                className="group flex flex-col text-left cursor-pointer transition-all duration-500 hover:-translate-y-1"
-                            >
-                                {/* Dispenser Image inside recommendation card — 381×322 ratio */}
-                                <div className="relative w-full overflow-hidden flex items-center justify-center rounded-none aspect-[381/322]" style={{ aspectRatio: "381 / 322", marginBottom: isMobile ? "40px" : "50px" }}>
-                                    <div className="relative w-full h-full transition-transform duration-700 group-hover:scale-105">
-                                        <Image
-                                            src={item.images[item.displayImageIndex !== undefined ? item.displayImageIndex : 0] || item.images[0]}
-                                            alt={getProductImageAlt(item.id, item.name)}
-                                            fill
-                                            className="object-cover"
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Product title */}
-                                <div className="flex items-center justify-between text-white" style={{ marginBottom: isMobile ? "5px" : "20px" }}>
-                                    <span style={{
-                                        fontFamily: "'Inter Tight', sans-serif",
-                                        fontWeight: 400,
-                                        fontSize: isMobile ? "18px" : "18px",
-                                        lineHeight: "105%",
-                                        letterSpacing: "0%",
-                                    }}>{item.name}</span>
-                                    <span className="text-[0.875rem] text-white/80 font-normal">&gt;</span>
-                                </div>
-
-                                {/* Description */}
-                                <p style={{
+                    <section className="relative w-full py-[12vh] border-t border-white/10" style={{
+                        background: isMobile ? "linear-gradient(146.59deg, #004063 4.52%, #0F0F0F 49.04%)" : "radial-gradient(circle at 10% 20%, rgba(0, 64, 99, 0.4) 0%, rgba(0, 0, 0, 1) 90%)"
+                    }}>
+                        <div className={containerClass}>
+                            <h2
+                                className="text-white text-left"
+                                style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     fontWeight: 400,
-                                    fontSize: isMobile ? "14px" : "14px",
-                                    lineHeight: isMobile ? "120%" : "130%",
+                                    fontSize: isMobile ? "28px" : "40px",
+                                    lineHeight: isMobile ? "100%" : "105%",
                                     letterSpacing: "0%",
                                     verticalAlign: "middle",
-                                    color: isMobile ? "#AEAEAE" : "#808080",
-                                    margin: 0
-                                }}>
-                                    Information regarding WAE series drinking water dispensers and advanced purification modules.
-                                </p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
+                                    marginBottom: isMobile ? "44px" : "4rem"
+                                }}
+                            >
+                                What else you might discover?
+                            </h2>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-[50px] md:gap-[2.5vw]">
+                                {relatedProducts.map((item, index) => (
+                                    <Link
+                                        href={getProductUrl(item.id)}
+                                        key={index}
+                                        className="group flex flex-col text-left cursor-pointer transition-all duration-500 hover:-translate-y-1"
+                                    >
+                                        {/* Dispenser Image inside recommendation card — 381×322 ratio */}
+                                        <div className="relative w-full overflow-hidden flex items-center justify-center rounded-none aspect-[381/322]" style={{ aspectRatio: "381 / 322", marginBottom: isMobile ? "40px" : "50px" }}>
+                                            <div className="relative w-full h-full transition-transform duration-700 group-hover:scale-105">
+                                                <Image
+                                                    src={item.images[item.displayImageIndex !== undefined ? item.displayImageIndex : 0] || item.images[0]}
+                                                    alt={getProductImageAlt(item.id, item.name, item.imageAlts, item.displayImageIndex !== undefined ? item.displayImageIndex : 0)}
+                                                    fill
+                                                    className="object-cover"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {/* Product title */}
+                                        <div className="flex items-center justify-between text-white" style={{ marginBottom: isMobile ? "5px" : "20px" }}>
+                                            <span style={{
+                                                fontFamily: "'Inter Tight', sans-serif",
+                                                fontWeight: 400,
+                                                fontSize: isMobile ? "18px" : "18px",
+                                                lineHeight: "105%",
+                                                letterSpacing: "0%",
+                                            }}>{item.name}</span>
+                                            <span className="text-[0.875rem] text-white/80 font-normal">&gt;</span>
+                                        </div>
+
+                                        {/* Description */}
+                                        <p style={{
+                                            fontFamily: "'Inter Tight', sans-serif",
+                                            fontWeight: 400,
+                                            fontSize: isMobile ? "14px" : "14px",
+                                            lineHeight: isMobile ? "120%" : "130%",
+                                            letterSpacing: "0%",
+                                            verticalAlign: "middle",
+                                            color: isMobile ? "#AEAEAE" : "#808080",
+                                            margin: 0
+                                        }}>
+                                            {getProductShortDescription(item)}
+                                        </p>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
                 );
             })()}
 
@@ -1256,10 +1263,13 @@ function ProductDescriptionPageContent() {
             <Footer />
 
             {/* ENQUIRE NOW POPUP */}
-            <EnquireNowPopup 
-                isOpen={isEnquirePopupOpen} 
-                onClose={() => setIsEnquirePopupOpen(false)} 
+            <EnquireNowPopup
+                isOpen={isEnquirePopupOpen}
+                onClose={() => setIsEnquirePopupOpen(false)}
                 pageLink={typeof window !== 'undefined' ? window.location.href : ''}
+                formType="product_enquiry"
+                productName={currentProduct.name}
+                productCategory={currentCategory.title || currentProduct.categoryName}
             />
 
             {/* FULLSCREEN LIGHTBOX OVERLAY */}
@@ -1282,7 +1292,7 @@ function ProductDescriptionPageContent() {
                         <div className="relative w-[85vw] h-[85vh]">
                             <Image
                                 src={productImages[activeImageIndex]}
-                                alt="Product Fullscreen View"
+                                alt={getProductImageAlt(currentProduct.id, currentProduct.name, currentProduct.imageAlts, activeImageIndex)}
                                 fill
                                 className="object-contain"
                                 priority

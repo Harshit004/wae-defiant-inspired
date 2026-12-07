@@ -219,12 +219,27 @@ export async function writeDB(state: DBState, expectedSha?: string): Promise<voi
   displayOrder?: number;
 }
 
+export interface CategorySection {
+  heading: string;
+  content: string;
+}
+
+export interface CategoryFaq {
+  question: string;
+  answer: string;
+}
+
 export interface CategoryData {
   id: string;
   title: string;
+  h1?: string;
   description: string;
   imageUrl?: string;
   paragraphs: string[];
+  introHeading?: string;
+  introContent?: string;
+  sections?: CategorySection[];
+  faqs?: CategoryFaq[];
   products: Product[];
 }
 
@@ -267,6 +282,7 @@ export interface ProductDetails {
   status?: 'Live' | 'Draft';
   // CMS Customization Fields
   description?: string;
+  imageAlts?: string[];
   heroImage?: string;
   heroTagline?: string;
   heroSubtext?: string;

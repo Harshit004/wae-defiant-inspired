@@ -157,8 +157,8 @@ function ProductListingContent() {
 
     // Get unique mounting types for tabs
     const uniqueMountingTypes = Array.from(new Set(currentCategory.products.map(p => p.category)));
-    const shortCategoryName = currentCategory.title.includes(" - ") 
-        ? currentCategory.title.split(" - ")[1].toUpperCase() 
+    const shortCategoryName = currentCategory.title.includes(" - ")
+        ? currentCategory.title.split(" - ")[1].toUpperCase()
         : currentCategory.title.toUpperCase();
 
     // Variants for staggered animations using framer-motion (used only for tagline)
@@ -234,10 +234,21 @@ function ProductListingContent() {
             }}>
                 {/* Title + Search Row */}
                 <div className="w-full px-[7.5vw]">
-                    <div className="flex justify-between items-center">
-                        <h1 className="font-manrope font-bold text-[16px] md:text-[24px] leading-[110%] text-white uppercase m-0 align-middle">
-                            ALL {shortCategoryName} <span className="font-manrope font-normal text-[14px] leading-[100%] text-[#AEAEAE] align-middle ml-[8px]">({filteredProducts.length})</span>
+                    {currentCategory.h1?.trim() && (
+                        <h1 className="font-inter-tight font-normal text-[24px] md:text-[40px] leading-[115%] text-white mb-[16px] md:mb-[24px]">
+                            {currentCategory.h1.trim()}
                         </h1>
+                    )}
+                    <div className="flex justify-between items-center">
+                        {currentCategory.h1?.trim() ? (
+                            <p className="font-manrope font-bold text-[16px] md:text-[24px] leading-[110%] text-white uppercase m-0 align-middle">
+                                ALL {shortCategoryName} <span className="font-manrope font-normal text-[14px] leading-[100%] text-[#AEAEAE] align-middle ml-[8px]">({filteredProducts.length})</span>
+                            </p>
+                        ) : (
+                            <h1 className="font-manrope font-bold text-[16px] md:text-[24px] leading-[110%] text-white uppercase m-0 align-middle">
+                                ALL {shortCategoryName} <span className="font-manrope font-normal text-[14px] leading-[100%] text-[#AEAEAE] align-middle ml-[8px]">({filteredProducts.length})</span>
+                            </h1>
+                        )}
                         {/* Search Bar */}
                         <div className="relative flex items-center h-[30px] md:h-auto">
                             <svg className="absolute left-[12px] md:left-[16px] text-white/40 w-[14px] h-[14px] md:w-[16px] md:h-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -355,13 +366,18 @@ function ProductListingContent() {
                     )}
                 </div>
 
-                {/* Description Section */}
+                {/* Description & CMS SEO Content Section */}
                 <div className="w-full px-[7.5vw] pb-[60px] md:pb-[120px] pt-[58px] md:pt-[0px] -mt-[60px] md:-mt-[0px]">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-[16px] md:gap-[1.67vw]">
                         <div className="col-span-1 md:col-span-2">
                             <h2 className="font-inter-tight font-normal text-[20px] md:text-[40px] leading-[105%] text-white m-0 mb-[26px] md:mb-[32px]">
-                                {currentCategory.title}
+                                {currentCategory.introHeading?.trim() || currentCategory.title}
                             </h2>
+                            {currentCategory.introContent?.trim() && (
+                                <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-normal text-[#AEAEAE] m-0 mb-[20px] md:mb-[24px]">
+                                    {currentCategory.introContent.trim()}
+                                </p>
+                            )}
                             {currentCategory.paragraphs.map((pText, pIdx) => (
                                 <p key={pIdx} className={`font-manrope font-normal text-[12px] md:text-[14px] leading-[120%] md:leading-normal text-[#AEAEAE] m-0 ${pIdx === currentCategory.paragraphs.length - 1 ? 'mb-0' : 'mb-[20px] md:mb-[24px]'}`}>
                                     {pText}
@@ -369,6 +385,45 @@ function ProductListingContent() {
                             ))}
                         </div>
                     </div>
+
+                    {currentCategory.sections && currentCategory.sections.length > 0 && (
+                        <div className="mt-[48px] md:mt-[72px] pt-[40px] border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-[32px] md:gap-[48px]">
+                            {currentCategory.sections.map((sec, sIdx) => (
+                                <div key={sIdx}>
+                                    {sec.heading && (
+                                        <h2 className="font-inter-tight font-normal text-[18px] md:text-[26px] leading-[120%] text-white mb-[14px]">
+                                            {sec.heading}
+                                        </h2>
+                                    )}
+                                    {sec.content && (
+                                        <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[150%] text-[#AEAEAE] whitespace-pre-line">
+                                            {sec.content}
+                                        </p>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {currentCategory.faqs && currentCategory.faqs.length > 0 && (
+                        <div className="mt-[48px] md:mt-[72px] pt-[40px] border-t border-white/10">
+                            <h2 className="font-inter-tight font-normal text-[20px] md:text-[32px] leading-[115%] text-white mb-[24px] md:mb-[32px]">
+                                Frequently Asked Questions
+                            </h2>
+                            <div className="space-y-6 max-w-3xl">
+                                {currentCategory.faqs.map((faq, fIdx) => (
+                                    <div key={fIdx} className="border-b border-white/10 pb-5">
+                                        <h3 className="font-inter-tight font-normal text-[16px] md:text-[18px] text-white mb-2">
+                                            {faq.question}
+                                        </h3>
+                                        <p className="font-manrope font-normal text-[12px] md:text-[14px] leading-[150%] text-[#AEAEAE]">
+                                            {faq.answer}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

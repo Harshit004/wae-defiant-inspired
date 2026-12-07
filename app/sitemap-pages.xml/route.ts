@@ -8,7 +8,7 @@ export async function GET() {
   const baseUrl = "https://www.waecorp.com"
 
   const staticPages = [
-    { path: "" },
+    { path: "/" },
     { path: "/profile" },
     { path: "/portfolio" },
     { path: "/careers" },
@@ -26,7 +26,7 @@ export async function GET() {
   ]
 
   const liveJobs = Object.values(JOBS)
-    .filter((j) => j.status === "Live")
+    .filter((j) => j.status === "Live" && j.id !== "purchase-manager")
     .map((job) => ({
       path: `/join-wae/${job.id}`,
       lastmod: job.createdAt,

@@ -11,9 +11,20 @@ interface EnquireNowPopupProps {
   onClose: () => void;
   pageLink: string;
   downloadUrl?: string;
+  formType?: string;
+  productName?: string;
+  productCategory?: string;
 }
 
-export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl }: EnquireNowPopupProps) {
+export default function EnquireNowPopup({
+  isOpen,
+  onClose,
+  pageLink,
+  downloadUrl,
+  formType = "enquiry_popup",
+  productName = "",
+  productCategory = "",
+}: EnquireNowPopupProps) {
   const router = useRouter();
   const [formData, setFormData] = useState({
     fullName: "",
@@ -64,7 +75,7 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
         body: JSON.stringify({ ...formData, pageLink }),
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         if (downloadUrl) {
           const a = document.createElement("a");
           a.href = downloadUrl;
@@ -73,7 +84,11 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
           a.click();
           document.body.removeChild(a);
         }
-        trackLeadCreated();
+        trackLeadCreated({
+          form_type: formType,
+          product_name: productName,
+          product_category: productCategory,
+        });
         router.push("/thank-you");
       } else {
         setError(data.message || "Failed to submit enquiry. Please try again.");
@@ -149,9 +164,9 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
               >
                 Enquire Now
               </h2>
-              
+
               <div style={{ height: "27px" }}></div>
-              
+
               <div className="flex flex-col gap-[17px]">
                 <input
                   type="text"
@@ -172,7 +187,7 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
                   }}
                   className="placeholder-[#C5C5C580] focus:outline-none focus:border-white transition-colors text-[10px]"
                 />
-                
+
                 <input
                   type="text"
                   name="companyName"
@@ -192,7 +207,7 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
                   }}
                   className="placeholder-[#C5C5C580] focus:outline-none focus:border-white transition-colors text-[10px]"
                 />
-                
+
                 <input
                   type="email"
                   name="email"
@@ -214,7 +229,7 @@ export default function EnquireNowPopup({ isOpen, onClose, pageLink, downloadUrl
                   }}
                   className="placeholder-[#C5C5C580] focus:outline-none focus:border-white transition-colors text-[10px]"
                 />
-                
+
                 <input
                   type="tel"
                   name="phone"

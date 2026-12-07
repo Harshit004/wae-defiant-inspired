@@ -34,7 +34,7 @@ const CollaborateWithUs: React.FC<CollaborateWithUsProps> = ({ introText }) => {
       });
 
       console.log('Form submission request sent to Google Apps Script.');
-      trackLeadCreated();
+      trackLeadCreated({ form_type: 'collaborate_with_us' });
       alert('Thank you for your interest in collaborating with us! We will get back to you soon.');
       form.reset();
 
@@ -74,7 +74,7 @@ const CollaborateWithUs: React.FC<CollaborateWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="name"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                font-inter-tight font-normal text-[11px] leading-[100%] tracking-[0.04em] text-center text-[#00000066]
@@ -96,7 +96,7 @@ const CollaborateWithUs: React.FC<CollaborateWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="email"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                font-inter-tight font-normal text-[11px] leading-[100%] tracking-[0.04em] text-center text-[#00000066]
@@ -118,7 +118,7 @@ const CollaborateWithUs: React.FC<CollaborateWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="companyName"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                font-inter-tight font-normal text-[11px] leading-[100%] tracking-[0.04em] text-center text-[#00000066]
@@ -139,7 +139,7 @@ const CollaborateWithUs: React.FC<CollaborateWithUsProps> = ({ introText }) => {
                 required
               ></textarea>
               <label htmlFor="collaborationDetails"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                font-inter-tight font-normal text-[11px] leading-[100%] tracking-[0.04em] text-center text-[#00000066]

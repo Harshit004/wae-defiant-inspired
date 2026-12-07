@@ -1051,6 +1051,7 @@ export default function Home() {
         onClose={() => setIsEnquirePopupOpen(false)}
         pageLink="/sustainability"
         downloadUrl="/Work in Progress Report 2026 1.pdf"
+        formType="sustainability_enquiry"
       />
 
       {/* INLINE CSS for animations */}

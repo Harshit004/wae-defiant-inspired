@@ -82,6 +82,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
     const rawCat = category ? decodeURIComponent(category).trim() : '';
     const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()];
+    if (!currentCategory) {
+        return {
+            title: "Page Not Found | WAE",
+            robots: { index: false, follow: true },
+        };
+    }
+
     const catTitle = currentCategory?.title?.trim() ? `${currentCategory.title.trim()} | WAE` : "Portfolio | WAE";
     const catDescription = currentCategory?.description?.trim() || "Explore WAE's purpose-led products and solutions.";
     const catImage = currentCategory?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public";

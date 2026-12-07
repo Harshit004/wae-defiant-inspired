@@ -1,4 +1,4 @@
-import { CATEGORIES, PRODUCTS } from "@/data/products";
+import { CATEGORIES, PRODUCTS, ProductDetails } from "@/data/products";
 
 /**
  * Resolves the category ID (e.g. 'bluwae', 'trublu', etc.) for a given product ID.
@@ -13,7 +13,6 @@ export function getProductCategory(productId: string): string {
     }
   }
 
-  // Fallback: check if product exists in PRODUCTS with matching categoryName
   const product = PRODUCTS[normalizedId];
   if (product && product.categoryName) {
     const catNameLower = product.categoryName.toLowerCase();
@@ -44,7 +43,7 @@ export function getCategoryUrl(categoryId: string): string {
 
 export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
   "aquasmith": "AQUASMITH atmospheric water generator",
-  "aquarius-series": "AQUARIUS SERIES premium water bottling plant",
+  "aquarius-series": "AQUARIUS SERIES premium glass bottling plant",
   "primus": "PRIMUS fully automatic glass bottling plant",
   "quantm": "QUANTM compact glass bottling plant",
   "sp-lmeister": "SPÜLMEISTER bottle washing system",
@@ -73,6 +72,7 @@ export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
   "reva": "REVA drinking water station from BLUWAE",
   "rom-grande": "ROM Grande drinking water station from BLUWAE",
   "rom-ct": "ROM.CT countertop hydration system from BLUWAE",
+  "sigma": "SIGMA floor-standing water cooler and dispenser from TRUBLU",
   "touch": "TOUCH smart drinking water faucet from WATERMATIC",
   "var-series": "VAR drinking water station from BLUWAE",
   "var-ct": "VAR.CT countertop drinking water station from BLUWAE",
@@ -81,8 +81,69 @@ export const PRODUCT_IMAGE_ALTS: Record<string, string> = {
 };
 
 /**
- * Resolves standardized alt text for a product image.
+ * Resolves alt text for a product image, preferring CMS-provided per-image alt text.
  */
-export function getProductImageAlt(productId: string, fallbackName: string): string {
+export function getProductImageAlt(
+  productId: string,
+  fallbackName: string,
+  imageAlts?: string[],
+  imageIndex = 0
+): string {
+  const cmsAlt = imageAlts?.[imageIndex]?.trim();
+  if (cmsAlt) return cmsAlt;
+  const firstCmsAlt = imageAlts?.find((a) => a && a.trim())?.trim();
+  if (firstCmsAlt) return firstCmsAlt;
   return PRODUCT_IMAGE_ALTS[productId.toLowerCase()] || fallbackName;
+}
+
+export const PRODUCT_CARD_DESCRIPTIONS: Record<string, string> = {
+  "var-series": "High-capacity commercial drinking water station with 5-stage RO purification and touchless dispensing.",
+  "var-ct": "Compact countertop drinking water station combining advanced RO purification with hygienic dispensing.",
+  "enki": "Floor-standing hydration station engineered with multi-stage filtration and LED UV-C protection.",
+  "enki-ct": "Countertop drinking water station delivering purified hot, cold, and ambient water for offices.",
+  "pos": "Point-of-use commercial drinking water station designed for continuous institutional hydration.",
+  "rom-grande": "High-output drinking water station built for large offices, campuses, and high-footfall venues.",
+  "rom-ct": "Space-saving countertop hydration system with integrated RO purification and UV-C sterilization.",
+  "reva": "Sleek stainless steel drinking water station with intelligent purification and zero-plastic water path.",
+  "gsp": "Sensor-operated drinking water station engineered for touch-free hygiene in shared spaces.",
+  "assistflow": "Accessible commercial drinking water station designed for effortless, inclusive workplace hydration.",
+  "venus": "Intelligent drinking water station pairing multi-stage RO purification with sustainable performance.",
+  "aenon": "Touchless high-capacity water cooler and dispenser with in-tank LED UV-C sterilization.",
+  "alfa-100": "Stainless steel office water dispenser featuring rapid cooling and hygienic point-of-use dispensing.",
+  "alfa-ct": "Compact countertop water dispenser delivering chilled, hot, and ambient water for workplaces.",
+  "aurela": "IoT-enabled office water dispenser combining precision temperature control with touch-free hygiene.",
+  "lagoon": "High-volume commercial water cooler and dispenser engineered for demanding workplace environments.",
+  "yami": "Versatile plumbed-in water dispenser with enrichment options and multi-temperature delivery.",
+  "epsilon": "Touchless RO-purified water dispenser built for modern offices and institutional lounges.",
+  "sigma": "Floor-standing water cooler and dispenser with durable stainless steel construction.",
+  "nt01": "Wall-mounted drinking water fountain and bottle filling station for schools, airports, and public spaces.",
+  "aquallence": "Recessed wall-mount hydration station with filtered bottle filler and concealed chilling unit.",
+  "plusultra": "Bi-level drinking water fountain and bottle filling station built for high-traffic public venues.",
+  "piper": "Touchless stainless steel drinking water faucet with concealed under-counter purification.",
+  "moses": "Smart sensor-operated drinking water tap engineered for hygienic workplace pantries.",
+  "hkn": "Durable commercial drinking water tap with clean under-counter filtration integration.",
+  "indus": "ADA-compliant smart drinking water faucet delivering chilled and ambient purified water.",
+  "touch": "Hygienic electronic drinking water tap designed for offices, restaurants, and hospitality.",
+  "led-uv-c": "Under-counter drinking water faucet system with point-of-use LED UV-C sterilization.",
+  "aquarius-series": "Automated in-house glass bottling plant for hotels and luxury hospitality venues.",
+  "primus": "Turnkey fully automatic glass bottle washing, filling, and capping plant for hospitality.",
+  "quantm": "Compact modular glass bottling plant engineered for zero-plastic hotel and resort water service.",
+  "sp-lmeister": "Dedicated stainless steel glass bottle washing system for turnkey hospitality bottling lines.",
+  "s-wasser-mini": "Dual-output glass bottling and dispensing station for sustainable hospitality table water.",
+  "aquasmith": "Atmospheric water generator producing mineral-balanced drinking water directly from air.",
+};
+
+/**
+ * Returns a concise product-specific description for related-product cards.
+ */
+export function getProductShortDescription(product: ProductDetails): string {
+  const custom = product.description?.trim() || product.heroSubtitle?.trim() || product.heroSubtext?.trim();
+  if (custom && custom.length > 15) return custom;
+  const mapped = PRODUCT_CARD_DESCRIPTIONS[product.id.toLowerCase()];
+  if (mapped) return mapped;
+  const featureDesc = product.featuresList?.[0]?.description?.trim();
+  if (featureDesc) {
+    return featureDesc.length > 130 ? `${featureDesc.slice(0, 127).trim()}...` : featureDesc;
+  }
+  return `${product.name} — ${product.categoryName || "Sustainable hydration system by WAE."}`;
 }

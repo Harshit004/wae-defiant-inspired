@@ -1,5 +1,13 @@
 import { NextResponse } from 'next/server';
 
 export async function POST() {
-  return NextResponse.json({ success: true, message: 'Logged out successfully' });
+  const response = NextResponse.json({ success: true, message: 'Logged out successfully' });
+  response.cookies.set('wae_cms_session', '', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  });
+  return response;
 }

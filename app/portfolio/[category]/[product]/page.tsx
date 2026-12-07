@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import ProductDescriptionPageClient from "./ClientPage"
-import { PRODUCTS } from "@/data/products"
+import { CATEGORIES, PRODUCTS } from "@/data/products"
 
 const productSEO = {
     "var": {
@@ -216,7 +216,35 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     const resolvedParams = await params;
     const category = resolvedParams.category;
     const product = resolvedParams.product;
-    const canonicalUrl = `https://www.waecorp.com/portfolio/${category}/${product}`;
+
+    const rawCat = category ? decodeURIComponent(category).trim() : "";
+    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()];
+
+    const rawKey = product ? decodeURIComponent(product).toLowerCase().trim() : "";
+    const aliasKey = slugAliases[rawKey] || rawKey;
+    const productLookupKey = (rawKey === "spiulmeister" || rawKey === "spulmeister") ? "sp-lmeister" : rawKey;
+    const productData =
+        PRODUCTS[product] ||
+        PRODUCTS[productLookupKey] ||
+        PRODUCTS[rawKey] ||
+        PRODUCTS[aliasKey] ||
+        Object.values(PRODUCTS).find(p => p.id.toLowerCase() === rawKey || p.id.toLowerCase() === aliasKey);
+
+    const belongsToCategory = Boolean(
+        currentCategory &&
+        productData &&
+        currentCategory.products?.some((p) => p.id.toLowerCase() === productData.id.toLowerCase())
+    );
+
+    if (!currentCategory || !productData || productData.status === "Draft" || !belongsToCategory) {
+        return {
+            title: "Page Not Found | WAE",
+            robots: { index: false, follow: true },
+        };
+    }
+
+    const canonicalProductSlug = rawKey === "spiulmeister" ? productData.id : product;
+    const canonicalUrl = `https://www.waecorp.com/portfolio/${category}/${canonicalProductSlug}`;
 
     let title = "Product Details | WAE";
     let description = "Explore detailed specifications and features of WAE products.";
@@ -254,10 +282,6 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
         }
     }
 
-    const rawKey = product ? product.toLowerCase().trim() : "";
-    const aliasKey = slugAliases[rawKey] || rawKey;
-    const productLookupKey = (rawKey === "spiulmeister" || rawKey === "spulmeister") ? "sp-lmeister" : rawKey;
-    const productData = PRODUCTS[productLookupKey] || PRODUCTS[aliasKey] || PRODUCTS[rawKey];
     const ogImage = productData?.heroImage || productData?.images?.[0] || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/76c51a3d-e466-4a10-0f41-c45ef7537a00/public";
 
     return {
@@ -295,6 +319,9 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
     const category = resolvedParams.category;
     const product = resolvedParams.product;
 
+    const rawCat = category ? decodeURIComponent(category).trim() : '';
+    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()];
+
     const rawKey = product ? decodeURIComponent(product).toLowerCase().trim() : '';
     const aliasKey = slugAliases[rawKey] || rawKey;
     const productLookupKey = (rawKey === "spiulmeister" || rawKey === "spulmeister") ? "sp-lmeister" : rawKey;
@@ -306,13 +333,21 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
         PRODUCTS[rawKey] ||
         PRODUCTS[aliasKey] ||
         Object.values(PRODUCTS).find(p => p.id.toLowerCase() === rawKey || p.id.toLowerCase() === aliasKey);
-    if (!currentProduct) {
+
+    const belongsToCategory = Boolean(
+        currentCategory &&
+        currentProduct &&
+        currentCategory.products?.some((p) => p.id.toLowerCase() === currentProduct.id.toLowerCase())
+    );
+
+    if (!currentCategory || !currentProduct || currentProduct.status === "Draft" || !belongsToCategory) {
         notFound();
     }
     const productName = currentProduct?.name || (seo?.title ? seo.title.split('|')[0].trim() : (product ? product.toUpperCase() : 'Product'));
     const productDesc = seo?.description || currentProduct?.featuresList?.[0]?.description || "Explore sustainable drinking water systems by WAE.";
     const productImg = currentProduct?.images?.[0] || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public";
-    const canonicalUrl = `https://www.waecorp.com/portfolio/${category}/${product}`;
+    const canonicalProductSlug = rawKey === "spiulmeister" ? currentProduct.id : product;
+    const canonicalUrl = `https://www.waecorp.com/portfolio/${category}/${canonicalProductSlug}`;
 
     const productSchema = {
         "@context": "https://schema.org",
