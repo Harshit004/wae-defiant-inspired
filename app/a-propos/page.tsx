@@ -269,13 +269,13 @@ const TeamPortraitCard: FC<{
   imageClassName?: string
   compact?: boolean
 }> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false }) => (
-  <article className="flex flex-col">
+  <article className="group flex flex-col">
     <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-6`}>
       <img
         src={member.image}
         alt={member.name}
         loading="lazy"
-        className={imageClassName}
+        className={`${imageClassName} grayscale transition-[filter] duration-300 group-hover:grayscale-0`}
       />
     </div>
     <div className="flex items-start justify-between gap-3">
