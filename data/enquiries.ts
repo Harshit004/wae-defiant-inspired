@@ -6895,5 +6895,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiArNTYBhCTARIsAFDons_yG18usCt8EMmkKeljbSIH52LE71yfXlpv2Nj_RBqS6GKwqOaMR6AaAiveEALw_wcB",
     "type": "contact-us",
     "createdAt": "2026-12-07T06:28:49.574Z"
+  },
+  "6278b404-2cb1-4262-8298-960db95b270b": {
+    "id": "6278b404-2cb1-4262-8298-960db95b270b",
+    "fullName": "Vandana Gaur",
+    "companyName": "No company",
+    "email": "manishcreator43@gmail.com",
+    "phone": "7307975059",
+    "city": "Jaunpur",
+    "pageLink": "https://www.waecorp.com/",
+    "message": "Ha",
+    "type": "general",
+    "createdAt": "2026-12-07T06:29:45.965Z"
   }
 };
