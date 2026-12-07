@@ -299,11 +299,19 @@ const TeamPortraitCard: FC<{
 const CroppedStreamVideo: FC<{
   src: string
   title: string
-  paddingTop: string
+  paddingTop?: string
+  coverAspect?: string
   className?: string
-}> = ({ src, title, paddingTop, className = "" }) => (
-  <div className={`relative overflow-hidden bg-[#141414] ${className}`}>
-    <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full" style={{ paddingTop }}>
+}> = ({ src, title, paddingTop, coverAspect, className = "" }) => (
+  <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={
+        coverAspect
+          ? "absolute inset-y-0 left-1/2 -translate-x-1/2 h-full"
+          : "absolute inset-x-0 top-1/2 -translate-y-1/2 w-full"
+      }
+      style={coverAspect ? { aspectRatio: coverAspect } : { paddingTop }}
+    >
       <iframe
         src={src}
         title={title}
@@ -345,7 +353,7 @@ const AProposPage: FC = () => {
             src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
             title="Six Hands, One Horizon — WAE Brand Narrative"
             paddingTop="100%"
-            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/505]"
+            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/505] bg-[#141414]"
           />
         </div>
       </section>
@@ -618,14 +626,12 @@ const AProposPage: FC = () => {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="w-full aspect-[643/546] overflow-hidden bg-black">
-                  <img
-                    src={images["a-propos/activist-enterprise.png"]}
-                    alt="Breaking ocean wave representing WAE corporate activism"
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <CroppedStreamVideo
+                  src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/98ef671785537edc2f15f7b46b18d6bc/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F98ef671785537edc2f15f7b46b18d6bc%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+                  title="Breaking ocean wave representing WAE corporate activism"
+                  coverAspect="2 / 1"
+                  className="w-full aspect-[643/546] bg-black"
+                />
               </div>
             </div>
           </div>
@@ -779,7 +785,7 @@ const AProposPage: FC = () => {
                 src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/47c6176f86780013990c4e69903ef685/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F47c6176f86780013990c4e69903ef685%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
                 title="WAE precision metal manufacturing facility"
                 paddingTop="56.25%"
-                className="w-full aspect-[1227/547] mb-10 md:mb-[62px]"
+                className="w-full aspect-[1227/547] mb-10 md:mb-[62px] bg-[#141414]"
               />
 
               <p className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[40px] leading-[1.2] text-right text-[#AEAEAE99]">
