@@ -73,7 +73,7 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
                 throw new Error(errorData?.message || 'Failed to submit enquiry');
             }
 
-            trackLeadCreated();
+            trackLeadCreated({ form_type: 'homepage_contact' });
             router.push('/thank-you');
         } catch (error: any) {
             console.error('Error submitting form:', error);

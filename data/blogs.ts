@@ -2982,7 +2982,7 @@ export const BLOGS: Record<string, BlogPost> = {
     "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7c6dda5a-3260-4b77-1037-993fe8035100/public",
     "writerId": "aditi-sharma",
     "readTime": "2 min read",
-    "status": "Live",
+    "status": "Draft",
     "createdAt": "2026-06-30T06:41:24.000Z",
     "contentColumns": [
       [

@@ -82,6 +82,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "Category Not Found | WAE Insights",
       description: "The requested category could not be found.",
+      robots: { index: false, follow: true },
     }
   }
 

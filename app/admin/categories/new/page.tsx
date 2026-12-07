@@ -8,13 +8,16 @@ import { ChevronLeft, Trash2, Save } from "lucide-react"
 
 export default function NewCategoryPage() {
   const [title, setTitle] = useState("")
+  const [h1, setH1] = useState("")
   const [pageUrl, setPageUrl] = useState("")
   const [description, setDescription] = useState("")
   const [imageUrl, setImageUrl] = useState("")
+  const [introHeading, setIntroHeading] = useState("")
+  const [introContent, setIntroContent] = useState("")
 
   const [loading, setLoading] = useState(false)
   const [isDirty, setIsDirty] = useState(false)
-  
+
   // Modal states
   const [showUnsavedModal, setShowUnsavedModal] = useState(false)
   const [pendingRedirectUrl, setPendingRedirectUrl] = useState<string | null>(null)
@@ -43,9 +46,12 @@ export default function NewCategoryPage() {
         body: JSON.stringify({
           action: "create",
           title,
+          h1: h1.trim(),
           description,
           imageUrl,
-          paragraphs: [description]
+          paragraphs: [description],
+          introHeading: introHeading.trim(),
+          introContent: introContent.trim(),
         }),
       })
 
@@ -131,6 +137,21 @@ export default function NewCategoryPage() {
             </div>
           </div>
 
+          {/* Row 1b: Custom SEO H1 */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+              Custom SEO H1 Heading
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Commercial Water Purifiers & Drinking Water Stations"
+              value={h1}
+              onChange={(e) => handleFieldChange(setH1, e.target.value)}
+              className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+              style={{ fontFamily: "'Manrope', sans-serif" }}
+            />
+          </div>
+
           {/* Row 2: Summary */}
           <div>
             <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
@@ -145,6 +166,36 @@ export default function NewCategoryPage() {
               className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none resize-none"
               style={{ fontFamily: "'Manrope', sans-serif" }}
             />
+          </div>
+
+          {/* Row 2b: Intro Heading & Copy */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Intro Heading
+              </label>
+              <input
+                type="text"
+                placeholder="Optional intro heading"
+                value={introHeading}
+                onChange={(e) => handleFieldChange(setIntroHeading, e.target.value)}
+                className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                style={{ fontFamily: "'Manrope', sans-serif" }}
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                Intro Copy
+              </label>
+              <input
+                type="text"
+                placeholder="Optional intro copy"
+                value={introContent}
+                onChange={(e) => handleFieldChange(setIntroContent, e.target.value)}
+                className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                style={{ fontFamily: "'Manrope', sans-serif" }}
+              />
+            </div>
           </div>
 
           {/* Row 3: Paste Image Link */}

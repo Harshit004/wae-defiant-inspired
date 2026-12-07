@@ -37,7 +37,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
 
     const urlSearchParams = new URLSearchParams();
     formData.forEach((value, key) => {
-        urlSearchParams.append(key, value as string);
+      urlSearchParams.append(key, value as string);
     });
 
     const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbxb3RywLHPRbyFITG58mPfv4nTsrRwKCx-9f131o9oaEcGt5dIDzaq-6EwQ00XTnif3Ig/exec';
@@ -53,7 +53,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
       });
 
       console.log('Form submission request sent to Google Apps Script.');
-      trackLeadCreated();
+      trackLeadCreated({ form_type: 'connect_with_us' });
       alert('Thank you for contacting us! Your message has been sent.');
       form.reset();
 
@@ -110,7 +110,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="name"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                
@@ -133,7 +133,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="email"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                
@@ -156,7 +156,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
                 required
               />
               <label htmlFor="contact"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                
@@ -178,7 +178,7 @@ const ConnectWithUs: React.FC<ConnectWithUsProps> = ({ introText }) => {
                 placeholder="ABC Company"
               />
               <label htmlFor="companyName"
-                     className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
+                className="absolute left-0 top-0 text-base text-black text-opacity-60 transition-all
                                peer-placeholder-shown:text-[11px] peer-placeholder-shown:text-black/60 peer-placeholder-shown:top-4
                                peer-focus:top-0 peer-focus:text-base peer-focus:text-black
                                

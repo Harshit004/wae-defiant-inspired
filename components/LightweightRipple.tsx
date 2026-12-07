@@ -2,25 +2,36 @@
 
 import React, { useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
 
 const WaterWave = dynamic(
   () => import('react-water-wave'),
   { ssr: false }
 )
 
-export default function LightweightRipple({ imageUrl }: { imageUrl: string }) {
+export default function LightweightRipple({
+  imageUrl,
+  priority = false,
+}: {
+  imageUrl: string
+  priority?: boolean
+}) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   return (
     <div
       ref={containerRef}
       className="absolute inset-0 w-full h-full pointer-events-auto"
-      style={{
-        backgroundImage: `url(${imageUrl})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
     >
+      <Image
+        src={imageUrl}
+        alt=""
+        fill
+        priority={priority}
+        fetchPriority={priority ? 'high' : 'auto'}
+        sizes="100vw"
+        className="object-cover object-center pointer-events-none select-none"
+      />
       <WaterWave
         imageUrl={imageUrl}
         crossOrigin="anonymous"

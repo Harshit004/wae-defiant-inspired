@@ -3,9 +3,6 @@
 User-agent: *
 Allow: /
 
-# Disallow CMS Login, Admin Dashboard, and Internal APIs
-Disallow: /secret-cms-login
-Disallow: /admin
 Disallow: /api/
 
 # Sitemap

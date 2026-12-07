@@ -7,12 +7,27 @@ export interface Product {
   displayOrder?: number;
 }
 
+export interface CategorySection {
+  heading: string;
+  content: string;
+}
+
+export interface CategoryFaq {
+  question: string;
+  answer: string;
+}
+
 export interface CategoryData {
   id: string;
   title: string;
+  h1?: string;
   description: string;
   imageUrl?: string;
   paragraphs: string[];
+  introHeading?: string;
+  introContent?: string;
+  sections?: CategorySection[];
+  faqs?: CategoryFaq[];
   products: Product[];
 }
 
@@ -55,6 +70,7 @@ export interface ProductDetails {
   status?: 'Live' | 'Draft';
   // CMS Customization Fields
   description?: string;
+  imageAlts?: string[];
   heroImage?: string;
   heroTagline?: string;
   heroSubtext?: string;
@@ -3487,7 +3503,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       "refrigerant": "-",
       "dimensions": [
         {
-          "variant": "Spulmeister",
+          "variant": "SPÜLMEISTER",
           "weight": "150 kg",
           "height": "1500",
           "width": "766",

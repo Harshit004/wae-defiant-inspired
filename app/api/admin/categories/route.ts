@@ -13,7 +13,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { action, id, title, description, imageUrl, paragraphs } = body;
+    const { action, id, title, h1, description, imageUrl, paragraphs, introHeading, introContent, sections, faqs } = body;
 
     if (action === 'create') {
       const category = await mutateDB((dbState) => {
@@ -28,9 +28,14 @@ export async function POST(request: Request) {
         dbState.categories[generatedId] = {
           id: generatedId,
           title,
+          h1: h1 || '',
           description,
           imageUrl: imageUrl || '',
           paragraphs: paragraphs || [description],
+          introHeading: introHeading || '',
+          introContent: introContent || '',
+          sections: Array.isArray(sections) ? sections : [],
+          faqs: Array.isArray(faqs) ? faqs : [],
           products: []
         };
 
@@ -50,9 +55,14 @@ export async function POST(request: Request) {
         dbState.categories[id] = {
           ...existing,
           title: title || existing.title,
+          h1: h1 !== undefined ? h1 : existing.h1,
           description: description || existing.description,
           imageUrl: imageUrl !== undefined ? imageUrl : existing.imageUrl,
-          paragraphs: paragraphs || existing.paragraphs
+          paragraphs: paragraphs || existing.paragraphs,
+          introHeading: introHeading !== undefined ? introHeading : existing.introHeading,
+          introContent: introContent !== undefined ? introContent : existing.introContent,
+          sections: sections !== undefined ? sections : existing.sections,
+          faqs: faqs !== undefined ? faqs : existing.faqs,
         };
 
         return dbState.categories[id];

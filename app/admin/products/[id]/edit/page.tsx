@@ -60,8 +60,9 @@ export default function EditProductPage({ params }: EditProductProps) {
   const [subCategory, setSubCategory] = useState("free-standing")
   const [status, setStatus] = useState<"Live" | "Draft">("Live")
 
-  // Up to 4 images
+  // Up to 4 images + per-image alt texts
   const [images, setImages] = useState<string[]>(["", "", "", ""])
+  const [imageAlts, setImageAlts] = useState<string[]>(["", "", "", ""])
   const [displayImageIndex, setDisplayImageIndex] = useState<number>(0)
   const [hoverImageIndex, setHoverImageIndex] = useState<number | null>(null)
 
@@ -135,6 +136,13 @@ export default function EditProductPage({ params }: EditProductProps) {
             }
             setImages(paddedImages.slice(0, 4))
 
+            const loadedAlts = prod.imageAlts || []
+            const paddedAlts = [...loadedAlts]
+            while (paddedAlts.length < 4) {
+              paddedAlts.push("")
+            }
+            setImageAlts(paddedAlts.slice(0, 4))
+
             // Set display and hover image index
             const savedDisplayIndex = prod.displayImageIndex !== undefined ? prod.displayImageIndex : 0
             setDisplayImageIndex(savedDisplayIndex)
@@ -207,6 +215,13 @@ export default function EditProductPage({ params }: EditProductProps) {
     const updated = [...images]
     updated[index] = val
     setImages(updated)
+    setIsDirty(true)
+  }
+
+  const handleImageAltChange = (index: number, val: string) => {
+    const updated = [...imageAlts]
+    updated[index] = val
+    setImageAlts(updated)
     setIsDirty(true)
   }
 
@@ -368,7 +383,15 @@ export default function EditProductPage({ params }: EditProductProps) {
     e.preventDefault()
     setSaving(true)
 
-    const activeImages = images.map((img) => img.trim()).filter((img) => img !== "")
+    const activeImages: string[] = []
+    const activeImageAlts: string[] = []
+    images.forEach((img, idx) => {
+      const trimmed = img.trim()
+      if (trimmed !== "") {
+        activeImages.push(trimmed)
+        activeImageAlts.push((imageAlts[idx] || "").trim())
+      }
+    })
     const activeFeatures = featuresList.map((f) => ({ title: f.title.trim(), description: f.description.trim(), isDisplayed: !!f.isDisplayed })).filter((f) => f.title !== "" || f.description !== "")
     const activeStorage = storageCapacity.map((s) => ({
       variant: s.variant.trim(),
@@ -401,6 +424,7 @@ export default function EditProductPage({ params }: EditProductProps) {
         categoryName: categoryName.trim(),
         heroSubtitle: heroSubtitle.trim(),
         images: activeImages,
+        imageAlts: activeImageAlts,
         displayImageIndex: finalDisplayImageIndex,
         hoverImageIndex,
         featuresList: activeFeatures,
@@ -765,18 +789,33 @@ export default function EditProductPage({ params }: EditProductProps) {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   {images.map((imgUrl, index) => (
-                    <div key={index}>
-                      <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-                        Image Link #{index + 1}
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://imagedelivery.net/.../public"
-                        value={imgUrl}
-                        onChange={(e) => handleImageChange(index, e.target.value)}
-                        className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
-                        style={{ fontFamily: "'Manrope', sans-serif" }}
-                      />
+                    <div key={index} className="space-y-2">
+                      <div>
+                        <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                          Image Link #{index + 1}
+                        </label>
+                        <input
+                          type="url"
+                          placeholder="https://imagedelivery.net/.../public"
+                          value={imgUrl}
+                          onChange={(e) => handleImageChange(index, e.target.value)}
+                          className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-3 outline-none focus:border-white/20 transition-all text-sm rounded-none"
+                          style={{ fontFamily: "'Manrope', sans-serif" }}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-semibold text-gray-500 mb-1 uppercase" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                          Alt Text for Image #{index + 1}
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Describe this product image (e.g. PRIMUS automatic glass bottling plant)"
+                          value={imageAlts[index] || ""}
+                          onChange={(e) => handleImageAltChange(index, e.target.value)}
+                          className="w-full bg-[#051424] border border-white/10 text-white placeholder-gray-600 px-4 py-2.5 outline-none focus:border-white/20 transition-all text-xs rounded-none"
+                          style={{ fontFamily: "'Manrope', sans-serif" }}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>

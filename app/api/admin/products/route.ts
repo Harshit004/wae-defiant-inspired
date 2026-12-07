@@ -22,7 +22,7 @@ export async function POST(request: Request) {
 
     if (action === 'create') {
       const product = await mutateDB((dbState) => {
-        const { id: inputId, name, categoryName, heroSubtitle, images, featuresList, specifications, status, description, heroImage, heroTagline, heroSubtext, heroCtaText, heroCtaLink, showcaseCtaText, showcaseCtaLink, brochurePdf, datasheetPdf, variants, displayImageIndex, hoverImageIndex, displayOrder } = productData;
+        const { id: inputId, name, categoryName, heroSubtitle, images, imageAlts, featuresList, specifications, status, description, heroImage, heroTagline, heroSubtext, heroCtaText, heroCtaLink, showcaseCtaText, showcaseCtaLink, brochurePdf, datasheetPdf, variants, displayImageIndex, hoverImageIndex, displayOrder } = productData;
 
         const generatedId = inputId
           ? inputId.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -44,6 +44,7 @@ export async function POST(request: Request) {
           categoryName: categoryName || parentCategory.title,
           heroSubtitle: heroSubtitle || '',
           images: images || [],
+          imageAlts: Array.isArray(imageAlts) ? imageAlts : [],
           featuresList: featuresList || [],
           specifications: specifications || {
             storageCapacity: [],
@@ -100,7 +101,7 @@ export async function POST(request: Request) {
           throw new HttpError('Product not found.', 404);
         }
 
-        const { inputId, name, categoryName, heroSubtitle, images, featuresList, specifications, status, description, heroImage, heroTagline, heroSubtext, heroCtaText, heroCtaLink, showcaseCtaText, showcaseCtaLink, brochurePdf, datasheetPdf, variants, displayImageIndex, hoverImageIndex, displayOrder } = productData;
+        const { inputId, name, categoryName, heroSubtitle, images, imageAlts, featuresList, specifications, status, description, heroImage, heroTagline, heroSubtext, heroCtaText, heroCtaLink, showcaseCtaText, showcaseCtaLink, brochurePdf, datasheetPdf, variants, displayImageIndex, hoverImageIndex, displayOrder } = productData;
 
         const generatedId = inputId
           ? inputId.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -125,6 +126,7 @@ export async function POST(request: Request) {
           categoryName: categoryName !== undefined ? categoryName : (existing.categoryName || parentCategory.title),
           heroSubtitle: heroSubtitle !== undefined ? heroSubtitle : existing.heroSubtitle,
           images: images || existing.images,
+          imageAlts: imageAlts !== undefined ? imageAlts : existing.imageAlts,
           featuresList: featuresList || existing.featuresList,
           specifications: specifications || existing.specifications,
           status: status || existing.status || 'Live',

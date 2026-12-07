@@ -106,7 +106,7 @@ export default function ContactUsPage() {
         body: JSON.stringify(payload),
       })
       if (!res.ok) throw new Error()
-      trackLeadCreated()
+      trackLeadCreated({ form_type: "contact_us" })
       router.push("/thank-you")
     } catch {
       setFormStatus("error")
@@ -146,7 +146,7 @@ export default function ContactUsPage() {
               <h1 className="font-manrope md:font-inter-tight font-medium md:font-normal text-[28px] md:text-[clamp(40px,4.17vw,60px)] leading-[120%] md:leading-[100%] text-white mb-[9px] md:mb-[62px]">
                 Let&apos;s Connect.
               </h1>
-              
+
               <p className="font-manrope font-normal text-[12px] leading-[120%] text-[#AEAEAE] mb-[41px] md:mb-[62px]">
                 Whether you&apos;re planning a project, exploring our solutions, or simply looking for expert guidance, we&apos;d love to hear from you. Our team is here to help you make informed decisions every step of the way.
               </p>
@@ -322,7 +322,7 @@ export default function ContactUsPage() {
                   <textarea className="cu-textarea" name="message" placeholder="Your Message" maxLength={2000} />
 
                   <div className="h-[40px] md:h-[62px]" />
-                  
+
                   {/* Interactive reCAPTCHA Verification */}
                   <div className="mb-[24px] md:mb-[62px]">
                     <div
@@ -336,23 +336,21 @@ export default function ContactUsPage() {
                           handleCaptchaClick()
                         }
                       }}
-                      className={`bg-[#F9F9F9] rounded-[3px] border w-[280px] sm:w-[302px] h-[74px] flex items-center justify-between px-3 cursor-pointer select-none transition-all duration-200 shadow-[0_0_4px_1px_rgba(0,0,0,0.08)] ${
-                        captchaError
+                      className={`bg-[#F9F9F9] rounded-[3px] border w-[280px] sm:w-[302px] h-[74px] flex items-center justify-between px-3 cursor-pointer select-none transition-all duration-200 shadow-[0_0_4px_1px_rgba(0,0,0,0.08)] ${captchaError
                           ? "border-red-500 ring-1 ring-red-500"
                           : "border-[#d3d3d3] hover:border-[#b2b2b2]"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-7 h-7 rounded-[2px] border-2 flex items-center justify-center transition-all bg-white ${
-                            captchaVerified
+                          className={`w-7 h-7 rounded-[2px] border-2 flex items-center justify-center transition-all bg-white ${captchaVerified
                               ? "border-transparent bg-transparent"
                               : captchaLoading
-                              ? "border-transparent"
-                              : captchaError
-                              ? "border-red-500"
-                              : "border-[#c1c1c1]"
-                          }`}
+                                ? "border-transparent"
+                                : captchaError
+                                  ? "border-red-500"
+                                  : "border-[#c1c1c1]"
+                            }`}
                         >
                           {captchaLoading ? (
                             <div className="w-5 h-5 border-[3px] border-[#4285F4] border-t-transparent rounded-full animate-spin" />
@@ -476,7 +474,7 @@ export default function ContactUsPage() {
                 href="tel:+911204069800"
                 className="font-inter-tight font-normal text-[16px] leading-[100%] text-white no-underline"
               >
-                +91-120-406-9800
+                +91 120 406 9800
               </a>
             </div>
 
@@ -540,7 +538,7 @@ export default function ContactUsPage() {
                 {/* Vertical divider (desktop only) */}
                 <div className="hidden md:block w-[1px] bg-white/20 shrink-0 self-stretch" />
                 <div className="hidden md:block w-[50px] shrink-0" />
-                
+
                 <div className="flex-1 flex flex-col gap-[40px] md:gap-[59px]">
                   <CityCard city={officeLocations[0]} />
                   <CityCard city={officeLocations[2]} />
@@ -555,7 +553,7 @@ export default function ContactUsPage() {
                 {/* Vertical divider (desktop only) */}
                 <div className="hidden md:block w-[1px] bg-white/20 shrink-0 self-stretch" />
                 <div className="hidden md:block w-[50px] shrink-0" />
-                
+
                 <div className="flex-1 flex flex-col gap-[40px] md:gap-[59px]">
                   <CityCard city={officeLocations[1]} />
                   <CityCard city={officeLocations[3]} />

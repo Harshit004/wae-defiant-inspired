@@ -97,7 +97,7 @@ Page URL: ${window.location.href}
 
       if (response.ok || result.success) {
         console.log('Form submission successful');
-        trackLeadCreated();
+        trackLeadCreated({ form_type: 'job_application', product_name: jobTitle, product_category: 'Careers' });
         setShowToast(true);
         form.reset();
         setResumeFileName('');

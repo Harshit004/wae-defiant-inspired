@@ -16,9 +16,6 @@ const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tig
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.waecorp.com"),
-  alternates: {
-    canonical: "/",
-  },
   title: "Sustainable Drinking Water Solutions for Businesses | WAE",
   description: "WAE designs drinking water stations, office dispensers, fountains, taps and in-house glass bottling systems. Find the right solution for your space. Learn more.",
   keywords: "Sustainable Hydration Solutions",
@@ -146,7 +143,7 @@ var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);
         </Suspense>
         <ScrollToTop />
         <Toaster />
-        <Script 
+        <Script
           type="text/javascript"
           src="https://d3mkw6s8thqya7.cloudfront.net/integration-plugin.js"
           id="aisensy-wa-widget"
