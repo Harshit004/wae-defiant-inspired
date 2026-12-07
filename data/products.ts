@@ -391,7 +391,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
   },
   "aquasmith-water-from-air": {
     "id": "aquasmith-water-from-air",
-    "title": "AQUASMITH– Water from Air",
+    "title": "AQUASMITH – Water from Air",
     "description": "Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities. \n",
     "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/25ae2b04-cc2f-4e73-800f-064bb7282700/public  ",
     "paragraphs": [
