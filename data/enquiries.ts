@@ -6907,5 +6907,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Ha",
     "type": "general",
     "createdAt": "2026-12-07T06:29:45.965Z"
+  },
+  "7184f1d1-47c6-4cc1-a11a-ae8684cab8d3": {
+    "id": "7184f1d1-47c6-4cc1-a11a-ae8684cab8d3",
+    "fullName": "Vandana Gaur",
+    "companyName": "No company",
+    "email": "manishcreator43@gmail.com",
+    "phone": "7307975059",
+    "city": "Jaunpur",
+    "pageLink": "https://www.waecorp.com/",
+    "message": "Ha",
+    "type": "general",
+    "createdAt": "2026-12-07T06:29:47.515Z"
   }
 };
