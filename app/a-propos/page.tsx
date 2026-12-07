@@ -345,7 +345,7 @@ const AProposPage: FC = () => {
             src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
             title="Six Hands, One Horizon — WAE Brand Narrative"
             paddingTop="100%"
-            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/555]"
+            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/505]"
           />
         </div>
       </section>
