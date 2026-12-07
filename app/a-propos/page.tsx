@@ -435,7 +435,7 @@ const AProposPage: FC = () => {
         }}
       >
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
-        <section className="w-full pt-20 md:pt-[92px] pb-20 md:pb-[102px]">
+        <section className="w-full pb-20 md:pb-[102px]">
           <div className={CONTAINER}>
             <div className="border-t border-white/30 pt-20 md:pt-[92px]">
               <p className="font-['Manrope',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
@@ -643,7 +643,7 @@ const AProposPage: FC = () => {
               From Water Intake to Water Reuse
             </h2>
 
-            <div className="w-full aspect-[1230/596] mb-[90px] overflow-hidden">
+            <div className="w-full aspect-[1230/596] overflow-hidden">
               <img
                 src={images["a-propos/practice-diagram.png"]}
                 alt="Water lifecycle diagram from aquifers and purification to potable distribution, wastewater recycling, and discharge"
