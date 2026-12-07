@@ -3421,7 +3421,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     "status": "Live",
     "description": "",
     "heroImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccb3c1f2-8204-48d1-5754-5ed22ea9e000/public",
-    "heroTagline": "One Unit. The Complete Process. Water on Demand.",
+    "heroTagline": "One Unit. The Complete Process. \nWater on Demand.",
     "heroSubtext": "Water from thin Air",
     "heroCtaText": "Contact Us",
     "heroCtaLink": "https://www.waecorp.com/contact-us",
