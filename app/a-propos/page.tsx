@@ -13,6 +13,7 @@ interface TeamMember {
   role: string
   image: string
   linkedin?: string
+  precrop?: boolean
 }
 
 const RETAINED_PILLARS = [
@@ -122,11 +123,13 @@ const AVPS: TeamMember[] = [
     name: "Narender Kumar",
     role: "AVP - Production",
     image: images["a-propos/team-narender-kumar.png"],
+    precrop: true,
   },
   {
     name: "Shivika Singh",
     role: "AVP - Marketing",
     image: images["a-propos/team-shivika-singh.png"],
+    precrop: true,
   },
   {
     name: "Shivani Sharma",
@@ -253,19 +256,26 @@ const SixHandsMark: FC = () => (
   </svg>
 )
 
+const AVP_CUTOUT_CLASS =
+  "mx-auto h-[145%] w-auto max-w-none object-contain object-top translate-y-[6%]"
+const COVER_TOP_CLASS = "w-full h-full object-cover object-top"
+
+const getAvpImageClass = (member: TeamMember) =>
+  member.precrop ? COVER_TOP_CLASS : AVP_CUTOUT_CLASS
+
 const TeamPortraitCard: FC<{
   member: TeamMember
   aspectClass: string
   imageClassName?: string
   compact?: boolean
-}> = ({ member, aspectClass, imageClassName = "object-cover object-top", compact = false }) => (
+}> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false }) => (
   <article className="flex flex-col">
     <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-6`}>
       <img
         src={member.image}
         alt={member.name}
         loading="lazy"
-        className={`w-full h-full ${imageClassName}`}
+        className={imageClassName}
       />
     </div>
     <div className="flex items-start justify-between gap-3">
@@ -979,7 +989,7 @@ const AProposPage: FC = () => {
                   key={member.name}
                   member={member}
                   aspectClass="aspect-[595/334]"
-                  imageClassName="object-contain object-bottom"
+                  imageClassName="mx-auto h-[138%] w-auto max-w-none object-contain object-top translate-y-[6%]"
                 />
               ))}
             </div>
@@ -991,20 +1001,48 @@ const AProposPage: FC = () => {
                   key={member.name}
                   member={member}
                   aspectClass="aspect-[280/288]"
-                  imageClassName="object-contain object-bottom"
+                  imageClassName={COVER_TOP_CLASS}
                   compact
                 />
               ))}
             </div>
 
-            {/* AVPs (4 columns) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
-              {AVPS.map((member) => (
+            {/* AVPs (4 columns, staggered asymmetric grid matching Figma) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-10 md:gap-y-20">
+              <div className="col-span-2 flex items-center lg:pb-12">
+                <p
+                  className="font-['Manrope',sans-serif] font-bold text-[17px] md:text-[20px] leading-[1.3] text-white"
+                  style={{ textIndent: "33%" }}
+                >
+                  Mark Twain ends Huckleberry Finn with an irresistible instinct: “to light out for the
+                  Territory ahead of the rest.” I have always
+                </p>
+              </div>
+              <TeamPortraitCard
+                member={AVPS[0]}
+                aspectClass="aspect-[280/183]"
+                imageClassName={getAvpImageClass(AVPS[0])}
+                compact
+              />
+              <div className="hidden lg:block" aria-hidden="true" />
+
+              {AVPS.slice(1, 5).map((member) => (
                 <TeamPortraitCard
                   key={member.name}
                   member={member}
                   aspectClass="aspect-[280/183]"
-                  imageClassName="object-contain object-bottom"
+                  imageClassName={getAvpImageClass(member)}
+                  compact
+                />
+              ))}
+
+              <div className="hidden lg:block" aria-hidden="true" />
+              {AVPS.slice(5).map((member) => (
+                <TeamPortraitCard
+                  key={member.name}
+                  member={member}
+                  aspectClass="aspect-[280/183]"
+                  imageClassName={getAvpImageClass(member)}
                   compact
                 />
               ))}
