@@ -1,6 +1,6 @@
 "use client"
 
-import type { CSSProperties, FC, ReactNode } from "react"
+import type { FC, ReactNode } from "react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -301,9 +301,8 @@ const CroppedStreamVideo: FC<{
   title: string
   paddingTop: string
   className?: string
-  style?: CSSProperties
-}> = ({ src, title, paddingTop, className = "", style }) => (
-  <div className={`relative overflow-hidden bg-[#141414] ${className}`} style={style}>
+}> = ({ src, title, paddingTop, className = "" }) => (
+  <div className={`relative overflow-hidden bg-[#141414] ${className}`}>
     <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full" style={{ paddingTop }}>
       <iframe
         src={src}
@@ -346,8 +345,7 @@ const AProposPage: FC = () => {
             src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
             title="Six Hands, One Horizon — WAE Brand Narrative"
             paddingTop="100%"
-            className="aspect-[1224/555]"
-            style={{ width: "clamp(240px, 100%, 1224px)" }}
+            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/555]"
           />
         </div>
       </section>
