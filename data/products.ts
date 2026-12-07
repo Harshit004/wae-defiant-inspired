@@ -400,7 +400,7 @@ export const CATEGORIES: Record<string, CategoryData> = {
     "products": [
       {
         "id": "aquasmith",
-        "name": "AQUASMITH/ AQUASMITH DUO",
+        "name": "AQUASMITH",
         "category": "free-standing",
         "image": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c37215ac-10e4-4e1a-ada3-77af1fa91c00/public",
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ea2e08b8-b6f7-4b62-1d86-ea58b5abdc00/public",
@@ -3348,7 +3348,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
   },
   "aquasmith": {
     "id": "aquasmith",
-    "name": "AQUASMITH/ AQUASMITH DUO",
+    "name": "AQUASMITH",
     "categoryName": "AQUASMITH - Water from Air",
     "heroSubtitle": "An atmospheric water generator that converts air into clean, mineralized drinking water through multi-stage purification.",
     "images": [
