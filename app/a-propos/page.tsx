@@ -1,6 +1,6 @@
 "use client"
 
-import type { FC, ReactNode } from "react"
+import { type FC, type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -70,7 +70,7 @@ const HEXAGON_VERTICES = [
 const EXECUTIVE_LEADERSHIP: TeamMember[] = [
   {
     name: "Alka Mehta",
-    role: "Executive director",
+    role: "Executive Director - Finance & Operations",
     image: images["a-propos/team-alka-mehta.png"],
   },
   {
@@ -99,22 +99,26 @@ const DIRECTORS: TeamMember[] = [
     role: "Director - Customer Value Management",
     image: images["a-propos/team-avnesh-sharma.png"],
     linkedin: "https://www.linkedin.com/in/avneshsharma",
+    precrop: true,
   },
   {
     name: "Saumya Saran",
     role: "Director - Business Partnership",
     image: images["a-propos/team-saumya-saran.png"],
+    precrop: true,
   },
   {
     name: "Rashmi Bhatia",
     role: "Director - Finance & Accounts",
     image: images["a-propos/team-rashmi-bhatia.png"],
     linkedin: "https://www.linkedin.com/in/rashmi-bhatia-6987695a/",
+    precrop: true,
   },
   {
     name: "Vinita Malik",
     role: "Director - Strategy & Operations",
     image: images["a-propos/team-vinita-malik.png"],
+    precrop: true,
   },
 ]
 
@@ -256,21 +260,36 @@ const SixHandsMark: FC = () => (
   </svg>
 )
 
-const AVP_CUTOUT_CLASS =
-  "mx-auto h-[145%] w-auto max-w-none object-contain object-top translate-y-[6%]"
+const CUTOUT_PORTRAIT_CLASS =
+  "mx-auto h-[138%] w-auto max-w-none object-contain object-top translate-y-[6%]"
 const COVER_TOP_CLASS = "w-full h-full object-cover object-top"
 
-const getAvpImageClass = (member: TeamMember) =>
-  member.precrop ? COVER_TOP_CLASS : AVP_CUTOUT_CLASS
+const getTeamImageClass = (member: TeamMember) =>
+  member.precrop ? COVER_TOP_CLASS : CUTOUT_PORTRAIT_CLASS
+
+type TeamCategoryId = "head-of-director" | "director" | "avp"
+
+interface TeamTabConfig {
+  id: TeamCategoryId
+  label: string
+  members: TeamMember[]
+}
+
+const TEAM_TABS: TeamTabConfig[] = [
+  { id: "head-of-director", label: "Head of Director", members: EXECUTIVE_LEADERSHIP },
+  { id: "director", label: "Director", members: DIRECTORS },
+  { id: "avp", label: "AVP", members: AVPS },
+]
 
 const TeamPortraitCard: FC<{
   member: TeamMember
   aspectClass: string
   imageClassName?: string
   compact?: boolean
-}> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false }) => (
-  <article className="group flex flex-col">
-    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-6`}>
+  className?: string
+}> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false, className = "" }) => (
+  <article data-team-card className={`group flex flex-col ${className}`}>
+    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-[23px]`}>
       <img
         src={member.image}
         alt={member.name}
@@ -287,7 +306,7 @@ const TeamPortraitCard: FC<{
         >
           {member.name}
         </h3>
-        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[12px] text-white/85 leading-[1.2]">
+        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[12px] text-white leading-[1.1]">
           {member.role}
         </p>
       </div>
@@ -295,6 +314,128 @@ const TeamPortraitCard: FC<{
     </div>
   </article>
 )
+
+const TeamCollectiveCarousel: FC = () => {
+  const [activeTab, setActiveTab] = useState<TeamCategoryId>("head-of-director")
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  const currentTab = TEAM_TABS.find((tab) => tab.id === activeTab) ?? TEAM_TABS[0]
+
+  const updateScrollState = useCallback(() => {
+    const el = trackRef.current
+    if (!el) return
+    setCanScrollPrev(el.scrollLeft > 2)
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+  }, [])
+
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el) return
+    el.scrollLeft = 0
+    const frame = requestAnimationFrame(updateScrollState)
+    window.addEventListener("resize", updateScrollState)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("resize", updateScrollState)
+    }
+  }, [activeTab, updateScrollState])
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = trackRef.current
+    if (!el) return
+    const firstCard = el.querySelector<HTMLElement>("[data-team-card]")
+    const gap = Number.parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap || "32")
+    const step = (firstCard ? firstCard.offsetWidth : 354) + (Number.isNaN(gap) ? 32 : gap)
+    el.scrollBy({ left: direction * step, behavior: "smooth" })
+  }
+
+  return (
+    <div>
+      <div className={CONTAINER}>
+        <div
+          role="tablist"
+          aria-label="Leadership categories"
+          className="flex flex-wrap items-center gap-8 sm:gap-12 md:gap-[58px]"
+        >
+          {TEAM_TABS.map((tab) => {
+            const isActive = tab.id === activeTab
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`team-tab-${tab.id}`}
+                aria-selected={isActive}
+                aria-controls="team-tabpanel"
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative pb-[19px] font-['Inter_Tight',sans-serif] font-normal text-[18px] sm:text-[20px] md:text-[24px] leading-[1.1] transition-colors duration-200 cursor-pointer ${
+                  isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
+                }`}
+              >
+                {tab.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 right-0 h-px bg-white transition-opacity duration-200 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        id="team-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`team-tab-${activeTab}`}
+        onScroll={updateScrollState}
+        className="mt-10 md:mt-[59px] flex gap-6 md:gap-[32px] overflow-x-auto scroll-smooth snap-x snap-proximity pl-6 sm:pl-8 md:pl-[7.5vw] pr-6 sm:pr-8 md:pr-[7.5vw] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {currentTab.members.map((member) => (
+          <TeamPortraitCard
+            key={member.name}
+            member={member}
+            aspectClass="aspect-[354/334]"
+            imageClassName={getTeamImageClass(member)}
+            className="w-[78vw] sm:w-[320px] md:w-[354px] shrink-0 snap-start"
+            compact
+          />
+        ))}
+      </div>
+
+      <div className={CONTAINER}>
+        <div className="mt-10 md:mt-[59px] flex items-center gap-[15px]">
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canScrollPrev}
+            aria-label="Previous team members"
+            className="w-[41px] h-[41px] rounded-full border-2 border-white text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-white hover:text-[#0F0F0F] disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M9 1.5L3.5 7L9 12.5" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            disabled={!canScrollNext}
+            aria-label="Next team members"
+            className="w-[41px] h-[41px] rounded-full border-2 border-white text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-white hover:text-[#0F0F0F] disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M5 1.5L10.5 7L5 12.5" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 const CroppedStreamVideo: FC<{
   src: string
@@ -920,7 +1061,7 @@ const AProposPage: FC = () => {
             </div>
 
             {/* The Founder */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-20 md:pb-28">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-16 md:pb-[92px]">
               <div className="lg:col-span-5">
                 <div className="relative w-full aspect-[458/709] bg-white overflow-hidden">
                   <img
@@ -1010,74 +1151,10 @@ const AProposPage: FC = () => {
                 </div>
               </div>
             </div>
-
-            {/* Executive Leadership (2x2 large cards) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-12 mb-20 md:mb-28">
-              {EXECUTIVE_LEADERSHIP.map((member) => (
-                <TeamPortraitCard
-                  key={member.name}
-                  member={member}
-                  aspectClass="aspect-[595/334]"
-                  imageClassName="mx-auto h-[138%] w-auto max-w-none object-contain object-top translate-y-[6%]"
-                />
-              ))}
-            </div>
-
-            {/* Directors (4 columns) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 mb-20 md:mb-28">
-              {DIRECTORS.map((member) => (
-                <TeamPortraitCard
-                  key={member.name}
-                  member={member}
-                  aspectClass="aspect-[280/288]"
-                  imageClassName={COVER_TOP_CLASS}
-                  compact
-                />
-              ))}
-            </div>
-
-            {/* AVPs (4 columns, staggered asymmetric grid matching Figma) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-10 md:gap-y-20">
-              <div className="col-span-2 flex items-center lg:pb-12">
-                <p
-                  className="font-['Manrope',sans-serif] font-bold text-[17px] md:text-[20px] leading-[1.3] text-white"
-                  style={{ textIndent: "33%" }}
-                >
-                  Mark Twain ends Huckleberry Finn with an irresistible instinct: “to light out for the
-                  Territory ahead of the rest.” I have always
-                </p>
-              </div>
-              <TeamPortraitCard
-                member={AVPS[0]}
-                aspectClass="aspect-[280/183]"
-                imageClassName={getAvpImageClass(AVPS[0])}
-                compact
-              />
-              <div className="hidden lg:block" aria-hidden="true" />
-
-              {AVPS.slice(1, 5).map((member) => (
-                <TeamPortraitCard
-                  key={member.name}
-                  member={member}
-                  aspectClass="aspect-[280/183]"
-                  imageClassName={getAvpImageClass(member)}
-                  compact
-                />
-              ))}
-
-              <div className="hidden lg:block" aria-hidden="true" />
-              {AVPS.slice(5).map((member) => (
-                <TeamPortraitCard
-                  key={member.name}
-                  member={member}
-                  aspectClass="aspect-[280/183]"
-                  imageClassName={getAvpImageClass(member)}
-                  compact
-                />
-              ))}
-            </div>
           </div>
         </div>
+
+        <TeamCollectiveCarousel />
       </section>
 
       {/* 9. THE CODE : THE ARCHITECTURE OF RESPONSIBILITY */}
