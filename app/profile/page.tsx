@@ -900,57 +900,6 @@ const ThisIsUs: FC = () => {
             {/* AWARDS & RECOGNITION */}
             <AwardsSection />
 
-            {/* SUCCESS STORIES PUBLICATIONS (ISSUE #20) */}
-            <section className="w-full pt-[40px] md:pt-[72px] pb-[64px] md:pb-[112px]">
-                <div className={containerClass}>
-                    <div className="w-full border-t border-white/20 mb-[40px] md:mb-[72px]"></div>
-                    <h2 className="font-['Inter_Tight',sans-serif] md:font-['Manrope',sans-serif] font-normal text-[28px] md:text-[40px] leading-[110%] mb-[16px] md:mb-[24px] text-white">
-                        Success Stories
-                    </h2>
-                    <p className="font-['Manrope',sans-serif] font-normal text-[12px] md:text-[14px] leading-[135%] text-[#AEAEAE] max-w-[580px] mb-[32px] md:mb-[48px]">
-                        Explore real-world deployments of WAE’s plastic-free hydration infrastructure across corporate campuses, hospitality venues, and institutions.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                title: "WAE Success Stories – Volume I",
-                                subtitle: "Institutional & Corporate Deployments",
-                                href: "/WAE_Success_Stories_Vol_I.pdf",
-                            },
-                            {
-                                title: "WAE Success Stories – Volume II",
-                                subtitle: "Enterprise Hydration Transformation",
-                                href: "/WAE_Success_Stories_Vol_II.pdf",
-                            },
-                            {
-                                title: "WAE Success Stories – Volume III",
-                                subtitle: "Food, Beverage & Hospitality Case Studies",
-                                href: "/WAE_Success_Stories_Vol_III.pdf",
-                            },
-                        ].map((doc) => (
-                            <div
-                                key={doc.href}
-                                className="border border-white/15 bg-[#04111d]/30 p-6 flex flex-col justify-between gap-6"
-                            >
-                                <div>
-                                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[18px] md:text-[22px] leading-[120%] text-white mb-2">
-                                        {doc.title}
-                                    </h3>
-                                    <p className="font-['Manrope',sans-serif] text-[12px] text-[#AEAEAE]">
-                                        {doc.subtitle}
-                                    </p>
-                                </div>
-                                <div>
-                                    <DarkSectionButton href={doc.href}>
-                                        Read PDF
-                                    </DarkSectionButton>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             <Footer />
         </main>
     );
