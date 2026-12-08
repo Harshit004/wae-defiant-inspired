@@ -24,6 +24,17 @@ export interface NewsEventsDBState {
 
 let cachedState: NewsEventsDBState | null = null;
 
+function normalizeNewsEventsState(state: NewsEventsDBState): NewsEventsDBState {
+  return {
+    ...state,
+    items: (state.items || []).map((item) => ({
+      ...item,
+      imageUrl: typeof item.imageUrl === 'string' ? item.imageUrl.trim() : item.imageUrl,
+      link: typeof item.link === 'string' ? item.link.trim() : item.link,
+    })),
+  };
+}
+
 export function readNewsEventsDB(): NewsEventsDBState {
   if (cachedState && process.env.NODE_ENV === 'production') {
     return cachedState;
@@ -31,11 +42,11 @@ export function readNewsEventsDB(): NewsEventsDBState {
 
   try {
     const fileContent = fs.readFileSync(NEWS_EVENTS_FILE_PATH, 'utf-8');
-    cachedState = JSON.parse(fileContent);
+    cachedState = normalizeNewsEventsState(JSON.parse(fileContent));
     return cachedState as NewsEventsDBState;
   } catch (error) {
     console.error('Error reading news-events.json DB, falling back to bundled dataset:', error);
-    return (fallbackNewsEvents || { heroTextNews: '', heroTextAwards: '', items: [] }) as unknown as NewsEventsDBState;
+    return normalizeNewsEventsState((fallbackNewsEvents || { heroTextNews: '', heroTextAwards: '', items: [] }) as unknown as NewsEventsDBState);
   }
 }
 

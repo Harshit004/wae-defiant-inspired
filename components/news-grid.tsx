@@ -22,7 +22,7 @@ function NewsCard({ imageUrl, title, description, date, link, isLarge = false }:
         }}
       >
         <Image
-          src={imageUrl || "/placeholder.svg"}
+          src={imageUrl?.trim() || "/placeholder.svg"}
           alt={title || "News image"}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -66,9 +66,10 @@ function NewsCard({ imageUrl, title, description, date, link, isLarge = false }:
     </div>
   )
 
-  if (link) {
+  const trimmedLink = link?.trim();
+  if (trimmedLink) {
     return (
-      <a href={link} target="_blank" rel="noopener noreferrer" className="block h-full">
+      <a href={trimmedLink} target="_blank" rel="noopener noreferrer" className="block h-full">
         {CardContent}
       </a>
     )

@@ -29,6 +29,8 @@ export async function POST(request: Request) {
       if (!data) {
         return NextResponse.json({ success: false, message: 'Item data is missing.' }, { status: 400 });
       }
+      if (typeof data.imageUrl === 'string') data.imageUrl = data.imageUrl.trim();
+      if (typeof data.link === 'string') data.link = data.link.trim();
 
       // Automatically assign a random ID for new items
       if (action === 'create') {
