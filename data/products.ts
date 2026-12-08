@@ -422,7 +422,12 @@ export const CATEGORIES: Record<string, CategoryData> = {
         "hoverImage": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ea2e08b8-b6f7-4b62-1d86-ea58b5abdc00/public",
         "displayOrder": 0
       }
-    ]
+    ],
+    "h1": "",
+    "introHeading": "",
+    "introContent": "",
+    "sections": [],
+    "faqs": []
   }
 };
 
