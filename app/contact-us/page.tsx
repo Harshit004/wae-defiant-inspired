@@ -60,6 +60,7 @@ export default function ContactUsPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (formStatus === "submitting") return
 
     if (!captchaVerified) {
       setFormStatus("error")
@@ -68,12 +69,19 @@ export default function ContactUsPage() {
       return
     }
 
-    setFormStatus("submitting")
     const form = e.currentTarget
     const formData = new FormData(form)
 
+    const fullName = (formData.get("name") as string || "").trim()
+    const companyName = (formData.get("companyName") as string || "").trim()
     const email = (formData.get("email") as string || "").trim()
     const phone = (formData.get("contact") as string || "").trim().replace(/\D/g, "")
+
+    if (!fullName || !companyName) {
+      setFormStatus("error")
+      setFormMessage("Please fill in all required fields.")
+      return
+    }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     if (!emailRegex.test(email)) {
@@ -88,9 +96,11 @@ export default function ContactUsPage() {
       return
     }
 
+    setFormStatus("submitting")
+
     const payload = {
-      fullName: (formData.get("name") as string || "").trim(),
-      companyName: (formData.get("companyName") as string || "").trim(),
+      fullName,
+      companyName,
       phone,
       email,
       city: (formData.get("city") as string || "").trim(),
@@ -105,12 +115,15 @@ export default function ContactUsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       })
-      if (!res.ok) throw new Error()
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Something went wrong. Please try again.")
+      }
       trackLeadCreated({ form_type: "contact_us" })
       router.push("/thank-you")
-    } catch {
+    } catch (err: any) {
       setFormStatus("error")
-      setFormMessage("Something went wrong. Please try again.")
+      setFormMessage(err?.message || "Something went wrong. Please try again.")
     }
   }
 

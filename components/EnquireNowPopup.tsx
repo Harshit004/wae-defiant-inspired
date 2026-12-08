@@ -49,7 +49,9 @@ export default function EnquireNowPopup({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.email || !formData.phone || !formData.city) {
+    if (isSubmitting) return;
+
+    if (!formData.fullName.trim() || !formData.companyName.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.city.trim()) {
       setError("Please fill in all required fields (*)");
       return;
     }
@@ -72,10 +74,14 @@ export default function EnquireNowPopup({
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, pageLink }),
+        body: JSON.stringify({
+          ...formData,
+          pageLink,
+          type: formType === "sustainability_enquiry" ? "general" : "product",
+        }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success) {
         if (downloadUrl) {
           const a = document.createElement("a");
           a.href = downloadUrl;
@@ -91,7 +97,7 @@ export default function EnquireNowPopup({
         });
         router.push("/thank-you");
       } else {
-        setError(data.message || "Failed to submit enquiry. Please try again.");
+        setError(data?.message || "Failed to submit enquiry. Please try again.");
       }
     } catch (err) {
       setError("An error occurred. Please try again.");

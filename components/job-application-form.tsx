@@ -36,6 +36,7 @@ const JobApplicationForm: React.FC<JobApplicationFormProps> = ({ jobTitle = 'Job
   // State to hold the name of the selected file
   const [resumeFileName, setResumeFileName] = useState('');
   const [showToast, setShowToast] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleResumeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     // Get the first file from the list of selected files
@@ -49,14 +50,17 @@ const JobApplicationForm: React.FC<JobApplicationFormProps> = ({ jobTitle = 'Job
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (isSubmitting) return;
     const form = event.target as HTMLFormElement;
     
     // Get form data
     const formData = new FormData(form);
-    const applicantName = formData.get('applicantName') as string;
-    const applicantEmail = formData.get('applicantEmail') as string;
-    const applicantPhone = formData.get('applicantPhone') as string;
+    const applicantName = (formData.get('applicantName') as string || '').trim();
+    const applicantEmail = (formData.get('applicantEmail') as string || '').trim();
+    const applicantPhone = (formData.get('applicantPhone') as string || '').trim();
     const resume = formData.get('resume') as File;
+
+    setIsSubmitting(true);
 
     // Prepare email data
     const emailData = {
@@ -95,7 +99,7 @@ Page URL: ${window.location.href}
       const result = await response.json();
       console.log('API Response:', result);
 
-      if (response.ok || result.success) {
+      if (response.ok && result?.success) {
         console.log('Form submission successful');
         trackLeadCreated({ form_type: 'job_application', product_name: jobTitle, product_category: 'Careers' });
         setShowToast(true);
@@ -108,18 +112,13 @@ Page URL: ${window.location.href}
         }, 3000);
       } else {
         console.error('API Error:', result);
-        throw new Error(result.message || 'Failed to send email');
+        throw new Error(result?.message || 'Failed to send email');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      // Show toast anyway for now (since email might not be configured)
-      setShowToast(true);
-      form.reset();
-      setResumeFileName('');
-      
-      setTimeout(() => {
-        setShowToast(false);
-      }, 3000);
+      alert('Failed to submit application. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 

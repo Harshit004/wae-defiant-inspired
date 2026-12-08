@@ -21,9 +21,11 @@ interface ContactSectionDarkProps {
 
 const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
     const router = useRouter();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
+        if (isSubmitting) return;
         const form = event.target as HTMLFormElement;
         const formData = new FormData(form);
         const pageUrl = window.location.href;
@@ -34,6 +36,11 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
         const companyName = (formData.get('companyName') as string || '').trim();
         const city = (formData.get('city') as string || '').trim();
         const message = (formData.get('message') as string || '').trim();
+
+        if (!fullName || !city) {
+            alert('Please fill in all required fields.');
+            return;
+        }
 
         // Email validation
         const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -59,6 +66,7 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
             type: 'general'
         };
 
+        setIsSubmitting(true);
         try {
             const res = await fetch('/api/enquiries', {
                 method: 'POST',
@@ -68,9 +76,9 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
                 body: JSON.stringify(payload),
             });
 
-            if (!res.ok) {
-                const errorData = await res.json().catch(() => null);
-                throw new Error(errorData?.message || 'Failed to submit enquiry');
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data?.success) {
+                throw new Error(data?.message || 'Failed to submit enquiry');
             }
 
             trackLeadCreated({ form_type: 'homepage_contact' });
@@ -78,6 +86,8 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
         } catch (error: any) {
             console.error('Error submitting form:', error);
             alert(error.message || 'There was an error submitting the form. Please try again.');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -217,14 +227,15 @@ const ContactSectionDark: FC<ContactSectionDarkProps> = ({ titleStyle }) => {
                     <div className="mt-[34px] md:mt-[30px]">
                         <button
                             type="submit"
-                            className="w-full h-[50px] bg-transparent text-white border border-white flex items-center justify-center gap-4 group transition-all duration-300 hover:bg-white hover:text-black"
+                            disabled={isSubmitting}
+                            className="w-full h-[50px] bg-transparent text-white border border-white flex items-center justify-center gap-4 group transition-all duration-300 hover:bg-white hover:text-black disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             <span style={{
                                 fontFamily: "'Manrope', sans-serif",
                                 fontWeight: 400,
                                 fontSize: '14px',
                             }}>
-                                Let’s Talk Possibilities
+                                {isSubmitting ? 'Submitting...' : 'Let’s Talk Possibilities'}
                             </span>
                         </button>
                     </div>
