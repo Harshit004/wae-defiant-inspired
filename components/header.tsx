@@ -519,13 +519,19 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                     overflow: hidden;
                     white-space: nowrap;
                 }
+                .text-container span {
+                    display: block;
+                    height: 1.25em;
+                    line-height: 1.25em;
+                }
                 .c-anim-btn {
                     display: block;
                     margin-top: 0;
+                    margin-bottom: 0.5em;
                     transition: margin-top 0.5s;
                 }
                 .c--anim-btn:hover .c-anim-btn {
-                    margin-top: -1.25em;
+                    margin-top: -1.75em;
                 }
                 .menu-arrow {
                     display: inline-block;
