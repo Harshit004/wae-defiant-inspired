@@ -98,6 +98,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <link rel="preconnect" href="https://imagedelivery.net" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
@@ -109,17 +111,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
-        {/* OpenAI Measurement Pixel */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,u){
-if(w.oaiq)return;var q=function(){q.q?q.q.push(arguments):(q.q=[arguments]);};
-q.q=q.q||[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;
-var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);
-})(window,document,'script','https://bzrcdn.openai.com/sdk/oaiq.min.js');`
-          }}
-        />
-        {/* End OpenAI Measurement Pixel */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/favicon-32x32.png" />
@@ -144,10 +135,21 @@ var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);
         <ScrollToTop />
         <Toaster />
         <Script
+          id="openai-oaiq"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,u){
+if(w.oaiq)return;var q=function(){q.q?q.q.push(arguments):(q.q=[arguments]);};
+q.q=q.q||[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;
+var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);
+})(window,document,'script','https://bzrcdn.openai.com/sdk/oaiq.min.js');`,
+          }}
+        />
+        <Script
           type="text/javascript"
           src="https://d3mkw6s8thqya7.cloudfront.net/integration-plugin.js"
           id="aisensy-wa-widget"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           {...{ "widget-id": "aab53u" }}
         />
       </body>

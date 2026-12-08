@@ -5,11 +5,30 @@ import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
-import { BLOGS, WRITERS } from "@/data/blogs"
 
 const containerClass = "w-full px-[24px] md:px-[7.5vw]"
 
-export default function PerspectivesClient() {
+export interface PerspectivesPostSummary {
+  id: string
+  title: string
+  description: string
+  heroImage: string
+  category: string
+}
+
+export interface PerspectivesWriterSummary {
+  name: string
+  image: string
+  link: string
+}
+
+export default function PerspectivesClient({
+  blogPosts,
+  writers,
+}: {
+  blogPosts: PerspectivesPostSummary[]
+  writers: PerspectivesWriterSummary[]
+}) {
   const [selectedIndex] = useState<number | null>(0)
 
   const buttonLabels = [
@@ -19,9 +38,6 @@ export default function PerspectivesClient() {
     "Industry Impact and Solutions",
     "Technology",
   ]
-
-  const blogPosts = Object.values(BLOGS).filter((b) => b.status === "Live")
-  const writers = Object.values(WRITERS)
 
   const featuredPost = blogPosts.find((b) => b.id === "from-kyoto-to-cop28") || blogPosts[0]
   const featuredCategorySlug = featuredPost?.category
@@ -82,6 +98,8 @@ export default function PerspectivesClient() {
                     src={featuredPost.heroImage}
                     alt={featuredPost.title.replace(/\s+Tst$/i, "")}
                     fill
+                    quality={90}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover grayscale hover:grayscale-0 transition-all [transition-duration:800ms] hover:scale-103"
                     priority
                   />
@@ -209,6 +227,8 @@ export default function PerspectivesClient() {
                           src={post.heroImage}
                           alt={post.title.replace(/\s+Tst$/i, "")}
                           fill
+                          quality={90}
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover grayscale group-hover:grayscale-0 transition-all [transition-duration:800ms] ease-in-out"
                         />
                       </Link>
@@ -269,6 +289,8 @@ export default function PerspectivesClient() {
                     src={writer.image}
                     alt={writer.name}
                     fill
+                    quality={90}
+                    sizes="(max-width: 1024px) 50vw, 222px"
                     className="object-cover"
                   />
                 </Link>

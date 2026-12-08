@@ -2,7 +2,7 @@
 
 import type { FC } from "react"
 import type React from "react"
-import { useEffect, useState, useRef, Suspense } from "react"
+import { useEffect, useState, useRef } from "react"
 import Image from "next/image"
 import { motion, animate, useInView } from "framer-motion"
 import Footer from "@/components/footer"
@@ -10,8 +10,7 @@ import Link from "next/link"
 import ConnectWithUs from "@/components/connect-with-us"
 import ContactSectionDark from "@/components/contact-section-dark"
 import Header from "@/components/header"
-import { useParams, notFound } from "next/navigation"
-import { CATEGORIES } from "@/data/products"
+import type { CategoryData } from "@/data/products"
 import { getProductImageAlt } from "@/lib/product-utils"
 
 // Shared container class for consistent margins and max-width
@@ -116,14 +115,9 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light" }) 
 };
 
 
-function ProductListingContent() {
+function ProductListingContent({ categoryData }: { categoryData: CategoryData }) {
     // State variables
-    const params = useParams()
-    const rawCategoryId = typeof params.category === "string" ? decodeURIComponent(params.category).trim() : ""
-    const currentCategory = CATEGORIES[rawCategoryId] || CATEGORIES[rawCategoryId.toLowerCase()]
-    if (!currentCategory) {
-        notFound()
-    }
+    const currentCategory = categoryData
     const categoryId = currentCategory.id
 
     const [activeSection, setActiveSection] = useState(0)
@@ -325,6 +319,10 @@ function ProductListingContent() {
                                                             src={product.image}
                                                             alt={getProductImageAlt(product.id, product.name)}
                                                             fill
+                                                            quality={90}
+                                                            priority={globalIndex === 0}
+                                                            fetchPriority={globalIndex === 0 ? "high" : "auto"}
+                                                            sizes={isFeatured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
                                                             className={`object-cover transition-all duration-700 ease-in-out ${product.hoverImage ? 'group-hover:opacity-0' : 'group-hover:scale-110'}`}
                                                         />
                                                         {product.hoverImage && (
@@ -332,6 +330,8 @@ function ProductListingContent() {
                                                                 src={product.hoverImage}
                                                                 alt=""
                                                                 fill
+                                                                quality={90}
+                                                                sizes={isFeatured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
                                                                 className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out"
                                                             />
                                                         )}
@@ -445,10 +445,6 @@ function ProductListingContent() {
     )
 }
 
-export default function Home() {
-    return (
-        <Suspense fallback={<div className="min-h-screen bg-black text-white flex items-center justify-center">Loading...</div>}>
-            <ProductListingContent />
-        </Suspense>
-    )
+export default function ProductListingPageClient({ categoryData }: { categoryData: CategoryData }) {
+    return <ProductListingContent categoryData={categoryData} />
 }

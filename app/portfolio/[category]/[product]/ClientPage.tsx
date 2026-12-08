@@ -1,16 +1,17 @@
 "use client"
 
 import type { FC } from "react"
-import { useState, useEffect, Suspense } from "react"
+import { useState, useEffect } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { useParams, notFound } from "next/navigation"
 import Link from "next/link"
-import { CATEGORIES, PRODUCTS } from "@/data/products"
+import type { ProductDetails } from "@/data/products"
 import { getProductImageAlt, getProductShortDescription, getProductUrl } from "@/lib/product-utils"
-import EnquireNowPopup from "@/components/EnquireNowPopup"
+
+const EnquireNowPopup = dynamic(() => import("@/components/EnquireNowPopup"), { ssr: false })
 
 // Shared container class for consistent margins and max-width using relative dimensions
 const containerClass = "mx-auto w-full md:w-[85%] max-w-[1440px] px-[24px] md:px-[2vw]"
@@ -47,7 +48,13 @@ const DownloadIcon = () => (
 )
 
 
-function ProductDescriptionPageContent() {
+interface ProductPageProps {
+    categoryData: { id: string; title: string }
+    productData: ProductDetails
+    relatedProducts: ProductDetails[]
+}
+
+function ProductDescriptionPageContent({ categoryData, productData, relatedProducts }: ProductPageProps) {
     const [isMobile, setIsMobile] = useState(false)
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 767)
@@ -55,25 +62,8 @@ function ProductDescriptionPageContent() {
         window.addEventListener('resize', handleResize)
         return () => window.removeEventListener('resize', handleResize)
     }, [])
-    const params = useParams()
-    const rawCat = typeof params.category === "string" ? decodeURIComponent(params.category).trim() : ""
-    const currentCategory = CATEGORIES[rawCat] || CATEGORIES[rawCat.toLowerCase()]
-    const rawProductId = typeof params.product === "string" ? decodeURIComponent(params.product).trim() : ""
-    const lowerProductId = rawProductId.toLowerCase()
-    const productLookupKey = (lowerProductId === "spiulmeister" || lowerProductId === "spulmeister") ? "sp-lmeister" : lowerProductId
-    const currentProduct =
-        PRODUCTS[rawProductId] ||
-        PRODUCTS[productLookupKey] ||
-        PRODUCTS[lowerProductId] ||
-        Object.values(PRODUCTS).find((p) => p.id.toLowerCase() === lowerProductId)
-    const belongsToCategory = Boolean(
-        currentCategory &&
-        currentProduct &&
-        currentCategory.products?.some((p) => p.id.toLowerCase() === currentProduct.id.toLowerCase())
-    )
-    if (!currentCategory || !currentProduct || currentProduct.status === "Draft" || !belongsToCategory) {
-        notFound()
-    }
+    const currentCategory = categoryData
+    const currentProduct = productData
     const productId = currentProduct.id
 
     const heroImage = currentProduct.heroImage || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/1c69c6e9-f765-4d92-a80d-ef0688cd6600/public"
@@ -139,6 +129,7 @@ function ProductDescriptionPageContent() {
                     src={heroImage}
                     alt={`${currentProduct.name} hero banner`}
                     fill
+                    quality={90}
                     priority
                     fetchPriority="high"
                     sizes="100vw"
@@ -152,32 +143,18 @@ function ProductDescriptionPageContent() {
 
                 {/* Hero Central Text */}
                 <div className={`${containerClass} z-20 flex-grow flex flex-col justify-end pb-[5vh]`}>
-                    <div className="w-full md:max-w-[65vw] text-left" style={{ marginBottom: isMobile ? "125px" : "141px" }}>
+                    <div className="w-full md:max-w-[65vw] text-left mb-[125px] md:mb-[141px]">
                         <h1
-                            className="mb-0"
-                            style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: 500,
-                                fontSize: isMobile ? "36px" : "56px",
-                                lineHeight: "115%",
-                                letterSpacing: "-0.01em",
-                                color: "#FFFFFF"
-                            }}
+                            className="mb-0 font-medium text-[36px] md:text-[56px] leading-[115%] tracking-[-0.01em] text-white"
+                            style={{ fontFamily: "'Inter Tight', sans-serif" }}
                         >
                             {currentProduct.name}
                         </h1>
 
                         {heroSubtext && (
                             <p
-                                className="mb-0 mt-[12px]"
-                                style={{
-                                    fontFamily: "'Manrope', sans-serif",
-                                    fontWeight: 400,
-                                    fontSize: isMobile ? "14px" : "18px",
-                                    lineHeight: "100%",
-                                    letterSpacing: "0%",
-                                    color: "#AEAEAE"
-                                }}
+                                className="mb-0 mt-[12px] font-normal text-[14px] md:text-[18px] leading-none tracking-normal text-[#AEAEAE]"
+                                style={{ fontFamily: "'Manrope', sans-serif" }}
                             >
                                 {heroSubtext}
                             </p>
@@ -186,21 +163,18 @@ function ProductDescriptionPageContent() {
                         <div style={{ height: "20px" }} />
 
                         <p
-                            className="mb-0"
-                            style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: 400,
-                                fontSize: isMobile ? "20px" : "32px",
-                                lineHeight: isMobile ? "120%" : "130%",
-                                letterSpacing: "0%",
-                                verticalAlign: "middle",
-                                color: "#FFFFFF"
-                            }}
+                            className="mb-0 font-normal text-[20px] md:text-[32px] leading-[120%] md:leading-[130%] tracking-normal align-middle text-white"
+                            style={{ fontFamily: "'Inter Tight', sans-serif" }}
                         >
-                            {isMobile ? heroTagline.replace(/<br\s*\/?>/gi, ' ') : taglineLines.map((line, idx) => (
+                            {taglineLines.map((line, idx) => (
                                 <span key={idx}>
                                     {line}
-                                    {idx < taglineLines.length - 1 && <br />}
+                                    {idx < taglineLines.length - 1 && (
+                                        <>
+                                            <span className="md:hidden"> </span>
+                                            <br className="hidden md:inline" />
+                                        </>
+                                    )}
                                 </span>
                             ))}
                         </p>
@@ -210,16 +184,8 @@ function ProductDescriptionPageContent() {
                     <div className="w-full h-px bg-white/20 mb-[3vh]" />
                     <div className="flex justify-between items-center text-[0.625rem] tracking-[0.15em] text-[#AEAEAE] font-medium" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
                         <div
-                            style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: 500,
-                                fontSize: isMobile ? "12px" : "10px",
-                                lineHeight: "100%",
-                                letterSpacing: "0%",
-                                verticalAlign: "middle",
-                                color: "#FFFFFF99",
-                                textTransform: "uppercase"
-                            }}
+                            className="font-medium text-[12px] md:text-[10px] leading-none tracking-normal align-middle uppercase text-[#FFFFFF99]"
+                            style={{ fontFamily: "'Inter Tight', sans-serif" }}
                         >
                             SCROLL FOR MORE ⤵︎
                         </div>
@@ -227,17 +193,10 @@ function ProductDescriptionPageContent() {
                             <Link
                                 href={heroCtaLink}
                                 onClick={handleHeroCtaClick}
-                                className="bg-white text-black px-6 py-3 rounded-none hover:bg-white/90 transition-all duration-300 cursor-pointer flex items-center justify-center"
-                                style={{
-                                    fontFamily: "'Inter Tight', sans-serif",
-                                    fontWeight: 500,
-                                    fontSize: isMobile ? "12px" : "10px",
-                                    lineHeight: "100%",
-                                    letterSpacing: "0%",
-                                    verticalAlign: "middle"
-                                }}
+                                className="bg-white text-black px-6 py-3 rounded-none hover:bg-white/90 transition-all duration-300 cursor-pointer flex items-center justify-center font-medium text-[12px] md:text-[10px] leading-none tracking-normal align-middle"
+                                style={{ fontFamily: "'Inter Tight', sans-serif" }}
                             >
-                                {heroCtaText} <span style={{ marginLeft: isMobile ? "10px" : "10px" }}>↗</span>
+                                {heroCtaText} <span className="ml-[10px]">↗</span>
                             </Link>
                         </div>
                     </div>
@@ -300,9 +259,9 @@ function ProductDescriptionPageContent() {
                                         src={productImages[activeImageIndex]}
                                         alt={getProductImageAlt(currentProduct.id, currentProduct.name, currentProduct.imageAlts, activeImageIndex)}
                                         fill
+                                        quality={90}
                                         sizes="(max-width: 1024px) 100vw, 35vw"
                                         className="object-contain pointer-events-none"
-                                        priority
                                     />
                                 </motion.div>
                             </AnimatePresence>
@@ -1182,12 +1141,7 @@ function ProductDescriptionPageContent() {
             </section>
 
             {/* DISCOVER MORE RECOMMENDATIONS */}
-            {(() => {
-                const relatedProducts = Object.values(PRODUCTS)
-                    .filter(p => p.id !== currentProduct.id && p.categoryName?.toLowerCase().replace(" series", "") === currentProduct.categoryName?.toLowerCase().replace(" series", ""))
-                    .slice(0, 3);
-                if (relatedProducts.length === 0) return null;
-                return (
+            {relatedProducts.length > 0 && (
                     <section className="relative w-full py-[12vh] border-t border-white/10" style={{
                         background: isMobile ? "linear-gradient(146.59deg, #004063 4.52%, #0F0F0F 49.04%)" : "radial-gradient(circle at 10% 20%, rgba(0, 64, 99, 0.4) 0%, rgba(0, 0, 0, 1) 90%)"
                     }}>
@@ -1221,6 +1175,8 @@ function ProductDescriptionPageContent() {
                                                     src={item.images[item.displayImageIndex !== undefined ? item.displayImageIndex : 0] || item.images[0]}
                                                     alt={getProductImageAlt(item.id, item.name, item.imageAlts, item.displayImageIndex !== undefined ? item.displayImageIndex : 0)}
                                                     fill
+                                                    quality={90}
+                                                    sizes="(max-width: 768px) 100vw, 33vw"
                                                     className="object-cover"
                                                 />
                                             </div>
@@ -1256,8 +1212,7 @@ function ProductDescriptionPageContent() {
                             </div>
                         </div>
                     </section>
-                );
-            })()}
+            )}
 
             {/* FOOTER */}
             <Footer />
@@ -1312,10 +1267,6 @@ function ProductDescriptionPageContent() {
     )
 }
 
-export default function ProductDescriptionPageClient() {
-    return (
-        <Suspense fallback={<div className="min-h-screen bg-black text-white flex items-center justify-center">Loading...</div>}>
-            <ProductDescriptionPageContent />
-        </Suspense>
-    )
+export default function ProductDescriptionPageClient(props: ProductPageProps) {
+    return <ProductDescriptionPageContent {...props} />
 }
