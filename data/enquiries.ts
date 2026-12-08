@@ -6941,5 +6941,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934523&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMIkK28iLnCmAMV69WEAB2MGy1iEAEYASAAEgJUa_D_BwE",
     "type": "product",
     "createdAt": "2026-12-07T23:29:13.044Z"
+  },
+  "2193aec9-548e-4936-82d2-6608a94690a6": {
+    "id": "2193aec9-548e-4936-82d2-6608a94690a6",
+    "fullName": "Fasi",
+    "companyName": "Livepure",
+    "email": "muzeerafathima072@gmail.com",
+    "phone": "7095515100",
+    "city": "Hyderabad",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=1&gad_campaignid=24242484871&gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosLlo0-rnL-a3w1rUr4lhlrro5LDrx_91-NbGNEYJ6cKzfnNP7TvTIaAkDzEALw_wcB",
+    "message": "Need a new ro",
+    "type": "contact-us",
+    "createdAt": "2026-12-08T05:15:28.463Z"
   }
 };
