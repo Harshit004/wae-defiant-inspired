@@ -333,11 +333,14 @@ const TeamCollectiveCarousel: FC = () => {
   useEffect(() => {
     const el = trackRef.current
     if (!el) return
-    el.scrollLeft = 0
+    el.scrollTo({ left: 0, behavior: "auto" })
     const frame = requestAnimationFrame(updateScrollState)
+    const observer = new ResizeObserver(updateScrollState)
+    observer.observe(el)
     window.addEventListener("resize", updateScrollState)
     return () => {
       cancelAnimationFrame(frame)
+      observer.disconnect()
       window.removeEventListener("resize", updateScrollState)
     }
   }, [activeTab, updateScrollState])
@@ -393,7 +396,8 @@ const TeamCollectiveCarousel: FC = () => {
         role="tabpanel"
         aria-labelledby={`team-tab-${activeTab}`}
         onScroll={updateScrollState}
-        className="mt-10 md:mt-[59px] flex gap-6 md:gap-[32px] overflow-x-auto scroll-smooth snap-x snap-proximity pl-6 sm:pl-8 md:pl-[7.5vw] pr-6 sm:pr-8 md:pr-[7.5vw] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-10 md:mt-[59px] w-full flex gap-6 md:gap-[clamp(24px,2.2222vw,48px)] overflow-x-auto hide-scrollbar pl-6 sm:pl-8 md:pl-[7.5vw]"
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {currentTab.members.map((member) => (
           <TeamPortraitCard
@@ -401,7 +405,7 @@ const TeamCollectiveCarousel: FC = () => {
             member={member}
             aspectClass="aspect-[354/334]"
             imageClassName={getTeamImageClass(member)}
-            className="w-[78vw] sm:w-[320px] md:w-[354px] shrink-0 snap-start"
+            className="w-[78vw] sm:w-[320px] md:w-[clamp(280px,24.5833vw,520px)] shrink-0 last:mr-6 sm:last:mr-8 md:last:mr-[7.5vw]"
             compact
           />
         ))}
