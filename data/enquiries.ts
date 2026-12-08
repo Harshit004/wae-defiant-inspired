@@ -6953,5 +6953,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Need a new ro",
     "type": "contact-us",
     "createdAt": "2026-12-08T05:15:28.463Z"
+  },
+  "895b75aa-dabd-49e2-ba6c-627bc4a793d5": {
+    "id": "895b75aa-dabd-49e2-ba6c-627bc4a793d5",
+    "fullName": "Saba",
+    "companyName": "TCS",
+    "email": "saba02656@gmail.com",
+    "phone": "6201995071",
+    "city": "Kolkata",
+    "pageLink": "https://www.waecorp.com/portfolio/bluwae/var-series",
+    "type": "product",
+    "createdAt": "2026-12-08T22:46:42.319Z"
   }
 };
