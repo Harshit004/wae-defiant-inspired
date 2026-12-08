@@ -18,6 +18,13 @@ export default function AdminAuthGuard({ children }: AuthGuardProps) {
       return;
     }
 
+    let cancelled = false;
+
+    const logoutAndRedirect = () => {
+      localStorage.removeItem("wae_cms_token");
+      window.location.href = "/secret-cms-login";
+    };
+
     // Set up fetch interceptor to append authorization header
     const originalFetch = window.fetch;
     window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -33,6 +40,7 @@ export default function AdminAuthGuard({ children }: AuthGuardProps) {
       const isProtectedApi = 
         urlString.startsWith("/api/admin") || 
         urlString.startsWith("/api/analytics") || 
+        urlString.startsWith("/api/auth/session") ||
         (urlString.startsWith("/api/subscribers") && (!init?.method || init.method.toUpperCase() === "GET"));
 
       if (currentToken && isProtectedApi) {
@@ -44,16 +52,39 @@ export default function AdminAuthGuard({ children }: AuthGuardProps) {
       const response = await originalFetch(input, modifiedInit);
 
       if (response.status === 401 && isProtectedApi) {
-        localStorage.removeItem("wae_cms_token");
-        window.location.href = "/secret-cms-login";
+        logoutAndRedirect();
       }
 
       return response;
     };
 
-    setIsAuthenticated(true);
+    const verifySession = async () => {
+      const currentToken = localStorage.getItem("wae_cms_token");
+      if (!currentToken) {
+        router.push("/secret-cms-login");
+        return;
+      }
+
+      try {
+        const res = await window.fetch("/api/auth/session", { cache: "no-store" });
+        if (!cancelled && res.ok) {
+          setIsAuthenticated(true);
+        } else if (!cancelled && res.status === 401) {
+          logoutAndRedirect();
+        }
+      } catch {
+        if (!cancelled) {
+          logoutAndRedirect();
+        }
+      }
+    };
+
+    verifySession();
+    window.addEventListener("focus", verifySession);
 
     return () => {
+      cancelled = true;
+      window.removeEventListener("focus", verifySession);
       // Restore original fetch if unmounted
       window.fetch = originalFetch;
     };

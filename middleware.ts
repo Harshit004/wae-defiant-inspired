@@ -225,10 +225,12 @@ export async function middleware(request: NextRequest) {
     }
     const session = await verifySessionToken(token);
     if (!session) {
-      return new NextResponse(
+      const res = new NextResponse(
         JSON.stringify({ success: false, message: 'Unauthorized' }),
         { status: 401, headers: { 'content-type': 'application/json' } }
       );
+      res.cookies.delete('wae_cms_session');
+      return res;
     }
   }
 
@@ -238,6 +240,7 @@ export async function middleware(request: NextRequest) {
     if (!session) {
       const loginUrl = new URL('/secret-cms-login', request.url);
       const res = NextResponse.redirect(loginUrl, 307);
+      res.cookies.delete('wae_cms_session');
       res.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
       res.headers.set('X-Frame-Options', 'DENY');
       return res;

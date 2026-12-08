@@ -1,8 +1,14 @@
+import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { createSessionToken } from '@/lib/auth';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@wae.com';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'WaeAdminSecurePassword2026!';
+const DEFAULT_ADMIN_EMAIL = 'admin@wae.com';
+
+function timingSafeEqualString(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
 
 const MAX_FAILED_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -43,9 +49,31 @@ export async function POST(request: Request) {
       }
     }
 
-    const { email, password } = await request.json();
+    const adminEmail = (process.env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL).trim();
+    const adminPassword = process.env.ADMIN_PASSWORD;
 
-    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+    if (!adminPassword || !process.env.JWT_SECRET) {
+      return NextResponse.json(
+        { success: false, message: 'CMS authentication is not configured on the server.' },
+        { status: 500 }
+      );
+    }
+
+    const body = await request.json();
+    const email = typeof body?.email === 'string' ? body.email.trim() : '';
+    const password = typeof body?.password === 'string' ? body.password : '';
+
+    if (!email || !password) {
+      return NextResponse.json(
+        { success: false, message: 'Email and password are required.' },
+        { status: 400 }
+      );
+    }
+
+    if (
+      timingSafeEqualString(email.toLowerCase(), adminEmail.toLowerCase()) &&
+      timingSafeEqualString(password, adminPassword)
+    ) {
       failedAttempts.delete(clientKey);
       const token = await createSessionToken(email, 'admin');
 

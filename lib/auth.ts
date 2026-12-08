@@ -1,10 +1,17 @@
-const SECRET = process.env.JWT_SECRET || 'wae-cms-super-secret-key-1029384756';
 const encoder = new TextEncoder();
 
 export interface SessionPayload {
   email: string;
   role: string;
   exp: number;
+}
+
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET environment variable is not configured.');
+  }
+  return secret;
 }
 
 // Helper to base64url encode
@@ -28,7 +35,7 @@ function base64urlDecode(str: string): string {
 async function getCryptoKey(): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     'raw',
-    encoder.encode(SECRET),
+    encoder.encode(getJwtSecret()),
     { name: 'HMAC', hash: { name: 'SHA-256' } },
     false,
     ['sign', 'verify']
@@ -90,7 +97,7 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
 
     // Verify expiration
     const payload: SessionPayload = JSON.parse(base64urlDecode(payloadB64));
-    if (payload.exp < Date.now()) {
+    if (typeof payload.exp !== 'number' || payload.exp <= Date.now()) {
       return null;
     }
 
