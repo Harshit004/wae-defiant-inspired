@@ -1306,7 +1306,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
       </section>
 
       {/* ── PRODUCT SECTION (UNIFIED RESPONSIVE) ── */}
-      <section className="bg-[#0F0F0F] text-white md:border-b md:border-[#FFFFFF33] pt-[50px] pb-[32px] md:pt-[112px] md:pb-[79px] overflow-hidden">
+      <section className="bg-black md:bg-[#0F0F0F] text-white md:border-b md:border-[#FFFFFF33] pt-[50px] pb-[32px] md:pt-[112px] md:pb-[79px] overflow-hidden">
         <div className="px-[24px] md:px-[7.5vw]">
           <div className="flex items-start justify-between gap-4 md:block">
             <div className="max-w-[203px] md:max-w-[700px]">
@@ -1551,7 +1551,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
       </section>
 
       {/* ── SOLUTIONS SECTION (UNIFIED RESPONSIVE) ── */}
-      <section className="bg-[#0F0F0F] text-white md:border-b md:border-[#FFFFFF33] py-[48px] md:py-[clamp(60px,7.5vw,108px)] overflow-hidden">
+      <section className="bg-black md:bg-[#0F0F0F] text-white md:border-b md:border-[#FFFFFF33] py-[48px] md:py-[clamp(60px,7.5vw,108px)] overflow-hidden">
         <div className="px-[24px] md:px-[7.5vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[clamp(32px,3.33vw,64px)] items-start">
             {/* Left Column: Solution Manifesto & Navigation */}
