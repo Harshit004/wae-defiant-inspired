@@ -51,7 +51,7 @@ export default function LightweightRipple({
   if (mobileImageUrl && desktopImageUrl) {
     const common = { alt: '', fill: true, sizes: '100vw' as const }
     const {
-      props: { srcSet: desktopSrcSet },
+      props: { src: desktopSrc, srcSet: desktopSrcSet },
     } = getImageProps({
       ...common,
       src: desktopImageUrl,
@@ -74,8 +74,8 @@ export default function LightweightRipple({
         className="absolute inset-0 w-full h-full pointer-events-auto"
       >
         <picture className="block w-full h-full pointer-events-none select-none">
-          <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
-          <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
+          <source media="(min-width: 768px)" srcSet={desktopSrcSet || desktopSrc} />
+          <source media="(max-width: 767px)" srcSet={mobileSrcSet || mobileRest.src} />
           <img
             {...mobileRest}
             fetchPriority={priority ? 'high' : 'auto'}
