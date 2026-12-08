@@ -456,23 +456,28 @@ const HERO_SLIDES: HeroBannerSlide[] = [
 export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlogItem[] }) {
   // Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1)
   const [autoScrollStopped, setAutoScrollStopped] = useState(false)
   const [solutionsModalOpen, setSolutionsModalOpen] = useState(false)
   const heroTouchStartX = useRef<number | null>(null)
+  const heroTouchStartY = useRef<number | null>(null)
 
   useEffect(() => {
     if (autoScrollStopped) return
     const timer = setInterval(() => {
+      setSlideDirection(1)
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
     }, 5000)
     return () => clearInterval(timer)
   }, [autoScrollStopped])
 
   const nextSlide = useCallback(() => {
+    setSlideDirection(1)
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
   }, [])
 
   const prevSlide = useCallback(() => {
+    setSlideDirection(-1)
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
   }, [])
 
@@ -487,18 +492,31 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
   }, [prevSlide])
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return
     heroTouchStartX.current = e.touches[0].clientX
+    heroTouchStartY.current = e.touches[0].clientY
   }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (heroTouchStartX.current === null) return
+    if (heroTouchStartX.current === null || heroTouchStartY.current === null) return
     const touchEndX = e.changedTouches[0].clientX
-    const diff = heroTouchStartX.current - touchEndX
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) nextSlide()
+    const touchEndY = e.changedTouches[0].clientY
+    const diffX = heroTouchStartX.current - touchEndX
+    const diffY = heroTouchStartY.current - touchEndY
+    heroTouchStartX.current = null
+    heroTouchStartY.current = null
+
+    // Trigger slide change only for intentional horizontal swipes
+    if (Math.abs(diffX) > 30 && Math.abs(diffX) > Math.abs(diffY)) {
+      setAutoScrollStopped(true)
+      if (diffX > 0) nextSlide()
       else prevSlide()
     }
+  }
+
+  const handleTouchCancel = () => {
     heroTouchStartX.current = null
+    heroTouchStartY.current = null
   }
   // Purpose Carousel State (Identical to app/page.tsx)
   const [pillarActiveIndex, setPillarActiveIndex] = useState(0)
@@ -658,22 +676,30 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
         id="hero"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="w-full relative h-[100svh] md:h-auto md:min-h-[100svh] md:aspect-[1440/872] flex flex-col overflow-clip"
+        onTouchCancel={handleTouchCancel}
+        className="w-full relative h-[100svh] md:h-auto md:min-h-[100svh] md:aspect-[1440/872] flex flex-col overflow-clip touch-pan-y"
         style={{
           backgroundColor: currentSlide === 0 ? "#0D0D0D" : "#000000",
           transition: "background-color 0.5s ease",
           overflow: "clip",
+          touchAction: "pan-y",
         }}
       >
         {/* Banner Viewport */}
         <div className="absolute inset-0 w-full h-full">
-          <AnimatePresence initial={false}>
+          <AnimatePresence initial={false} custom={slideDirection}>
             <motion.div
               key={currentSlide}
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+              custom={slideDirection}
+              variants={{
+                enter: (dir: number) => ({ x: dir >= 0 ? "100%" : "-100%" }),
+                center: { x: 0 },
+                exit: (dir: number) => ({ x: dir >= 0 ? "-100%" : "100%" }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
               className="absolute inset-0 w-full h-full"
               style={{
                 backgroundColor: currentSlide === 0 ? "#0D0D0D" : "#000000",
@@ -1119,7 +1145,11 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   <button
                     key={slide.id}
                     type="button"
-                    onClick={() => setCurrentSlide(idx)}
+                    onClick={() => {
+                      setAutoScrollStopped(true)
+                      setSlideDirection(idx >= currentSlide ? 1 : -1)
+                      setCurrentSlide(idx)
+                    }}
                     className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
                       ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
                       : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
@@ -2005,7 +2035,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             background: "linear-gradient(145deg, rgba(0, 54, 80, 1) 0%, rgba(7, 20, 27, 1) 38%, rgba(0, 0, 0, 1) 72%)",
           }}
         />
-        <div className="md:hidden absolute top-[176px] -left-[16px] w-[calc(100%+16px)] h-[505px] pointer-events-none select-none z-0 opacity-[0.22] overflow-hidden">
+        <div className="md:hidden absolute top-[176px] -left-[16px] w-[calc(100%+16px)] h-[505px] pointer-events-none select-none z-0 opacity-100 overflow-hidden">
           <Image
             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
             alt=""
@@ -2013,7 +2043,6 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             unoptimized
             className="object-cover object-[32%_center]"
           />
-          <div className="absolute inset-0 bg-black/20" />
         </div>
 
         <div className="w-full relative z-10 pt-[77px] pb-0 px-[25px] md:py-[124px] md:px-[7.5vw]">
