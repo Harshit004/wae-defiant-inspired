@@ -18,6 +18,8 @@ export interface PerspectivesPostSummary {
 
 export interface PerspectivesWriterSummary {
   name: string
+  role: string
+  bio: string
   image: string
   link: string
 }

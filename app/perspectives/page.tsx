@@ -20,6 +20,8 @@ const initialBlogPosts = Object.values(BLOGS)
 
 const initialWriters = Object.values(WRITERS).map((w) => ({
   name: w.name,
+  role: w.role,
+  bio: w.bio,
   image: w.image,
   link: w.link,
 }))
