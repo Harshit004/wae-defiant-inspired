@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import PortfolioClient from "./PortfolioClient"
+import PortfolioClient, { type CategorySummaryItem } from "./PortfolioClient"
+import { CATEGORIES } from "@/data/products"
 
 export const metadata: Metadata = {
   title: "Drinking Water Systems & Commercial Solutions | WAE",
@@ -10,6 +11,17 @@ export const metadata: Metadata = {
   },
 }
 
+const categoriesSummary: Record<string, CategorySummaryItem> = Object.fromEntries(
+  Object.entries(CATEGORIES).map(([id, cat]) => [
+    id,
+    {
+      title: cat.title,
+      description: cat.description,
+      imageUrl: cat.imageUrl,
+    },
+  ])
+)
+
 export default function PortfolioPage() {
-  return <PortfolioClient />
+  return <PortfolioClient categoriesSummary={categoriesSummary} />
 }

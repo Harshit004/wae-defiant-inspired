@@ -2,29 +2,27 @@
 
 import type { FC } from "react"
 import React, { useEffect, useState, useRef, useCallback } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { motion, AnimatePresence, animate, useInView } from "framer-motion"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
-import StatusQuoPopup from "@/components/StatusQuoPopup"
 import LightweightRipple from "@/components/LightweightRipple"
-import { BLOGS } from "@/data/blogs"
 import ContactSectionDark from "@/components/contact-section-dark"
 
-// ── DATA & CONSTANTS ──
+const StatusQuoPopup = dynamic(() => import("@/components/StatusQuoPopup"), { ssr: false })
 
-const defaultHomepageBlogs = Object.values(BLOGS)
-  .filter((b) => b.featuredOnHomepage === true && b.status === "Live")
-  .slice(0, 3)
-  .map((b) => ({
-    id: b.id,
-    title: b.title,
-    description: b.description,
-    heroImage: b.heroImage,
-    category: b.category,
-    readTime: b.readTime,
-  }))
+export interface HomepageBlogItem {
+  id: string
+  title: string
+  description: string
+  heroImage: string
+  category: string
+  readTime: string
+}
+
+// ── DATA & CONSTANTS ──
 
 // Responsive container class matching Header, Sustainability, Perspectives, Mentioned & Footer
 const containerClass = "w-full px-[6.1vw] md:px-[7.5vw]"
@@ -455,7 +453,7 @@ const HERO_SLIDES: HeroBannerSlide[] = [
 
 // ── MAIN COMPONENT ──
 
-export default function Home() {
+export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlogItem[] }) {
   // Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0)
   const [autoScrollStopped, setAutoScrollStopped] = useState(false)
@@ -622,16 +620,7 @@ export default function Home() {
   const impactRef = useRef<HTMLElement>(null)
   const isImpactInView = useInView(impactRef, { once: true, amount: 0.3 })
 
-  // Dynamic Blogs & News
-  interface HomepageBlog {
-    id: string
-    title: string
-    description: string
-    heroImage: string
-    category: string
-    readTime: string
-  }
-  const [homepageBlogs, setHomepageBlogs] = useState<HomepageBlog[]>(defaultHomepageBlogs)
+  const [homepageBlogs, setHomepageBlogs] = useState<HomepageBlogItem[]>(initialBlogs)
   const [blogsLoading, setBlogsLoading] = useState(false)
   const [homepageNews, setHomepageNews] = useState<any[]>([])
 
@@ -692,14 +681,15 @@ export default function Home() {
             >
               {currentSlide === 0 ? (
                 <>
-                  {/* Mobile Background */}
-                  <div className="md:hidden absolute top-[107px] bottom-0 left-0 right-0 w-full opacity-40">
-                    <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public" priority />
-                  </div>
-
-                  {/* Desktop Background */}
-                  <div className="hidden md:block absolute top-[130px] left-0 right-0 w-full aspect-[1440/691] opacity-95">
-                    <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public" priority />
+                  {/* Art-directed Background: mobile preloads mobile PNG only; desktop loads crisp vector SVG */}
+                  <div className="absolute top-[107px] bottom-0 md:top-[130px] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-40 md:opacity-95">
+                    <LightweightRipple
+                      mobileImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
+                      desktopImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
+                      mobileUnoptimized
+                      desktopUnoptimized
+                      priority
+                    />
                   </div>
 
                   {/* Hero Content Text */}
@@ -1413,6 +1403,7 @@ export default function Home() {
                     src={prod.image}
                     alt={`${prod.category} - ${prod.name}`}
                     fill
+                    quality={90}
                     sizes="(max-width: 768px) 315px, 24vw"
                     className="object-cover z-0"
                   />
@@ -1702,6 +1693,7 @@ export default function Home() {
                       src={sol.image}
                       alt={sol.title.replace(/\n/g, " ")}
                       fill
+                      quality={90}
                       sizes="(max-width: 768px) 314px, 30vw"
                       className="object-cover"
                     />
@@ -1999,6 +1991,8 @@ export default function Home() {
         <img
           src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/374f4710-d942-4059-e39c-b5fc24283700/public"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="hidden md:block absolute top-0 right-0 h-full w-auto opacity-70 object-cover object-right pointer-events-none select-none z-0"
           style={{
             WebkitMaskImage: "linear-gradient(to right, transparent, black 15%)",
@@ -2190,6 +2184,7 @@ export default function Home() {
                                 src={blog.heroImage}
                                 alt={blog.title}
                                 fill
+                                quality={90}
                                 sizes="(max-width: 768px) 330px, 28vw"
                                 className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                               />

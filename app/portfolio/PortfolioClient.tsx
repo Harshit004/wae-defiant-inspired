@@ -10,7 +10,12 @@ import Link from "next/link"
 import Header from "@/components/header"
 import ConnectWithUs from "@/components/connect-with-us"
 import ContactSectionDark from "@/components/contact-section-dark"
-import { CATEGORIES } from "@/data/products"
+
+export interface CategorySummaryItem {
+  title?: string
+  description?: string
+  imageUrl?: string
+}
 
 // Shared container class for consistent margins and max-width
 const containerClass = "mx-auto w-full max-w-[1440px] px-[7.5vw]"
@@ -158,6 +163,8 @@ const PortfolioGridCard: FC<{ product: PortfolioProduct }> = ({ product }) => (
         src={product.imageUrl}
         alt={product.title}
         fill
+        quality={90}
+        sizes="(max-width: 768px) 100vw, 42vw"
         className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
       />
     </div>
@@ -178,7 +185,11 @@ const PortfolioGridCard: FC<{ product: PortfolioProduct }> = ({ product }) => (
   </div>
 );
 
-export default function Home() {
+export default function PortfolioClientPage({
+  categoriesSummary = {},
+}: {
+  categoriesSummary?: Record<string, CategorySummaryItem>
+}) {
   // State variables
   const [activeSection, setActiveSection] = useState(0)
   const [currentTime, setCurrentTime] = useState("")
@@ -227,45 +238,45 @@ export default function Home() {
   const portfolioProducts: PortfolioProduct[] = [
     {
       id: "bluwae",
-      title: CATEGORIES.bluwae?.title || "Drinking water station - BLUWAE",
+      title: categoriesSummary.bluwae?.title || "Drinking water station - BLUWAE",
       subtitle: "Experience on-demand",
-      description: CATEGORIES.bluwae?.description || "Point-of-Use drinking water stations with in-built 5-stage RO purification, LED UVC protection, and optional Germ Guardian™ hygiene technology.",
-      imageUrl: CATEGORIES.bluwae?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2906d7ca-fcf2-48a0-99d8-7f584fce1600/public",
+      description: categoriesSummary.bluwae?.description || "Point-of-Use drinking water stations with in-built 5-stage RO purification, LED UVC protection, and optional Germ Guardian™ hygiene technology.",
+      imageUrl: categoriesSummary.bluwae?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2906d7ca-fcf2-48a0-99d8-7f584fce1600/public",
       href: "/portfolio/bluwae"
     },
     {
       id: "trublu",
-      title: CATEGORIES.trublu?.title || "Water dispenser & cooler - TRUBLU",
-      description: CATEGORIES.trublu?.description || "Plumbed-in water dispensers with in-tank LED-UVC protection, optional bottom-loading configuration, and advanced Germ Guardian™ hygiene technology.",
-      imageUrl: CATEGORIES.trublu?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/793725fe-6912-4073-982d-dcb813491f00/public",
+      title: categoriesSummary.trublu?.title || "Water dispenser & cooler - TRUBLU",
+      description: categoriesSummary.trublu?.description || "Plumbed-in water dispensers with in-tank LED-UVC protection, optional bottom-loading configuration, and advanced Germ Guardian™ hygiene technology.",
+      imageUrl: categoriesSummary.trublu?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/793725fe-6912-4073-982d-dcb813491f00/public",
       href: "/portfolio/trublu"
     },
     {
       id: "zvr",
-      title: CATEGORIES.zvr?.title || "Drinking water fountain - ZVR",
-      description: CATEGORIES.zvr?.description || "Direct-drinking stations with bubbler taps, featuring repository installed purification, chilling, and heating systems concealed seamlessly behind the wall.",
-      imageUrl: CATEGORIES.zvr?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c274a381-1fe3-48ce-37e1-296ff4719900/public",
+      title: categoriesSummary.zvr?.title || "Drinking water fountain - ZVR",
+      description: categoriesSummary.zvr?.description || "Direct-drinking stations with bubbler taps, featuring repository installed purification, chilling, and heating systems concealed seamlessly behind the wall.",
+      imageUrl: categoriesSummary.zvr?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/c274a381-1fe3-48ce-37e1-296ff4719900/public",
       href: "/portfolio/zvr"
     },
     {
       id: "watermatic",
-      title: CATEGORIES.watermatic?.title || "Drinking water faucets - WATERMATIC",
-      description: CATEGORIES.watermatic?.description || "Drinking water taps featuring sensor touch or push operation for hygienic dispensing, effortless usability, and seamless modern hydration experiences.",
-      imageUrl: CATEGORIES.watermatic?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
+      title: categoriesSummary.watermatic?.title || "Drinking water faucets - WATERMATIC",
+      description: categoriesSummary.watermatic?.description || "Drinking water taps featuring sensor touch or push operation for hygienic dispensing, effortless usability, and seamless modern hydration experiences.",
+      imageUrl: categoriesSummary.watermatic?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2b501f50-e174-490b-1ea4-526449d56800/public",
       href: "/portfolio/watermatic"
     },
     {
       id: "aquasmith-water-from-air",
-      title: CATEGORIES["aquasmith-water-from-air"]?.title?.trim() || "AquaSmith – Water from Air",
-      description: CATEGORIES["aquasmith-water-from-air"]?.description?.trim() || "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities.",
-      imageUrl: CATEGORIES["aquasmith-water-from-air"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/25ae2b04-cc2f-4e73-800f-064bb7282700/public",
+      title: categoriesSummary["aquasmith-water-from-air"]?.title?.trim() || "AquaSmith – Water from Air",
+      description: categoriesSummary["aquasmith-water-from-air"]?.description?.trim() || "AquaSmith by WAE is a new innovative project of Atmospheric Water Generation (AWG), which converts water from the surrounding air into drinking water that is free of mineral impurities.",
+      imageUrl: categoriesSummary["aquasmith-water-from-air"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/25ae2b04-cc2f-4e73-800f-064bb7282700/public",
       href: "/portfolio/aquasmith-water-from-air"
     },
     {
       id: "glass-bottling",
-      title: CATEGORIES["glass-bottling"]?.title || "Glass bottling plant",
-      description: CATEGORIES["glass-bottling"]?.description || "Compact modular glass bottling plants enabling sustainable premium in-house bottled water production for hospitality, corporate, and luxury environments.",
-      imageUrl: CATEGORIES["glass-bottling"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/42d01f61-a806-4ec1-9fe4-98b693036f00/public",
+      title: categoriesSummary["glass-bottling"]?.title || "Glass bottling plant",
+      description: categoriesSummary["glass-bottling"]?.description || "Compact modular glass bottling plants enabling sustainable premium in-house bottled water production for hospitality, corporate, and luxury environments.",
+      imageUrl: categoriesSummary["glass-bottling"]?.imageUrl?.trim() || "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/42d01f61-a806-4ec1-9fe4-98b693036f00/public",
       href: "/portfolio/glass-bottling"
     }
   ];

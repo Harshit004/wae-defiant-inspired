@@ -400,6 +400,16 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
         ]
     };
 
+    const relatedProducts = Object.values(PRODUCTS)
+        .filter(
+            (p) =>
+                p.id !== currentProduct.id &&
+                p.status !== "Draft" &&
+                p.categoryName?.toLowerCase().replace(" series", "") ===
+                    currentProduct.categoryName?.toLowerCase().replace(" series", "")
+        )
+        .slice(0, 3);
+
     return (
         <>
             <script
@@ -410,7 +420,11 @@ export default async function ProductDescriptionPage({ params }: { params: Promi
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
             />
-            <ProductDescriptionPageClient />
+            <ProductDescriptionPageClient
+                categoryData={{ id: currentCategory.id, title: currentCategory.title }}
+                productData={currentProduct}
+                relatedProducts={relatedProducts}
+            />
         </>
     );
 }

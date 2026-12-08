@@ -165,7 +165,7 @@ export default async function PortfolioCategoryPage({ params }: { params: Promis
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
             />
-            <ProductListingClient />
+            <ProductListingClient categoryData={currentCategory} />
         </>
     );
 }
