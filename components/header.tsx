@@ -155,7 +155,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 400,
-                                            fontSize: "10px",
+                                            fontSize: "10.5px",
                                             lineHeight: "105%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -168,7 +168,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "12px",
+                                            fontSize: "12.5px",
                                             lineHeight: "120%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -185,7 +185,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 400,
-                                            fontSize: "10px",
+                                            fontSize: "10.5px",
                                             lineHeight: "105%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -198,7 +198,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "12px",
+                                            fontSize: "12.5px",
                                             lineHeight: "120%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -219,7 +219,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                             style={{
                                                 fontFamily: "'Inter Tight', sans-serif",
                                                 fontWeight: 400,
-                                                fontSize: "10px",
+                                                fontSize: "10.5px",
                                                 lineHeight: "105%",
                                                 letterSpacing: "0%",
                                                 color: "#FFFFFF",
@@ -240,7 +240,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                                             style={{
                                                                 fontFamily: "'Inter Tight', sans-serif",
                                                                 fontWeight: 400,
-                                                                fontSize: "20px",
+                                                                fontSize: "20.5px",
                                                                 lineHeight: "105%",
                                                                 letterSpacing: "0%",
                                                                 color: "#AEAEAE",
@@ -267,7 +267,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                                         style={{
                                                             fontFamily: "'Inter Tight', sans-serif",
                                                             fontWeight: 400,
-                                                            fontSize: "20px",
+                                                            fontSize: "20.5px",
                                                             lineHeight: "105%",
                                                             letterSpacing: "0%",
                                                             color: "#FFFFFF",
@@ -290,17 +290,17 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                         {/* Desktop Header */}
                         <div className="hidden md:grid grid-cols-[auto_minmax(0.75rem,1.1fr)_auto_minmax(0.75rem,1.1fr)_auto_minmax(1rem,1.2fr)_auto_minmax(0.75rem,1fr)_auto_minmax(0.75rem,0.9fr)_auto] items-start pt-[30px]">
                             {/* Headings */}
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>PERSONA</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>PERSONA</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>ORIGIN</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ORIGIN</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>OBJECTIVE</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>OBJECTIVE</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>INSIDE WAE</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>INSIDE WAE</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>RESPONSIBILITY</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>RESPONSIBILITY</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12px, 0.833vw, 20px)", lineHeight: "100%" }}>ETCETERA</div>
+                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ETCETERA</div>
 
                             {/* Divider */}
                             <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[10px]" />
@@ -322,7 +322,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     <div className="ml-[10px] w-max max-w-[clamp(201px,16vw,320px)]" style={{
                                         fontFamily: "'Manrope', sans-serif",
                                         fontWeight: 500,
-                                        fontSize: "clamp(10px, 0.694vw, 15px)",
+                                        fontSize: "clamp(10.5px, calc(0.694vw + 0.5px), 15.5px)",
                                         lineHeight: "130%",
                                         color: "white"
                                     }}>
@@ -340,7 +340,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     fontWeight: 500,
-                                    fontSize: "clamp(11px, 0.764vw, 18px)",
+                                    fontSize: "clamp(11.5px, calc(0.764vw + 0.5px), 18.5px)",
                                     lineHeight: "130%",
                                     color: "#ffffff",
                                     whiteSpace: "nowrap",
@@ -363,7 +363,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 style={{
                                     fontFamily: "'Inter Tight', sans-serif",
                                     fontWeight: 500,
-                                    fontSize: "clamp(11px, 0.764vw, 18px)",
+                                    fontSize: "clamp(11.5px, calc(0.764vw + 0.5px), 18.5px)",
                                     lineHeight: "130%",
                                     color: "#ffffff",
                                     whiteSpace: "nowrap",
@@ -381,7 +381,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "clamp(11px, 0.764vw, 18px)",
+                                            fontSize: "clamp(11.5px, calc(0.764vw + 0.5px), 18.5px)",
                                             lineHeight: "110%",
                                         }}
                                     >
@@ -416,7 +416,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "clamp(11px, 0.764vw, 18px)",
+                                            fontSize: "clamp(11.5px, calc(0.764vw + 0.5px), 18.5px)",
                                             lineHeight: "110%",
                                         }}
                                     >
@@ -469,7 +469,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "clamp(11px, 0.764vw, 18px)",
+                                            fontSize: "clamp(11.5px, calc(0.764vw + 0.5px), 18.5px)",
                                             lineHeight: "110%",
                                         }}
                                     >
