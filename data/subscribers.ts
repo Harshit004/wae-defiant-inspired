@@ -1098,5 +1098,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-06",
     "time": "22:30:33",
     "pageLink": "/portfolio/bluwae"
+  },
+  {
+    "id": "4028cbbf-aa88-4e50-9f7c-c2cad690b823",
+    "email": "bholaprajapat66@gmail.com",
+    "date": "2026-12-09",
+    "time": "13:53:14",
+    "pageLink": "/portfolio/glass-bottling/aquarius-series"
   }
 ];
