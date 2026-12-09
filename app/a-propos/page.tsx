@@ -267,7 +267,7 @@ const COVER_TOP_CLASS = "w-full h-full object-cover object-top"
 const getTeamImageClass = (member: TeamMember) =>
   member.precrop ? COVER_TOP_CLASS : CUTOUT_PORTRAIT_CLASS
 
-type TeamCategoryId = "head-of-director" | "director" | "avp"
+type TeamCategoryId = "board-members" | "board-directors" | "team-leaders"
 
 interface TeamTabConfig {
   id: TeamCategoryId
@@ -276,9 +276,9 @@ interface TeamTabConfig {
 }
 
 const TEAM_TABS: TeamTabConfig[] = [
-  { id: "head-of-director", label: "Head of Director", members: EXECUTIVE_LEADERSHIP },
-  { id: "director", label: "Director", members: DIRECTORS },
-  { id: "avp", label: "AVP", members: AVPS },
+  { id: "board-members", label: "Board Members", members: EXECUTIVE_LEADERSHIP },
+  { id: "board-directors", label: "Board Directors", members: DIRECTORS },
+  { id: "team-leaders", label: "Team Leaders", members: AVPS },
 ]
 
 const TeamPortraitCard: FC<{
@@ -316,7 +316,7 @@ const TeamPortraitCard: FC<{
 )
 
 const TeamCollectiveCarousel: FC = () => {
-  const [activeTab, setActiveTab] = useState<TeamCategoryId>("head-of-director")
+  const [activeTab, setActiveTab] = useState<TeamCategoryId>("board-members")
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -738,7 +738,73 @@ const AProposPage: FC = () => {
         </section>
       </div>
 
-      {/* 4. THE ACTIVIST ENTERPRISE */}
+      {/* 4. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
+      <section className="w-full pb-20 md:pb-[92px]">
+        <div className={CONTAINER}>
+          <div className="border-t border-white/30 pt-20 md:pt-[82px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
+              <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
+                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                  The Ethos
+                </p>
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                  What We Hold to Be True.
+                </h2>
+              </div>
+
+              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                <p className="text-white font-bold">
+                  Jean-Paul Sartre wrote that “existence precedes essence.”
+                </p>
+                <p>
+                  We find an institutional truth in that thought: an enterprise is not defined by what it
+                  claims to be, but by what it chooses to become through its actions. It has meaning only when
+                  the value it creates exceeds the resources it consumes and the consequences it leaves
+                  behind.
+                </p>
+                <p>
+                  For WAE, sustainability therefore cannot be a declared identity preceding behaviour. Our
+                  essence must be earned through what we engineer, the materials we choose, the resources we
+                  conserve, the waste we eliminate, the people we advance and the consequences we leave
+                  behind.
+                </p>
+                <p className="text-white font-bold pt-2">
+                  Our purpose is consequently simple, but deliberately demanding:
+                </p>
+                <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
+              </div>
+
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-10">
+                <div className="space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                  <p>
+                    Not sustainability as positioning.
+                    <br />
+                    Not sustainability as compliance.
+                    <br />
+                    But sustainability as a continuous act of becoming—where science, engineering and
+                    responsible enterprise progressively reduce the distance between what we believe and what
+                    we actually do.
+                  </p>
+                  <p className="text-white font-bold">
+                    We exist. We choose. We engineer. And through those choices, we become WAE.
+                  </p>
+                </div>
+
+                <div className="w-full aspect-[445/334] overflow-hidden">
+                  <img
+                    src={images["a-propos/ethos-visual.png"]}
+                    alt="Architectural perspective symbolizing purpose and movement"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE ACTIVIST ENTERPRISE */}
       <section className="w-full pb-20 md:pb-[92px]">
         <div className={CONTAINER}>
           <div className="border-t border-white/30 pt-20 md:pt-[92px]">
@@ -783,7 +849,7 @@ const AProposPage: FC = () => {
         </div>
       </section>
 
-      {/* 5. THE PRACTICE : FROM WATER INTAKE TO WATER REUSE */}
+      {/* 6. THE PRACTICE : FROM WATER INTAKE TO WATER REUSE */}
       <section className="w-full pb-20 md:pb-[92px]">
         <div className={CONTAINER}>
           <div className="border-t border-white/30 pt-20 md:pt-[92px]">
@@ -849,7 +915,7 @@ const AProposPage: FC = () => {
         </div>
       </section>
 
-      {/* 6. THE MAKING : MAKE IN INDIA */}
+      {/* 7. THE MAKING : MAKE IN INDIA */}
       <section className="w-full pb-20 md:pb-[92px]">
         <div className={CONTAINER}>
           <div className="border-t border-white/30 pt-20 md:pt-[92px]">
@@ -943,72 +1009,6 @@ const AProposPage: FC = () => {
                 <br />
                 It is <span className="text-white">structure</span>.”
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
-      <section className="w-full pb-20 md:pb-[92px]">
-        <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[82px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
-              <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
-                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
-                  The Ethos
-                </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
-                  What We Hold to Be True.
-                </h2>
-              </div>
-
-              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
-                <p className="text-white font-bold">
-                  Jean-Paul Sartre wrote that “existence precedes essence.”
-                </p>
-                <p>
-                  We find an institutional truth in that thought: an enterprise is not defined by what it
-                  claims to be, but by what it chooses to become through its actions. It has meaning only when
-                  the value it creates exceeds the resources it consumes and the consequences it leaves
-                  behind.
-                </p>
-                <p>
-                  For WAE, sustainability therefore cannot be a declared identity preceding behaviour. Our
-                  essence must be earned through what we engineer, the materials we choose, the resources we
-                  conserve, the waste we eliminate, the people we advance and the consequences we leave
-                  behind.
-                </p>
-                <p className="text-white font-bold pt-2">
-                  Our purpose is consequently simple, but deliberately demanding:
-                </p>
-                <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
-              </div>
-
-              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-10">
-                <div className="space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
-                  <p>
-                    Not sustainability as positioning.
-                    <br />
-                    Not sustainability as compliance.
-                    <br />
-                    But sustainability as a continuous act of becoming—where science, engineering and
-                    responsible enterprise progressively reduce the distance between what we believe and what
-                    we actually do.
-                  </p>
-                  <p className="text-white font-bold">
-                    We exist. We choose. We engineer. And through those choices, we become WAE.
-                  </p>
-                </div>
-
-                <div className="w-full aspect-[445/334] overflow-hidden">
-                  <img
-                    src={images["a-propos/ethos-visual.png"]}
-                    alt="Architectural perspective symbolizing purpose and movement"
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
