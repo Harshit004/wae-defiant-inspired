@@ -72,6 +72,7 @@ const EXECUTIVE_LEADERSHIP: TeamMember[] = [
     name: "Alka Mehta",
     role: "Executive Director - Finance & Operations",
     image: images["a-propos/team-alka-mehta.png"],
+    linkedin: "https://www.linkedin.com/in/alka-mehta-8419a02a/",
   },
   {
     name: "Nayna Swati Dewesar",
@@ -105,6 +106,7 @@ const DIRECTORS: TeamMember[] = [
     name: "Saumya Saran",
     role: "Director - Business Partnership",
     image: images["a-propos/team-saumya-saran.png"],
+    linkedin: "https://www.linkedin.com/in/saumyasaran/",
     precrop: true,
   },
   {
@@ -118,6 +120,7 @@ const DIRECTORS: TeamMember[] = [
     name: "Vinita Malik",
     role: "Director - Strategy & Operations",
     image: images["a-propos/team-vinita-malik.png"],
+    linkedin: "https://www.linkedin.com/in/vinita-malik-a2590381/",
     precrop: true,
   },
 ]
@@ -127,38 +130,45 @@ const AVPS: TeamMember[] = [
     name: "Narender Kumar",
     role: "AVP - Production",
     image: images["a-propos/team-narender-kumar.png"],
+    linkedin: "https://www.linkedin.com/in/narender-kumar-0445b1163/",
     precrop: true,
   },
   {
     name: "Shivika Singh",
     role: "AVP - Marketing",
     image: images["a-propos/team-shivika-singh.png"],
+    linkedin: "https://www.linkedin.com/in/shivika-singh/",
     precrop: true,
   },
   {
     name: "Shivani Sharma",
     role: "AVP - Operations",
     image: images["a-propos/team-shivani-sharma.png"],
+    linkedin: "https://www.linkedin.com/in/shivani-sharma-17b944141/",
   },
   {
     name: "Mamta Gautam",
     role: "AVP - Sales",
     image: images["a-propos/team-mamta-gautam.png"],
+    linkedin: "https://www.linkedin.com/in/mamtagautam/",
   },
   {
     name: "Susheta Nailwal",
     role: "AVP - Sales",
     image: images["a-propos/team-susheta-nailwal.png"],
+    linkedin: "https://www.linkedin.com/in/susheta-nailwal-6b9a6517/",
   },
   {
     name: "Akash Jain",
     role: "AVP - Sales",
     image: images["a-propos/team-akash-jain.png"],
+    linkedin: "https://www.linkedin.com/in/akash-jain-379061b/",
   },
   {
     name: "Ritendra Sharma",
     role: "AVP - Sales",
     image: images["a-propos/team-ritendra-sharma.png"],
+    linkedin: "https://www.linkedin.com/in/ritendrasharma/",
   },
   {
     name: "Biswajit Sen Chowdhury",
