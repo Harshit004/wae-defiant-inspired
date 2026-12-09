@@ -6976,5 +6976,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Gard",
     "type": "contact-us",
     "createdAt": "2026-12-09T01:51:19.218Z"
+  },
+  "401eda2e-0e0e-4217-8114-e2a2d8a14ed3": {
+    "id": "401eda2e-0e0e-4217-8114-e2a2d8a14ed3",
+    "fullName": "Lakshmi",
+    "companyName": "College",
+    "email": "lakshmi1012008@gmail.com",
+    "phone": "9795977296",
+    "city": "Jaunpur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIsKC9rdnFmAMVxs2EAB1VMzSGEAEYASAAEgJjY_D_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-09T06:33:00.118Z"
   }
 };
