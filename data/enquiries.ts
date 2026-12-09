@@ -7108,5 +7108,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "aaa",
     "type": "aaaaaaa",
     "createdAt": "2026-12-09T08:18:12.274Z"
+  },
+  "72ddf7fc-859d-4f93-a823-857263dfd5cd": {
+    "id": "72ddf7fc-859d-4f93-a823-857263dfd5cd",
+    "fullName": "aaaaaaa",
+    "companyName": "aaaaaa",
+    "email": "fdfdf@ddsd.com",
+    "phone": "1111111111",
+    "city": "aaaa",
+    "pageLink": "aaaaa",
+    "message": "aaa",
+    "type": "aaaaaaa",
+    "createdAt": "2026-12-09T08:18:14.842Z"
   }
 };
