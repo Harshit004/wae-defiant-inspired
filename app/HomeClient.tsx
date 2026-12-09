@@ -2434,13 +2434,20 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             background: "linear-gradient(0deg, rgba(15, 15, 15, 1) 1%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 100%)",
           }}
         >
-          <div className="pointer-events-auto">
+          <div className="pointer-events-auto relative z-10">
             <Link href="/news-and-updates" className="contents">
-              <HoverButton theme="transparent-white">
+              <HoverButton theme="transparent-white" mobileCompact>
                 {() => <span>Explore more</span>}
               </HoverButton>
             </Link>
           </div>
+          {/* Gradient veil overlaying the button as well */}
+          <div
+            className="absolute inset-0 z-20 pointer-events-none"
+            style={{
+              background: "linear-gradient(0deg, rgba(15, 15, 15, 0.65) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0) 100%)",
+            }}
+          />
         </div>
       </section>
 
