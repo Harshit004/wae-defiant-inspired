@@ -6977,15 +6977,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "type": "contact-us",
     "createdAt": "2026-12-09T01:51:19.218Z"
   },
-  "401eda2e-0e0e-4217-8114-e2a2d8a14ed3": {
-    "id": "401eda2e-0e0e-4217-8114-e2a2d8a14ed3",
+  "1ca691a3-5a4d-4f61-ad7e-ea1e246e5460": {
+    "id": "1ca691a3-5a4d-4f61-ad7e-ea1e246e5460",
     "fullName": "Lakshmi",
     "companyName": "College",
     "email": "lakshmi1012008@gmail.com",
     "phone": "9795977296",
     "city": "Jaunpur",
-    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIsKC9rdnFmAMVxs2EAB1VMzSGEAEYASAAEgJjY_D_BwE",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMItJ6up9rFmAMVGuVzAR3TqwQuEAEYASAAEgLd0_D_BwE",
+    "message": "Hi",
     "type": "contact-us",
-    "createdAt": "2026-12-09T06:33:00.118Z"
+    "createdAt": "2026-12-09T06:34:41.792Z"
   }
 };
