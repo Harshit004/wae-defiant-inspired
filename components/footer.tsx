@@ -209,23 +209,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mobile Social Icons & Scroll to Top */}
-        <div className="mt-12 flex md:hidden justify-between items-center w-full">
+        {/* Mobile Social Icons */}
+        <div className="mt-12 flex md:hidden items-center w-full">
           <div className="flex gap-4 items-center">
             {socialLinks}
           </div>
-
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Scroll to top"
-            className="w-[41px] h-[40px] rounded-full border border-white/30 bg-[#0F0F0F]/20 flex items-center justify-center text-white cursor-pointer"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 19V5" />
-              <path d="M5 12l7-7 7 7" />
-            </svg>
-          </button>
         </div>
 
         {/* Mobile divider */}

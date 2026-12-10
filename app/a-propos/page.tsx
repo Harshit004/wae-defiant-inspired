@@ -1049,9 +1049,8 @@ const AProposPage: FC = () => {
                 <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
                   The Collective
                 </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-10">
-                  Different minds.
-                  <br />
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,5.8vw,28px)] md:text-[40px] leading-[1.1] text-white mb-10 whitespace-nowrap md:whitespace-normal">
+                  Different minds. <br className="hidden md:inline" />
                   One purpose.
                 </h2>
                 <DarkActionButton href="/careers">Join Team</DarkActionButton>
