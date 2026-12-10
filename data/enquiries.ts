@@ -7192,5 +7192,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "aaa",
     "type": "aaaaaaa",
     "createdAt": "2026-12-10T05:47:01.800Z"
+  },
+  "50404f2e-517f-445b-8fbe-153d01bf8ea0": {
+    "id": "50404f2e-517f-445b-8fbe-153d01bf8ea0",
+    "fullName": "anurag",
+    "companyName": "Divyasree NSL Infrastructure Pvt Ltd",
+    "email": "ssmanager@divyasreensl.com",
+    "phone": "9550016666",
+    "city": "hyderabad",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Dear Sir/Madam,\n\nWe recently identified a WAE-make built-in RO unit and are interested in installing a similar system in our office. Specifically, we are looking for a unit with a sleek design, a built-in RO water purification system, and a 50-liter tank capacity.\n\nAs this is a high-priority requirement, please send a techno-commercial proposal at your earliest convenience to procurement@divyasreensl.com.\n\nOur details for the proposal are as follows:\n\nCompany Name: M/s Divyasree NSL Infrastructure Pvt Ltd\nGST No: 36AACCD3662N2ZC\n\nShipping and Billing Address:\nOffice of Head Operations\nM/s Divyasree NSL Infrastructure Pvt Ltd\nBlock 5 Vega, 2nd Floor\nSurvey No 66/1, Raidurgam, Serilingampalli Mandal\nK.V. Ranga Reddy District, Cyberabad, Hyderabad - 500032\n\nRegards,\n\nAnurag",
+    "type": "contact-us",
+    "createdAt": "2026-12-10T06:29:52.523Z"
   }
 };
