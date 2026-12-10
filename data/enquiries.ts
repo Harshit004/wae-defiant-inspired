@@ -7215,5 +7215,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?gad_source=1&gad_campaignid=24248958914&gbraid=0AAAAABUiSLwma7eK_7EIaYAlAUqtNPCOB&gclid=CjwKCAiAleTYBhA6EiwA9YSDKZRvqra_arQteIwQ-qqUDvsbUBV30Pu5iA6DSA18-bA0eCjNex8lNBoCv4cQAvD_BwE",
     "type": "product",
     "createdAt": "2026-12-10T07:54:35.982Z"
+  },
+  "a2012ec5-a1f7-43e1-8fd0-93474d0f46ef": {
+    "id": "a2012ec5-a1f7-43e1-8fd0-93474d0f46ef",
+    "fullName": "Girraj Prasad",
+    "companyName": "Girraj Prasad",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Alwar",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Gard",
+    "type": "contact-us",
+    "createdAt": "2026-12-10T23:28:28.257Z"
   }
 };
