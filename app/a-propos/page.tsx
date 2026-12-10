@@ -242,7 +242,7 @@ const SixHandsMark: FC = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
-    className="w-[68px] h-[72px] md:w-[125px] md:h-[133px]"
+    className="w-[68px] h-[72px] md:w-[125px] md:h-[133px] opacity-75"
   >
     <path
       d="M74.6993 8.45328L112.495 30.7682L112.514 22.3198L74.7138 0L36.8219 22.1531L36.793 36.5296L43.9049 40.7366L81.8692 18.5394L74.6849 14.298L52.2578 27.4094L52.2722 21.5647L74.6993 8.45328Z"
@@ -367,11 +367,11 @@ const TeamCollectiveCarousel: FC = () => {
 
   return (
     <div>
-      <div className={CONTAINER}>
+      <div className="w-full overflow-x-auto hide-scrollbar pl-6 sm:pl-8 md:pl-[7.5vw]" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
         <div
           role="tablist"
           aria-label="Leadership categories"
-          className="flex flex-wrap items-center gap-8 sm:gap-12 md:gap-[58px]"
+          className="flex flex-nowrap items-center gap-8 sm:gap-12 md:gap-[58px] w-max"
         >
           {TEAM_TABS.map((tab) => {
             const isActive = tab.id === activeTab
@@ -384,7 +384,7 @@ const TeamCollectiveCarousel: FC = () => {
                 aria-selected={isActive}
                 aria-controls="team-tabpanel"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative pb-[19px] font-['Inter_Tight',sans-serif] font-normal text-[18px] sm:text-[20px] md:text-[24px] leading-[1.1] transition-colors duration-200 cursor-pointer ${
+                className={`relative pb-[19px] whitespace-nowrap shrink-0 last:mr-6 sm:last:mr-8 md:last:mr-[7.5vw] font-['Inter_Tight',sans-serif] font-normal text-[18px] sm:text-[20px] md:text-[24px] leading-[1.1] transition-colors duration-200 cursor-pointer ${
                   isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
                 }`}
               >
@@ -554,7 +554,7 @@ const AProposPage: FC = () => {
               <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[22px] sm:text-[26px] md:text-[40px] leading-[1.1] text-white">
                 Prologue : The Logic of Six.
               </h2>
-              <div className="mt-14 lg:mt-24">
+              <div className="mt-[150px] lg:mt-24">
                 <SixHandsMark />
               </div>
             </div>
@@ -567,9 +567,9 @@ const AProposPage: FC = () => {
                 <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                   <p>
                     Wholesome in form. Freedom in motion. Balance by Design. It needs nothing outside itself
-                    to be complete. <span className="text-white font-medium">Pythagoras</span> read in it the
+                    to be complete. <span className="text-white font-bold">Pythagoras</span> read in it the
                     harmony of parts with the whole, and{" "}
-                    <span className="text-white font-medium">Saint Augustine</span> wrote that creation was
+                    <span className="text-white font-bold">Saint Augustine</span> wrote that creation was
                     completed in six days because six signifies perfection.
                   </p>
                   <p>
@@ -592,13 +592,13 @@ const AProposPage: FC = () => {
                     converging declare that sustainability is not a department or a disclosure. It is a
                     collective act of custodianship shared by everyone.
                   </p>
-                  <p className="text-white font-semibold pt-2">The mark carries three readings:</p>
+                  <p className="text-white font-bold pt-2">The mark carries three readings:</p>
                   <div className="flex items-start gap-2">
                     <span className="text-white shrink-0" aria-hidden="true">
                       •
                     </span>
                     <p>
-                      <span className="text-white font-medium">Unity in plurality - </span>
+                      <span className="text-white font-bold">Unity in plurality - </span>
                       Each hand is distinct, yet none completes the form alone. This is systems thinking made
                       visible: value emerges from interdependence, not isolation.
                     </p>
@@ -608,7 +608,7 @@ const AProposPage: FC = () => {
                       •
                     </span>
                     <p>
-                      <span className="text-white font-medium">Reciprocity - </span>
+                      <span className="text-white font-bold">Reciprocity - </span>
                       Hands reaching toward one another both give and receive. The mark expresses a regenerative,
                       not extractive, relationship with people and planet.
                     </p>
@@ -618,7 +618,7 @@ const AProposPage: FC = () => {
                       •
                     </span>
                     <p>
-                      <span className="text-white font-medium">Continuity - </span>
+                      <span className="text-white font-bold">Continuity - </span>
                       The circle has no beginning and no end. It echoes the circular economy and the
                       intergenerational promise of the{" "}
                       <span className="text-white">
@@ -952,9 +952,10 @@ const AProposPage: FC = () => {
                 <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
                   Make in India
                   <br />
-                  Measured against
-                  <br />
-                  the world.
+                  <span className="block whitespace-nowrap text-[clamp(19px,6.2vw,40px)] lg:inline lg:whitespace-normal lg:text-[40px]">
+                    Measured against <br className="hidden lg:inline" />
+                    the world.
+                  </span>
                 </h2>
                 <div className="w-[210px] md:w-[242px] aspect-[242/121]">
                   <img
