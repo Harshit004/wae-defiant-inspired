@@ -242,6 +242,7 @@ const SixHandsMark: FC = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
+    className="w-[68px] h-[72px] md:w-[125px] md:h-[133px]"
   >
     <path
       d="M74.6993 8.45328L112.495 30.7682L112.514 22.3198L74.7138 0L36.8219 22.1531L36.793 36.5296L43.9049 40.7366L81.8692 18.5394L74.6849 14.298L52.2578 27.4094L52.2722 21.5647L74.6993 8.45328Z"
@@ -486,19 +487,47 @@ const CroppedStreamVideo: FC<{
   </div>
 )
 
+const PillarGrid: FC<{
+  pillars: { number: string; title: string; description: string }[]
+  className?: string
+}> = ({ pillars, className = "" }) => (
+  <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 ${className}`}>
+    {pillars.map((pillar) => {
+      const cleanTitle = pillar.title.replace(/\s*-\s*$/, "")
+      return (
+        <div
+          key={pillar.number}
+          className="border-l border-white/30 pl-4 md:pl-12 md:pr-10 flex flex-row items-start gap-4 md:flex-col md:gap-0"
+        >
+          <span className="font-['Inter_Tight',sans-serif] font-medium text-[26px] md:text-[40px] leading-none text-white shrink-0 w-9 md:w-auto md:mb-14">
+            {pillar.number}
+          </span>
+          <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] min-w-0">
+            <span className="block md:inline text-white font-medium text-[15px] md:text-[14px] leading-[1.2] md:leading-[1.35] mb-2 md:mb-0">
+              {cleanTitle}
+              <span className="hidden md:inline"> -</span>
+            </span>{" "}
+            {pillar.description}
+          </p>
+        </div>
+      )
+    })}
+  </div>
+)
+
 const AProposPage: FC = () => {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-hidden">
       <Header transparentBg />
 
       {/* 1. HERO / THE IDENTITY */}
-      <section className="w-full pt-[128px] md:pt-[223px] pb-16 md:pb-[130px]">
+      <section className="w-full pt-[108px] md:pt-[223px] pb-14 md:pb-[130px]">
         <div className={CONTAINER}>
-          <p className="font-['Inter_Tight',sans-serif] font-medium text-[14px] md:text-[16px] text-[#AEAEAE99] mb-6 md:mb-9">
+          <p className="font-['Inter_Tight',sans-serif] font-medium text-[12px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-9">
             The Identity
           </p>
           <h1
-            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-[68px]"
+            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-6 md:mb-[68px]"
             style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
           >
             Six Hands, One Horizon : The WAE
@@ -508,34 +537,34 @@ const AProposPage: FC = () => {
             src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
             title="Six Hands, One Horizon — WAE Brand Narrative"
             paddingTop="100%"
-            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[1224/505] bg-[#141414]"
+            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
           />
         </div>
       </section>
 
       {/* 2. PROLOGUE : THE GEOMETRY OF SUSTAINABILITY */}
-      <section className="w-full pb-20 md:pb-[102px]">
+      <section className="w-full pb-14 md:pb-[102px]">
         <div className={CONTAINER}>
-          <p className="font-['Manrope',sans-serif] font-normal text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+          <p className="hidden md:block font-['Manrope',sans-serif] font-normal text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
             The Geometry of Sustainability
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
             <div className="lg:col-span-6 lg:pr-12 lg:border-r lg:border-white/30 flex flex-col justify-between">
-              <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+              <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[22px] sm:text-[26px] md:text-[40px] leading-[1.1] text-white">
                 Prologue : The Logic of Six.
               </h2>
-              <div className="mt-12 lg:mt-24">
+              <div className="mt-14 lg:mt-24">
                 <SixHandsMark />
               </div>
             </div>
 
             <div className="lg:col-span-6 lg:pl-12 flex flex-col">
-              <div className="pb-12 md:pb-[58px] border-b border-white/30">
-                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-6">
+              <div className="pb-8 md:pb-[58px] border-b border-white/30">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-4 md:mb-6">
                   Six. The perfect number
                 </h3>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                   <p>
                     Wholesome in form. Freedom in motion. Balance by Design. It needs nothing outside itself
                     to be complete. <span className="text-white font-medium">Pythagoras</span> read in it the
@@ -550,11 +579,11 @@ const AProposPage: FC = () => {
                 </div>
               </div>
 
-              <div className="pt-12 md:pt-[58px]">
-                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-6">
+              <div className="pt-8 md:pt-[58px]">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-4 md:mb-6">
                   The Mark: Six Hands, One Covenant
                 </h3>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                   <p>
                     The new WAE logo joins six hands in a single form: six commitments, one indivisible purpose.
                   </p>
@@ -564,25 +593,40 @@ const AProposPage: FC = () => {
                     collective act of custodianship shared by everyone.
                   </p>
                   <p className="text-white font-semibold pt-2">The mark carries three readings:</p>
-                  <p>
-                    <span className="text-white">• Unity in plurality - </span>
-                    Each hand is distinct, yet none completes the form alone. This is systems thinking made
-                    visible: value emerges from interdependence, not isolation.
-                  </p>
-                  <p>
-                    <span className="text-white">• Reciprocity - </span>
-                    Hands reaching toward one another both give and receive. The mark expresses a regenerative,
-                    not extractive, relationship with people and planet.
-                  </p>
-                  <p>
-                    <span className="text-white">• Continuity - </span>
-                    The circle has no beginning and no end. It echoes the circular economy and the
-                    intergenerational promise of the{" "}
-                    <span className="text-white">
-                      Brundtland Report: meeting today&apos;s needs without compromising the ability of future
-                      generations to meet theirs.
+                  <div className="flex items-start gap-2">
+                    <span className="text-white shrink-0" aria-hidden="true">
+                      •
                     </span>
-                  </p>
+                    <p>
+                      <span className="text-white font-medium">Unity in plurality - </span>
+                      Each hand is distinct, yet none completes the form alone. This is systems thinking made
+                      visible: value emerges from interdependence, not isolation.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-white shrink-0" aria-hidden="true">
+                      •
+                    </span>
+                    <p>
+                      <span className="text-white font-medium">Reciprocity - </span>
+                      Hands reaching toward one another both give and receive. The mark expresses a regenerative,
+                      not extractive, relationship with people and planet.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-white shrink-0" aria-hidden="true">
+                      •
+                    </span>
+                    <p>
+                      <span className="text-white font-medium">Continuity - </span>
+                      The circle has no beginning and no end. It echoes the circular economy and the
+                      intergenerational promise of the{" "}
+                      <span className="text-white">
+                        Brundtland Report: meeting today&apos;s needs without compromising the ability of future
+                        generations to meet theirs.
+                      </span>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -598,18 +642,18 @@ const AProposPage: FC = () => {
         }}
       >
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
-        <section className="w-full pb-20 md:pb-[102px]">
+        <section className="w-full pb-14 md:pb-[102px]">
           <div className={CONTAINER}>
-            <div className="border-t border-white/30 pt-20 md:pt-[92px]">
-              <p className="font-['Manrope',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+            <div className="md:border-t md:border-white/30 pt-14 md:pt-[92px]">
+              <p className="font-['Manrope',sans-serif] text-[13px] md:text-[16px] leading-[1.1] text-white mb-4 md:mb-5">
                 The Pillars
               </p>
 
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-14 md:mb-[115px]">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white max-w-[820px]">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-6 mb-10 md:mb-[115px]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white max-w-[820px]">
                   The Foundation : Three Pillars Retained
                 </h2>
-                <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
                   WAE keeps its three original pillars because they remain the load-bearing structure of
                   sustainability, codified in John Elkington&apos;s{" "}
                   <span className="text-white font-medium">
@@ -618,69 +662,41 @@ const AProposPage: FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 mb-24 md:mb-[126px]">
-                {RETAINED_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.number}
-                    className="border-l border-white/30 pl-6 md:pl-12 md:pr-10 flex flex-col"
-                  >
-                    <span className="font-['Inter_Tight',sans-serif] font-medium text-[32px] md:text-[40px] leading-none text-white mb-10 md:mb-14">
-                      {pillar.number}
-                    </span>
-                    <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
-                      <span className="text-white font-medium">{pillar.title}</span> {pillar.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <PillarGrid pillars={RETAINED_PILLARS} className="mb-14 md:mb-[126px]" />
 
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-14 md:mb-[125px]">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white max-w-[650px]">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-6 mb-10 md:mb-[125px]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white max-w-[650px]">
                   The Evolution : Three Pillars Added
                 </h2>
-                <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
                   The first three pillars define what sustainability must achieve; the three new pillars
                   define how it is secured, sustained and given meaning. WAE adds them to create the hexagon.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">
-                {ADDED_PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.number}
-                    className="border-l border-white/30 pl-6 md:pl-12 md:pr-10 flex flex-col"
-                  >
-                    <span className="font-['Inter_Tight',sans-serif] font-medium text-[32px] md:text-[40px] leading-none text-white mb-10 md:mb-14">
-                      {pillar.number}
-                    </span>
-                    <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
-                      <span className="text-white font-medium">{pillar.title}</span> {pillar.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <PillarGrid pillars={ADDED_PILLARS} />
             </div>
           </div>
         </section>
 
         {/* 3C: POLICY LIBRARY / THE HEXAGONAL COVENANT */}
-        <section className="w-full pb-20 md:pb-[96px]">
+        <section className="w-full pb-14 md:pb-[96px]">
           <div className={CONTAINER}>
-            <div className="border-t border-white/30 pt-20 md:pt-[94px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="border-t border-white/30 pt-14 md:pt-[94px]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <div className="lg:col-span-5">
-                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[14px] md:text-[16px] text-[#AEAEAE99] mb-4">
+                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[13px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-4">
                     Policy Library
                   </p>
-                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-8">
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-5 md:mb-8">
                     The Hexagonal Covenant
                   </h2>
-                  <p className="font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[432px] mb-12 md:mb-28">
+                  <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[432px] mb-5 md:mb-28">
                     The six pillars are not a list but a system: each is load-bearing, and removing any one
                     collapses the structure.
                   </p>
 
-                  <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[385px]">
+                  <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[385px]">
                     <p>
                       <span className="text-white font-bold">The WAE hexagon -</span> six pillars around one
                       purpose
@@ -703,7 +719,7 @@ const AProposPage: FC = () => {
 
                 <div className="lg:col-span-7 flex flex-col items-center">
                   <div className="relative w-full max-w-[700px] md:pt-10 md:pb-16 md:px-24 flex items-center justify-center">
-                    <div className="w-full max-w-[384px] aspect-[384/425]">
+                    <div className="w-full max-w-[300px] sm:max-w-[340px] md:max-w-[384px] aspect-[384/425]">
                       <img
                         src={images["a-propos/hexagonal-covenant.png"]}
                         alt="The WAE Hexagonal Covenant"
@@ -729,16 +745,14 @@ const AProposPage: FC = () => {
                   </div>
 
                   {/* Mobile legend */}
-                  <div className="grid grid-cols-2 gap-4 w-full mt-8 md:hidden">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 w-full mt-6 md:hidden text-center">
                     {HEXAGON_VERTICES.map((vertex) => (
-                      <div key={vertex.label} className="border-l border-white/30 pl-3">
-                        <p className="font-['Inter_Tight',sans-serif] text-[13px] text-white leading-[1.2]">
-                          {vertex.label}
-                        </p>
-                        <p className="font-['Inter_Tight',sans-serif] text-[11px] text-[#AEAEAE] mt-1">
-                          {vertex.sub}
-                        </p>
-                      </div>
+                      <p
+                        key={vertex.label}
+                        className="font-['Inter_Tight',sans-serif] text-[12px] text-white/90 leading-[1.3]"
+                      >
+                        {vertex.label}
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -749,20 +763,20 @@ const AProposPage: FC = () => {
       </div>
 
       {/* 4. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
-      <section className="w-full pb-20 md:pb-[92px]">
+      <section className="w-full pb-14 md:pb-[92px]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[82px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
+          <div className="border-t border-white/30 pt-14 md:pt-[82px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
               <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
-                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[16px] leading-[1.1] text-white mb-4 md:mb-5">
                   The Ethos
                 </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white">
                   What We Hold to Be True.
                 </h2>
               </div>
 
-              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                 <p className="text-white font-bold">
                   Jean-Paul Sartre wrote that “existence precedes essence.”
                 </p>
@@ -784,8 +798,8 @@ const AProposPage: FC = () => {
                 <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
               </div>
 
-              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-10">
-                <div className="space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-8 md:gap-10">
+                <div className="space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                   <p>
                     Not sustainability as positioning.
                     <br />
@@ -815,15 +829,15 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 5. THE ACTIVIST ENTERPRISE */}
-      <section className="w-full pb-20 md:pb-[92px]">
+      <section className="w-full pb-14 md:pb-[92px]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+          <div className="border-t border-white/30 pt-14 md:pt-[92px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.2] text-white mb-8 md:mb-10">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.2] text-white mb-6 md:mb-10">
                   The Activist Enterprise
                 </h2>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE] max-w-[506px] mb-10">
+                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[506px] mb-8 md:mb-10">
                   <p>
                     In contemporary organisational discourse, the notion of corporate activism has evolved
                     beyond episodic advocacy or reputational positioning. It now represents a structured,
@@ -846,7 +860,7 @@ const AProposPage: FC = () => {
                 <DarkActionButton href="/activism">Know More</DarkActionButton>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="hidden md:block lg:col-span-7">
                 <CroppedStreamVideo
                   src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/98ef671785537edc2f15f7b46b18d6bc/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F98ef671785537edc2f15f7b46b18d6bc%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
                   title="Breaking ocean wave representing WAE corporate activism"
