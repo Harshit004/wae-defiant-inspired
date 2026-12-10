@@ -7204,5 +7204,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Dear Sir/Madam,\n\nWe recently identified a WAE-make built-in RO unit and are interested in installing a similar system in our office. Specifically, we are looking for a unit with a sleek design, a built-in RO water purification system, and a 50-liter tank capacity.\n\nAs this is a high-priority requirement, please send a techno-commercial proposal at your earliest convenience to procurement@divyasreensl.com.\n\nOur details for the proposal are as follows:\n\nCompany Name: M/s Divyasree NSL Infrastructure Pvt Ltd\nGST No: 36AACCD3662N2ZC\n\nShipping and Billing Address:\nOffice of Head Operations\nM/s Divyasree NSL Infrastructure Pvt Ltd\nBlock 5 Vega, 2nd Floor\nSurvey No 66/1, Raidurgam, Serilingampalli Mandal\nK.V. Ranga Reddy District, Cyberabad, Hyderabad - 500032\n\nRegards,\n\nAnurag",
     "type": "contact-us",
     "createdAt": "2026-12-10T06:29:52.523Z"
+  },
+  "caff3e34-9760-4d35-99d7-1067d31c3afe": {
+    "id": "caff3e34-9760-4d35-99d7-1067d31c3afe",
+    "fullName": "AJAY Kumar Singh",
+    "companyName": "Homi Bhabha Cancer Hospital and Research Centre",
+    "email": "tomechanical.hbchrcmzp@tmc.gov.in",
+    "phone": "8802994476",
+    "city": "Muzaffarpur Bihar 842004",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?gad_source=1&gad_campaignid=24248958914&gbraid=0AAAAABUiSLwma7eK_7EIaYAlAUqtNPCOB&gclid=CjwKCAiAleTYBhA6EiwA9YSDKZRvqra_arQteIwQ-qqUDvsbUBV30Pu5iA6DSA18-bA0eCjNex8lNBoCv4cQAvD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-10T07:54:35.982Z"
   }
 };
