@@ -2035,7 +2035,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             background: "linear-gradient(145deg, rgba(0, 54, 80, 1) 0%, rgba(7, 20, 27, 1) 38%, rgba(0, 0, 0, 1) 72%)",
           }}
         />
-        <div className="md:hidden absolute top-[176px] -left-[16px] w-[calc(100%+16px)] h-[505px] pointer-events-none select-none z-0 opacity-100 overflow-hidden">
+        <div className="md:hidden absolute top-[176px] -left-[16px] w-[calc(100%+16px)] h-[505px] pointer-events-none select-none z-0 opacity-70 overflow-hidden">
           <Image
             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
             alt=""
