@@ -1112,5 +1112,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-10",
     "time": "13:20:13",
     "pageLink": "/join-wae"
+  },
+  {
+    "id": "bb0e467c-1b49-4f03-9c50-8b3c1e96fef2",
+    "email": "vaskelaklesh744@gmail.com",
+    "date": "2026-12-10",
+    "time": "13:56:12",
+    "pageLink": "/contact-us"
   }
 ];
