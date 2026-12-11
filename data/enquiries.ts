@@ -7308,5 +7308,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Yes",
     "type": "contact-us",
     "createdAt": "2026-12-11T10:31:22.194Z"
+  },
+  "e945d20f-8750-4447-828b-d5983fbc0dde": {
+    "id": "e945d20f-8750-4447-828b-d5983fbc0dde",
+    "fullName": "MANGESH RAUT",
+    "companyName": "Shivkrupa",
+    "email": "ssmangeshraut@gmail.com",
+    "phone": "9922568556",
+    "city": "Nandura",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/primus?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLxyGkqq604BhpG-J0EOJIE9J&gclid=CjwKCAiA2-7YBhAJEiwAsJQcKVYLmqYvZOw2IhJEeisI_iagaTcZ3_n60ytfE5duO6YCP1fc_DhiehoCWwAQAvD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-11T16:54:38.068Z"
   }
 };
