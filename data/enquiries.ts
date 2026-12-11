@@ -7239,5 +7239,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Want to connect with the sales team \n\nNeed water cooler",
     "type": "contact-us",
     "createdAt": "2026-12-11T03:55:52.107Z"
+  },
+  "29a96d9a-d8ec-4702-b84c-0acd78513f9d": {
+    "id": "29a96d9a-d8ec-4702-b84c-0acd78513f9d",
+    "fullName": "TARA CHANDRA PANDEY",
+    "companyName": "K1 FACILITY PVT LTD",
+    "email": "tarachandra.pandey@k1fm.in",
+    "phone": "9818688756",
+    "city": "NOIDA",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "We are looking to procure 1 unit of the WAE VAR 50 HAC Drinking Water Station (Hot, Cold & Ambient touchless dispensing with 50 LPH RO + UV purification) for immediate installation at our facility in Noida",
+    "type": "contact-us",
+    "createdAt": "2026-12-11T05:17:16.385Z"
   }
 };
