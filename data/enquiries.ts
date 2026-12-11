@@ -7227,5 +7227,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Gard",
     "type": "contact-us",
     "createdAt": "2026-12-10T23:28:28.257Z"
+  },
+  "a12c52f8-7f39-4683-804f-ffe7e0bff487": {
+    "id": "a12c52f8-7f39-4683-804f-ffe7e0bff487",
+    "fullName": "SaiyAm",
+    "companyName": "All corporate solutions",
+    "email": "jainradio@gmail.com",
+    "phone": "9818285818",
+    "city": "De lhi",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Want to connect with the sales team \n\nNeed water cooler",
+    "type": "contact-us",
+    "createdAt": "2026-12-11T03:55:52.107Z"
   }
 };
