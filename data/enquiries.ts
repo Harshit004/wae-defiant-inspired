@@ -7285,5 +7285,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01",
     "type": "product",
     "createdAt": "2026-12-11T09:46:34.301Z"
+  },
+  "ceff7c76-1920-435b-aebb-834e2c1bbe5b": {
+    "id": "ceff7c76-1920-435b-aebb-834e2c1bbe5b",
+    "fullName": "Shubham",
+    "companyName": "Panchshil Realty",
+    "email": "shubham.shinde@panchshil.com",
+    "phone": "8956554025",
+    "city": "Whitefield Bengaluru",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLy2p8ncASJw1kVj3t3Z4xXXH&gclid=CjwKCAiA2-7YBhAJEiwAsJQcKWqBOdhoBXNTm-aiZYf2fwmlZTklZx5XRFgILSBNZKnYjTJDaNVW8RoCR54QAvD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-11T10:23:42.655Z"
   }
 };
