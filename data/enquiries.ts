@@ -7263,5 +7263,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Hi,\n\nRequirement : bottle filler and bubbler Water type: normal water and cool water \"Drinking Water Fountains: Supply, installation, testing and commissioning of wall hanging Single level drinking water cooler & fountain with One Bottle Filling Station, having rated capacity of 8.0 GPH suitable to deliver cold water , shall include 100 micron strainer, 3 stage filtration system, single flexible bubbler guard, antimicrobial copper push pads, and operation between 20-120 PSI, continuous chilling system suitable to R-134(a) refrigerant, adjustable thermostat control suitable for 220 - 230 V / 50-60 Hz, AC supply. Stainless Steel Brushed Finish Basin shall be designed to eliminate splashing and standing water. Water saver SS bubbler reduce waste water by 50%, with UV system of 50 LPH with G.I. Skid for mounting the UV lamp, and complete instrumentation. Cabinet finish shall be brushed stainless steel. The scope includes all necessary hardware like stop valve, trap, pipe connector to waste line and supply line.\"  is our requirement at CEPT University so please share contact details at the earliest",
     "type": "contact-us",
     "createdAt": "2026-12-11T05:52:02.167Z"
+  },
+  "85ea3566-7da8-4e2d-bd02-bdcafccceb2b": {
+    "id": "85ea3566-7da8-4e2d-bd02-bdcafccceb2b",
+    "fullName": "Chanakya Kandukuri",
+    "companyName": "SmartCheck",
+    "email": "chanakya.kandukuri@gmail.com",
+    "phone": "9885404808",
+    "city": "PUPPALGUDA/MANIKONDA/HYDERABAD",
+    "pageLink": "/sustainability",
+    "type": "general",
+    "createdAt": "2026-12-11T07:18:49.062Z"
   }
 };
