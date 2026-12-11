@@ -7251,5 +7251,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We are looking to procure 1 unit of the WAE VAR 50 HAC Drinking Water Station (Hot, Cold & Ambient touchless dispensing with 50 LPH RO + UV purification) for immediate installation at our facility in Noida",
     "type": "contact-us",
     "createdAt": "2026-12-11T05:17:16.385Z"
+  },
+  "9ed333a2-b746-4432-8199-a8b5c3a5b861": {
+    "id": "9ed333a2-b746-4432-8199-a8b5c3a5b861",
+    "fullName": "Kushal Gajjar",
+    "companyName": "CEPT University",
+    "email": "kushal.gajjar@cept.ac.in",
+    "phone": "9558809083",
+    "city": "ahmedabad",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Hi,\n\nRequirement : bottle filler and bubbler Water type: normal water and cool water \"Drinking Water Fountains: Supply, installation, testing and commissioning of wall hanging Single level drinking water cooler & fountain with One Bottle Filling Station, having rated capacity of 8.0 GPH suitable to deliver cold water , shall include 100 micron strainer, 3 stage filtration system, single flexible bubbler guard, antimicrobial copper push pads, and operation between 20-120 PSI, continuous chilling system suitable to R-134(a) refrigerant, adjustable thermostat control suitable for 220 - 230 V / 50-60 Hz, AC supply. Stainless Steel Brushed Finish Basin shall be designed to eliminate splashing and standing water. Water saver SS bubbler reduce waste water by 50%, with UV system of 50 LPH with G.I. Skid for mounting the UV lamp, and complete instrumentation. Cabinet finish shall be brushed stainless steel. The scope includes all necessary hardware like stop valve, trap, pipe connector to waste line and supply line.\"  is our requirement at CEPT University so please share contact details at the earliest",
+    "type": "contact-us",
+    "createdAt": "2026-12-11T05:52:02.167Z"
   }
 };
