@@ -7274,5 +7274,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "/sustainability",
     "type": "general",
     "createdAt": "2026-12-11T07:18:49.062Z"
+  },
+  "a3462d51-32ca-49d8-be99-33749709fcac": {
+    "id": "a3462d51-32ca-49d8-be99-33749709fcac",
+    "fullName": "Sumit Vithalani",
+    "companyName": "CEPT University",
+    "email": "sumit.vithalani@cept.ac.in",
+    "phone": "9510652323",
+    "city": "Ahmedabad - Gujarat",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01",
+    "type": "product",
+    "createdAt": "2026-12-11T09:46:34.301Z"
   }
 };
