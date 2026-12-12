@@ -1119,5 +1119,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-10",
     "time": "13:56:12",
     "pageLink": "/contact-us"
+  },
+  {
+    "id": "81e40c72-9187-4736-a120-9b8113c72206",
+    "email": "kanhakayshap5213@gmail.com",
+    "date": "2026-12-12",
+    "time": "21:27:18",
+    "pageLink": "/portfolio/zvr/nt01"
   }
 ];
