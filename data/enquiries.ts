@@ -7319,5 +7319,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/primus?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLxyGkqq604BhpG-J0EOJIE9J&gclid=CjwKCAiA2-7YBhAJEiwAsJQcKVYLmqYvZOw2IhJEeisI_iagaTcZ3_n60ytfE5duO6YCP1fc_DhiehoCWwAQAvD_BwE",
     "type": "product",
     "createdAt": "2026-12-11T16:54:38.068Z"
+  },
+  "abba12fe-5e5f-4371-a2c6-57ddc13e1923": {
+    "id": "abba12fe-5e5f-4371-a2c6-57ddc13e1923",
+    "fullName": "Neha",
+    "companyName": "Study",
+    "email": "aryaneha54682@gmail.com",
+    "phone": "7060328707",
+    "city": "Margun",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIiM3Xj-zMmAMV-mkqCR3m6A4fEAEYASAAEgKjjPD_BwE",
+    "message": "My life career and kiss fields me jana h",
+    "type": "contact-us",
+    "createdAt": "2026-12-12T02:44:39.031Z"
   }
 };
