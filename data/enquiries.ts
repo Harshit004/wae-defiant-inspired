@@ -7354,5 +7354,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We are into corporate gifting, Need customised premium quality filled in glass bottles for a client. Please call back.",
     "type": "contact-us",
     "createdAt": "2026-12-12T12:35:33.036Z"
+  },
+  "fcb72cdf-6207-4773-96e2-6da69cbbd573": {
+    "id": "fcb72cdf-6207-4773-96e2-6da69cbbd573",
+    "fullName": "Sharvan",
+    "companyName": "Zumoj food pvt ltd",
+    "email": "zumojfood@gmail.com",
+    "phone": "9910596636",
+    "city": "Noida",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sxO2a-Utvg8eD4_a1oeDlj39yD2ebEJN0N2Lwj1VmTOkTq9mHnVeRoC0ZQQAvD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-12T15:23:34.014Z"
   }
 };
