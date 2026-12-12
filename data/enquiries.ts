@@ -7331,5 +7331,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "My life career and kiss fields me jana h",
     "type": "contact-us",
     "createdAt": "2026-12-12T02:44:39.031Z"
+  },
+  "837fc186-ea21-4750-9a61-723e58eb96d3": {
+    "id": "837fc186-ea21-4750-9a61-723e58eb96d3",
+    "fullName": "Revathy",
+    "companyName": "Sarojini INteriors",
+    "email": "purchase1@sarojiniinteriors.com",
+    "phone": "9500080981",
+    "city": "CHENNAI",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
+    "type": "product",
+    "createdAt": "2026-12-12T06:13:34.046Z"
   }
 };
