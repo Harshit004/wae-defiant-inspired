@@ -7342,5 +7342,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
     "type": "product",
     "createdAt": "2026-12-12T06:13:34.046Z"
+  },
+  "bfbcc325-d4fc-49ed-9930-0bcb14567c7c": {
+    "id": "bfbcc325-d4fc-49ed-9930-0bcb14567c7c",
+    "fullName": "Munish Kumar",
+    "companyName": "RS ENTERPRISES",
+    "email": "munish@uniformplus.in",
+    "phone": "9654943456",
+    "city": "Gurugram",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "We are into corporate gifting, Need customised premium quality filled in glass bottles for a client. Please call back.",
+    "type": "contact-us",
+    "createdAt": "2026-12-12T12:35:33.036Z"
   }
 };
