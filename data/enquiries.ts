@@ -7365,5 +7365,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sxO2a-Utvg8eD4_a1oeDlj39yD2ebEJN0N2Lwj1VmTOkTq9mHnVeRoC0ZQQAvD_BwE",
     "type": "product",
     "createdAt": "2026-12-12T15:23:34.014Z"
+  },
+  "a78988f5-53b7-4dd7-b558-36fb00514f87": {
+    "id": "a78988f5-53b7-4dd7-b558-36fb00514f87",
+    "fullName": "Chandan",
+    "companyName": "Chandarpur ahirtoli",
+    "email": "marketing@waecorp.comp",
+    "phone": "8933825835",
+    "city": "Ramkola",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIq92BkNTPmAMV37jYBR1ZYzY7EAEYASAAEgLMfvD_BwE",
+    "message": "Uske WhatsApp ka Pura number aur Pura sms",
+    "type": "contact-us",
+    "createdAt": "2026-12-13T05:41:46.395Z"
   }
 };
