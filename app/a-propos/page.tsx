@@ -67,6 +67,79 @@ const HEXAGON_VERTICES = [
   { label: "Economic Resilience", sub: "Prosperity", position: "top-[24%] left-0 text-center" },
 ]
 
+interface CoreValueItem {
+  number: string
+  title: string
+  motto: string
+  description: string
+}
+
+const CORE_VALUES_ROW_1: CoreValueItem[] = [
+  {
+    number: "01",
+    title: "Purpose Before Convention",
+    motto: "Be sustainable, especially when it is inconvenient.",
+    description:
+      "Our purpose is the reference point for every decision. We question accepted practice when science, responsibility or long-term consequence points to a better way.",
+  },
+  {
+    number: "02",
+    title: "Science Before Markets",
+    motto: "Evidence leads. Markets follow.",
+    description:
+      "We investigate first, challenge assumptions and validate through evidence, rather than letting current demand define what is possible.",
+  },
+  {
+    number: "03",
+    title: "Circularity by Design",
+    motto: "Water circulates. Materials endure. Waste becomes a design problem.",
+    description:
+      "We favour recovery over discharge, reuse over consumption, metals over disposable plastics and durability over replacement.",
+  },
+]
+
+const CORE_VALUES_ROW_2: CoreValueItem[] = [
+  {
+    number: "04",
+    title: "People Create WAE",
+    motto: "Capability compounds. Dignity is non-negotiable.",
+    description:
+      "Our future rests on the knowledge, curiosity, skill and integrity of our people. We invest in their growth, encourage responsible dissent and believe high performance must go hand in hand with human dignity.",
+  },
+  {
+    number: "05",
+    title: "Integrity in Every System",
+    motto: "Quality is what survives scrutiny.",
+    description:
+      "Integrity must run through our engineering, manufacturing, data, relationships and promises. Through precision, transparency and digital accountability, we make performance measurable.",
+  },
+  {
+    number: "06",
+    title: "Contribution Before Reward",
+    motto: "Create consequence. Earn continuity.",
+    description:
+      "Profit is essential for resilience, independence and reinvestment, but it must follow from real value creation. We succeed when our work solves important problems and leaves systems measurably better than we found them.",
+  },
+]
+
+const MISSION_2030_POINTS = [
+  "Purify it where it is consumed.",
+  "Recover it before it is discharged.",
+  "Reuse it wherever technically possible.",
+  "Eliminate unnecessary transport of packaged water.",
+  "Reduce its carbon and material footprint.",
+  "Measure every possible litre through digital intelligence.",
+]
+
+const VALUE_CODE_LINES = [
+  "Purpose guides us.",
+  "Science challenges us.",
+  "Circularity disciplines us.",
+  "People strengthen us.",
+  "Integrity defines us.",
+  "Contribution sustains us.",
+]
+
 const EXECUTIVE_LEADERSHIP: TeamMember[] = [
   {
     name: "Alka Mehta",
@@ -515,6 +588,41 @@ const PillarGrid: FC<{
   </div>
 )
 
+const RightAlignedDivider: FC = () => (
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-x-[clamp(24px,4.5vw,84px)]">
+    <div className="md:col-start-2 md:col-span-2 border-t border-white/30" />
+  </div>
+)
+
+const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
+  items,
+  className = "",
+}) => (
+  <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 ${className}`}>
+    {items.map((item) => (
+      <div
+        key={item.number}
+        className="border-l border-white/30 pl-4 md:pl-[clamp(24px,3.3333vw,56px)] md:pr-[clamp(20px,2.7778vw,48px)] flex flex-row items-start gap-4 md:flex-col md:gap-0"
+      >
+        <span className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(26px,2.7778vw,52px)] leading-none text-white shrink-0 w-9 md:w-auto md:mb-[clamp(20px,2.5vw,44px)]">
+          {item.number}
+        </span>
+        <div className="min-w-0 font-['Inter_Tight',sans-serif]">
+          <h3 className="font-medium text-[clamp(15px,1.1111vw,22px)] leading-[1.25] text-white mb-[clamp(10px,1.1vw,18px)]">
+            {item.title}
+          </h3>
+          <p className="italic font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.35] text-[#AEAEAE] mb-[clamp(12px,1.25vw,20px)]">
+            {item.motto}
+          </p>
+          <p className="font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
+            {item.description}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+)
+
 const AProposPage: FC = () => {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-hidden">
@@ -823,6 +931,190 @@ const AProposPage: FC = () => {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4B. THE MANIFESTO : OUR GREEN IS BLUE. */}
+      <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
+        <div className={CONTAINER}>
+          <div className="pt-[clamp(24px,3.2vw,56px)]">
+            <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,1.1111vw,22px)] leading-[1.1] text-white mb-[clamp(12px,1.4vw,24px)]">
+              The Manifesto
+            </p>
+            <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white mb-[clamp(24px,3.3vw,54px)]">
+              Our Green Is Blue.
+            </h2>
+
+            <div className="w-full aspect-[1227/489] overflow-hidden bg-[#141414] mb-[clamp(28px,4.3vw,64px)]">
+              <img
+                src={images["a-propos/manifesto-banner.png"]}
+                alt="Aerial view of water treatment infrastructure alongside a forested river"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-[clamp(24px,4.5vw,84px)] font-['Inter_Tight',sans-serif] text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.38] text-[#AEAEAE]">
+              <div className="space-y-4">
+                <p>
+                  We believe an enterprise should stand for something larger than the market it serves.
+                </p>
+                <p>
+                  WAE exists because much of what the world accepts no longer makes sense. Water is
+                  extracted, transported, packaged and discarded as though it were infinite. Products are
+                  built to be replaced, not to last. Waste is managed only after it is created.
+                  Sustainability is too often communicated better than it is engineered.
+                </p>
+                <p>We choose to question that order.</p>
+                <p>
+                  Our purpose is simple to be sustainable in everything we do and in every ambition we
+                  pursue.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <p>
+                  For WAE, sustainability is not an ESG appendix.
+                  <br />
+                  It is an engineering constraint, an institutional ethic and an economic discipline.
+                </p>
+                <p>
+                  It begins with water and extends to materials and energy. Carbon, water and resource use
+                  must become measurable engineering variables, not abstract environmental goals.
+                </p>
+                <p>
+                  Markets validate relevance, but they should never limit our curiosity. We want WAE to
+                  stay entrepreneurial enough to explore what has no market yet, rigorous enough to
+                  separate evidence from fashion, and restless enough to move into the territory ahead.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <p>
+                  Our six hands carry that responsibility:{" "}
+                  <span className="text-white font-bold">
+                    People, Planet, Profit, Integrity, Identity and Ingenuity.
+                  </span>
+                  <br />
+                  They are six connected forces within one sustainable system.
+                </p>
+                <p className="text-white font-bold">Six is the first perfect number.</p>
+                <p>
+                  The world is not. That is why the work matters.
+                  <br />
+                  We will measure progress not only by what we sell, but by what we conserve, recover,
+                  eliminate and regenerate.
+                </p>
+                <p>
+                  Science before slogans. Engineering before claims. Evidence before applause. Purpose
+                  before profit.
+                  <br />
+                  <span className="text-white">This is WAE.</span>{" "}
+                  <span className="text-white font-bold">Our Green Is Blue.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4C. MISSION 2030 : MAKE LINEAR WATER OBSOLETE */}
+      <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
+        <div className={CONTAINER}>
+          <RightAlignedDivider />
+          <div className="pt-[clamp(44px,6.4vw,92px)] grid grid-cols-1 lg:grid-cols-3 gap-[clamp(28px,4.5vw,84px)] items-stretch font-['Inter_Tight',sans-serif]">
+            <div className="flex flex-col justify-start gap-[clamp(24px,5vw,73px)]">
+              <h2 className="font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white">
+                Mission 2030 :
+                <br />
+                Make Linear Water
+                <br />
+                Obsolete
+              </h2>
+              <p className="font-normal text-[clamp(16px,1.3889vw,28px)] leading-[1.35] text-white max-w-[360px]">
+                By 2030, wherever WAE intervenes, water should no longer be a linear resource.
+              </p>
+            </div>
+
+            <div className="w-full aspect-[383/479] overflow-hidden bg-[#141414]">
+              <img
+                src={images["a-propos/mission-2030-visual.png"]}
+                alt="Engineer overlooking circular water treatment reservoir at sunrise"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-8">
+              <ul className="list-disc pl-5 space-y-2.5 font-medium text-[clamp(15px,1.25vw,25px)] leading-[1.3] text-white">
+                {MISSION_2030_POINTS.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+
+              <p className="font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.38] text-[#AEAEAE]">
+                We aim to replace the take–treat–use–discard model with water systems that are local,
+                circular, low-carbon and digitally accountable. This means building products and
+                infrastructure that reduce freshwater dependency, help clients lower their Scope 3
+                emissions, eliminate avoidable plastic packaging, maximise recovery and move steadily
+                towards Carbon Neutral Water.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4D. CORE VALUES */}
+      <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
+        <div className={CONTAINER}>
+          <RightAlignedDivider />
+          <div className="pt-[clamp(44px,5.6vw,81px)] font-['Inter_Tight',sans-serif]">
+            <p className="font-normal text-[clamp(13px,1.1111vw,22px)] leading-[1.1] text-white mb-[clamp(14px,2vw,32px)]">
+              Core Values
+            </p>
+            <h2 className="font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white max-w-[989px] mb-[clamp(40px,8.5vw,132px)]">
+              WAE&apos;s values are the principles by which we engineer, decide, collaborate and grow.
+            </h2>
+
+            <CoreValuesGrid items={CORE_VALUES_ROW_1} className="mb-[clamp(40px,6vw,94px)]" />
+            <CoreValuesGrid items={CORE_VALUES_ROW_2} />
+          </div>
+        </div>
+      </section>
+
+      {/* 4E. THE VALUE CODE */}
+      <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
+        <div className={CONTAINER}>
+          <RightAlignedDivider />
+          <div className="pt-[clamp(44px,6vw,88px)] grid grid-cols-1 lg:grid-cols-3 gap-[clamp(28px,4.5vw,84px)] items-start font-['Inter_Tight',sans-serif]">
+            <div>
+              <h2 className="font-medium text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white">
+                The
+                <br />
+                Value Code
+              </h2>
+            </div>
+
+            <div>
+              <div className="space-y-1 font-bold text-[clamp(20px,2.0833vw,42px)] leading-[1.3] text-[#AEAEAE]">
+                {VALUE_CODE_LINES.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+              <p className="mt-[clamp(18px,2vw,32px)] italic font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.3] text-white">
+                Six values. One institutional character.
+              </p>
+            </div>
+
+            <div className="w-full aspect-[355/279] overflow-hidden bg-[#141414]">
+              <img
+                src={images["a-propos/value-code-visual.png"]}
+                alt="Circular water reservoir nestled among forested mountains at sunrise"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
