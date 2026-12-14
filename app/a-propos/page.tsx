@@ -380,7 +380,11 @@ const TeamPortraitCard: FC<{
   className?: string
 }> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false, className = "" }) => (
   <article data-team-card className={`group flex flex-col ${className}`}>
-    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-[clamp(14px,1.5vw,23px)]`}>
+    <div
+      className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative ${
+        compact ? "mb-[clamp(20px,2.2917vw,44px)]" : "mb-[clamp(14px,1.5vw,23px)]"
+      }`}
+    >
       <img
         src={member.image}
         alt={member.name}
@@ -391,15 +395,21 @@ const TeamPortraitCard: FC<{
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
         <h3
-          className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] ${
+          className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] tracking-normal ${
             compact
-              ? "text-[clamp(17px,1.3889vw,24px)]"
-              : "text-[clamp(20px,1.5278vw,26px)]"
+              ? "text-[clamp(18px,1.5278vw,28px)]"
+              : "text-[clamp(20px,1.6667vw,32px)]"
           }`}
         >
           {member.name}
         </h3>
-        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[clamp(11px,0.8333vw,14px)] text-white/80 leading-[1.2]">
+        <p
+          className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] tracking-normal ${
+            compact
+              ? "mt-[clamp(4px,0.4167vw,8px)] text-[clamp(11px,0.8333vw,16px)]"
+              : "mt-[clamp(8px,0.8333vw,16px)] text-[clamp(14px,1.1111vw,22px)]"
+          }`}
+        >
           {member.role}
         </p>
       </div>
@@ -414,70 +424,72 @@ const TeamCollectiveSection: FC = () => {
   return (
     <div className={CONTAINER}>
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-stretch">
-        <div
-          role="tablist"
-          aria-label="Leadership categories"
-          className="lg:w-[clamp(210px,18.3333vw,320px)] shrink-0 lg:pr-8 flex flex-row lg:flex-col items-start gap-8 sm:gap-12 lg:gap-[clamp(24px,2.8vw,44px)] overflow-x-auto hide-scrollbar"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {TEAM_TABS.map((tab) => {
-            const isActive = tab.id === activeTab
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`team-tab-${tab.id}`}
-                aria-selected={isActive}
-                aria-controls="team-tabpanel"
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative pb-[clamp(10px,1.2vw,18px)] whitespace-nowrap shrink-0 text-left font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,1.6667vw,30px)] leading-[1.1] transition-colors duration-200 cursor-pointer ${
-                  isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
-                }`}
-              >
-                {tab.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-0 left-0 right-0 h-px bg-white transition-opacity duration-200 ${
-                    isActive ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              </button>
-            )
-          })}
+        <div className="lg:w-[clamp(210px,18.3333vw,320px)] shrink-0 lg:pr-8">
+          <div className="lg:sticky lg:top-[clamp(32px,4.5vw,72px)]">
+            <div
+              role="tablist"
+              aria-label="Leadership categories"
+              className="flex flex-row lg:flex-col items-start gap-8 sm:gap-12 lg:gap-[clamp(24px,2.8vw,44px)] overflow-x-auto hide-scrollbar"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {TEAM_TABS.map((tab) => {
+                const isActive = tab.id === activeTab
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`team-tab-${tab.id}`}
+                    aria-selected={isActive}
+                    aria-controls="team-tabpanel"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`relative pb-[clamp(10px,1.2vw,18px)] whitespace-nowrap shrink-0 text-left font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,1.6667vw,32px)] leading-[1.1] tracking-normal transition-colors duration-200 cursor-pointer ${
+                      isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
+                    }`}
+                  >
+                    {tab.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-0 left-0 right-0 h-px bg-white transition-opacity duration-200 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
 
         <div
           id="team-tabpanel"
           role="tabpanel"
           aria-labelledby={`team-tab-${activeTab}`}
-          className="flex-1 min-w-0 lg:border-l lg:border-white/30 lg:pl-[clamp(28px,4.2vw,68px)]"
+          className="flex-1 min-w-0 lg:border-l lg:border-white/30 lg:pl-[clamp(28px,4.2361vw,68px)]"
         >
           {activeTab === "board-of-directors" ? (
-            <div className="space-y-[clamp(36px,5.5vw,80px)]">
+            <div className="space-y-[clamp(44px,5.5556vw,100px)]">
               {BOARD_OF_DIRECTORS.map((member) => (
                 <article
                   key={member.name}
-                  className="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-[clamp(24px,3.4vw,52px)] items-center"
+                  className="group flex flex-col md:flex-row md:items-end gap-6 md:gap-[clamp(24px,3.4vw,56px)]"
                 >
-                  <div className="md:col-span-5">
-                    <div className="w-full max-w-[354px] md:max-w-none aspect-[354/334] bg-[#D7D7D7] overflow-hidden relative">
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        loading="lazy"
-                        className={`${getTeamImageClass(member)} grayscale transition-[filter] duration-300 group-hover:grayscale-0`}
-                      />
-                    </div>
+                  <div className="w-full max-w-[354px] md:max-w-none md:w-[clamp(240px,24.5833vw,520px)] shrink-0 aspect-[354/334] bg-[#D7D7D7] overflow-hidden relative">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      loading="lazy"
+                      className={`${getTeamImageClass(member)} grayscale transition-[filter] duration-300 group-hover:grayscale-0`}
+                    />
                   </div>
 
-                  <div className="md:col-span-7 flex flex-col gap-[clamp(16px,2.2vw,32px)] min-w-0">
+                  <div className="flex-1 min-w-0 flex flex-col">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,1.6667vw,30px)] leading-[1.1] text-white">
+                        <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,1.6667vw,32px)] leading-[1.1] tracking-normal text-white">
                           {member.name}
                         </h3>
-                        <p className="mt-2 font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,1.1111vw,20px)] leading-[1.2] text-white">
+                        <p className="mt-[clamp(8px,0.8333vw,16px)] font-['Inter_Tight',sans-serif] font-normal text-[clamp(14px,1.1111vw,22px)] leading-[1.1] tracking-normal text-white">
                           {member.role}
                         </p>
                       </div>
@@ -485,7 +497,7 @@ const TeamCollectiveSection: FC = () => {
                     </div>
 
                     {member.bio && (
-                      <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.45] text-[#AEAEAE]">
+                      <p className="mt-[clamp(20px,2.2222vw,42px)] font-['Manrope',sans-serif] font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.35] tracking-normal text-[#AEAEAE]">
                         {member.bio}
                       </p>
                     )}
@@ -494,13 +506,14 @@ const TeamCollectiveSection: FC = () => {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(20px,2.5vw,42px)] gap-y-[clamp(32px,4.5vw,68px)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(20px,2.7778vw,56px)] gap-y-[clamp(44px,5.5556vw,100px)]">
               {LEADERSHIP_TEAM.map((member) => (
                 <TeamPortraitCard
                   key={member.name}
                   member={member}
-                  aspectClass="aspect-[354/334]"
+                  aspectClass="aspect-[273/258]"
                   imageClassName={getTeamImageClass(member)}
+                  className="w-full min-w-0"
                   compact
                 />
               ))}
@@ -612,7 +625,7 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
 
 const AProposPage: FC = () => {
   return (
-    <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-hidden">
+    <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-clip">
       <Header transparentBg />
 
       {/* 1. HERO / THE IDENTITY */}
