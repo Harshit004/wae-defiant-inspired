@@ -1,6 +1,6 @@
 "use client"
 
-import { type FC, type ReactNode, useCallback, useEffect, useRef, useState } from "react"
+import { type FC, type ReactNode, useState } from "react"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -14,6 +14,7 @@ interface TeamMember {
   image: string
   linkedin?: string
   precrop?: boolean
+  bio?: string
 }
 
 const RETAINED_PILLARS = [
@@ -140,19 +141,24 @@ const VALUE_CODE_LINES = [
   "Contribution sustains us.",
 ]
 
-const EXECUTIVE_LEADERSHIP: TeamMember[] = [
+const BOARD_OF_DIRECTORS: TeamMember[] = [
   {
     name: "Alka Mehta",
     role: "Executive Director - Finance & Operations",
     image: images["a-propos/team-alka-mehta.png"],
     linkedin: "https://www.linkedin.com/in/alka-mehta-8419a02a/",
+    bio: "A founding member of WAE, she leads corporate finance, procurement, and commercial projects, strengthening financial discipline, operational efficiency, and strategic execution across the wider organisation.",
   },
   {
     name: "Nayna Swati Dewesar",
-    role: "Corporate Finance & Commercial",
+    role: "Executive Director",
     image: images["a-propos/team-nayna-dewesar.png"],
     linkedin: "https://www.linkedin.com/in/nayna-swati-dewesar-62414a35",
+    bio: "A founding member of WAE, she leads corporate finance, procurement, and commercial projects, strengthening financial discipline, operational efficiency, and strategic execution across the wider organisation.",
   },
+]
+
+const EXECUTIVE_LEADERSHIP: TeamMember[] = [
   {
     name: "Satinder Kaur",
     role: "Chief Revenue Officer",
@@ -351,7 +357,7 @@ const COVER_TOP_CLASS = "w-full h-full object-cover object-top"
 const getTeamImageClass = (member: TeamMember) =>
   member.precrop ? COVER_TOP_CLASS : CUTOUT_PORTRAIT_CLASS
 
-type TeamCategoryId = "board-members" | "board-directors" | "team-leaders"
+type TeamCategoryId = "board-of-directors" | "leadership-team"
 
 interface TeamTabConfig {
   id: TeamCategoryId
@@ -359,10 +365,11 @@ interface TeamTabConfig {
   members: TeamMember[]
 }
 
+const LEADERSHIP_TEAM: TeamMember[] = [...EXECUTIVE_LEADERSHIP, ...DIRECTORS, ...AVPS]
+
 const TEAM_TABS: TeamTabConfig[] = [
-  { id: "board-members", label: "Board Members", members: EXECUTIVE_LEADERSHIP },
-  { id: "board-directors", label: "Board Directors", members: DIRECTORS },
-  { id: "team-leaders", label: "Team Leaders", members: AVPS },
+  { id: "board-of-directors", label: "Board of Directors", members: BOARD_OF_DIRECTORS },
+  { id: "leadership-team", label: "Leadership Team", members: LEADERSHIP_TEAM },
 ]
 
 const TeamPortraitCard: FC<{
@@ -373,7 +380,7 @@ const TeamPortraitCard: FC<{
   className?: string
 }> = ({ member, aspectClass, imageClassName = COVER_TOP_CLASS, compact = false, className = "" }) => (
   <article data-team-card className={`group flex flex-col ${className}`}>
-    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-[23px]`}>
+    <div className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative mb-[clamp(14px,1.5vw,23px)]`}>
       <img
         src={member.image}
         alt={member.name}
@@ -385,12 +392,14 @@ const TeamPortraitCard: FC<{
       <div className="min-w-0">
         <h3
           className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] ${
-            compact ? "text-[18px] md:text-[22px]" : "text-[20px] md:text-[22px]"
+            compact
+              ? "text-[clamp(17px,1.3889vw,24px)]"
+              : "text-[clamp(20px,1.5278vw,26px)]"
           }`}
         >
           {member.name}
         </h3>
-        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[12px] text-white leading-[1.1]">
+        <p className="mt-1.5 font-['Inter_Tight',sans-serif] font-normal text-[clamp(11px,0.8333vw,14px)] text-white/80 leading-[1.2]">
           {member.role}
         </p>
       </div>
@@ -399,52 +408,17 @@ const TeamPortraitCard: FC<{
   </article>
 )
 
-const TeamCollectiveCarousel: FC = () => {
-  const [activeTab, setActiveTab] = useState<TeamCategoryId>("board-members")
-  const [canScrollPrev, setCanScrollPrev] = useState(false)
-  const [canScrollNext, setCanScrollNext] = useState(false)
-  const trackRef = useRef<HTMLDivElement>(null)
-
-  const currentTab = TEAM_TABS.find((tab) => tab.id === activeTab) ?? TEAM_TABS[0]
-
-  const updateScrollState = useCallback(() => {
-    const el = trackRef.current
-    if (!el) return
-    setCanScrollPrev(el.scrollLeft > 2)
-    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
-  }, [])
-
-  useEffect(() => {
-    const el = trackRef.current
-    if (!el) return
-    el.scrollTo({ left: 0, behavior: "auto" })
-    const frame = requestAnimationFrame(updateScrollState)
-    const observer = new ResizeObserver(updateScrollState)
-    observer.observe(el)
-    window.addEventListener("resize", updateScrollState)
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener("resize", updateScrollState)
-    }
-  }, [activeTab, updateScrollState])
-
-  const scrollByCard = (direction: -1 | 1) => {
-    const el = trackRef.current
-    if (!el) return
-    const firstCard = el.querySelector<HTMLElement>("[data-team-card]")
-    const gap = Number.parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap || "32")
-    const step = (firstCard ? firstCard.offsetWidth : 354) + (Number.isNaN(gap) ? 32 : gap)
-    el.scrollBy({ left: direction * step, behavior: "smooth" })
-  }
+const TeamCollectiveSection: FC = () => {
+  const [activeTab, setActiveTab] = useState<TeamCategoryId>("board-of-directors")
 
   return (
-    <div>
-      <div className="w-full overflow-x-auto hide-scrollbar pl-6 sm:pl-8 md:pl-[7.5vw]" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+    <div className={CONTAINER}>
+      <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-stretch">
         <div
           role="tablist"
           aria-label="Leadership categories"
-          className="flex flex-nowrap items-center gap-8 sm:gap-12 md:gap-[58px] w-max"
+          className="lg:w-[clamp(210px,18.3333vw,320px)] shrink-0 lg:pr-8 flex flex-row lg:flex-col items-start gap-8 sm:gap-12 lg:gap-[clamp(24px,2.8vw,44px)] overflow-x-auto hide-scrollbar"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {TEAM_TABS.map((tab) => {
             const isActive = tab.id === activeTab
@@ -457,7 +431,7 @@ const TeamCollectiveCarousel: FC = () => {
                 aria-selected={isActive}
                 aria-controls="team-tabpanel"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative pb-[19px] whitespace-nowrap shrink-0 last:mr-6 sm:last:mr-8 md:last:mr-[7.5vw] font-['Inter_Tight',sans-serif] font-normal text-[18px] sm:text-[20px] md:text-[24px] leading-[1.1] transition-colors duration-200 cursor-pointer ${
+                className={`relative pb-[clamp(10px,1.2vw,18px)] whitespace-nowrap shrink-0 text-left font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,1.6667vw,30px)] leading-[1.1] transition-colors duration-200 cursor-pointer ${
                   isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
                 }`}
               >
@@ -472,53 +446,66 @@ const TeamCollectiveCarousel: FC = () => {
             )
           })}
         </div>
-      </div>
 
-      <div
-        ref={trackRef}
-        id="team-tabpanel"
-        role="tabpanel"
-        aria-labelledby={`team-tab-${activeTab}`}
-        onScroll={updateScrollState}
-        className="mt-10 md:mt-[59px] w-full flex gap-6 md:gap-[clamp(24px,2.2222vw,48px)] overflow-x-auto hide-scrollbar pl-6 sm:pl-8 md:pl-[7.5vw]"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        {currentTab.members.map((member) => (
-          <TeamPortraitCard
-            key={member.name}
-            member={member}
-            aspectClass="aspect-[354/334]"
-            imageClassName={getTeamImageClass(member)}
-            className="w-[78vw] sm:w-[320px] md:w-[clamp(280px,24.5833vw,520px)] shrink-0 last:mr-6 sm:last:mr-8 md:last:mr-[7.5vw]"
-            compact
-          />
-        ))}
-      </div>
+        <div
+          id="team-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`team-tab-${activeTab}`}
+          className="flex-1 min-w-0 lg:border-l lg:border-white/30 lg:pl-[clamp(28px,4.2vw,68px)]"
+        >
+          {activeTab === "board-of-directors" ? (
+            <div className="space-y-[clamp(36px,5.5vw,80px)]">
+              {BOARD_OF_DIRECTORS.map((member) => (
+                <article
+                  key={member.name}
+                  className="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-[clamp(24px,3.4vw,52px)] items-center"
+                >
+                  <div className="md:col-span-5">
+                    <div className="w-full max-w-[354px] md:max-w-none aspect-[354/334] bg-[#D7D7D7] overflow-hidden relative">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        loading="lazy"
+                        className={`${getTeamImageClass(member)} grayscale transition-[filter] duration-300 group-hover:grayscale-0`}
+                      />
+                    </div>
+                  </div>
 
-      <div className={CONTAINER}>
-        <div className="mt-10 md:mt-[59px] flex items-center gap-[15px]">
-          <button
-            type="button"
-            onClick={() => scrollByCard(-1)}
-            disabled={!canScrollPrev}
-            aria-label="Previous team members"
-            className="w-[41px] h-[41px] rounded-full border-2 border-white text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-white hover:text-[#0F0F0F] disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed cursor-pointer"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M9 1.5L3.5 7L9 12.5" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByCard(1)}
-            disabled={!canScrollNext}
-            aria-label="Next team members"
-            className="w-[41px] h-[41px] rounded-full border-2 border-white text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-white hover:text-[#0F0F0F] disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed cursor-pointer"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M5 1.5L10.5 7L5 12.5" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </button>
+                  <div className="md:col-span-7 flex flex-col gap-[clamp(16px,2.2vw,32px)] min-w-0">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,1.6667vw,30px)] leading-[1.1] text-white">
+                          {member.name}
+                        </h3>
+                        <p className="mt-2 font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,1.1111vw,20px)] leading-[1.2] text-white">
+                          {member.role}
+                        </p>
+                      </div>
+                      <LinkedInBadge href={member.linkedin} name={member.name} size="md" />
+                    </div>
+
+                    {member.bio && (
+                      <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.45] text-[#AEAEAE]">
+                        {member.bio}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(20px,2.5vw,42px)] gap-y-[clamp(32px,4.5vw,68px)]">
+              {LEADERSHIP_TEAM.map((member) => (
+                <TeamPortraitCard
+                  key={member.name}
+                  member={member}
+                  aspectClass="aspect-[354/334]"
+                  imageClassName={getTeamImageClass(member)}
+                  compact
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -1472,7 +1459,7 @@ const AProposPage: FC = () => {
           </div>
         </div>
 
-        <TeamCollectiveCarousel />
+        <TeamCollectiveSection />
       </section>
 
       {/* 9. THE CODE : THE ARCHITECTURE OF RESPONSIBILITY */}
