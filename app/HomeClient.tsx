@@ -1140,7 +1140,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                 </svg>
               </button>
 
-              <div className="flex items-center gap-[3px] md:gap-2 pointer-events-auto">
+              <div className="flex items-center gap-[3px] md:gap-[clamp(2px,0.2083vw,4px)] pointer-events-auto">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -1150,9 +1150,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                       setSlideDirection(idx >= currentSlide ? 1 : -1)
                       setCurrentSlide(idx)
                     }}
-                    className={`h-[4.65px] md:h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
-                      ? "w-[12.8px] md:w-10 bg-[#D9D9D9] md:bg-white"
-                      : "w-[4.65px] md:w-2.5 bg-[#5A5A5A] md:bg-white/30 hover:bg-white/60"
+                    className={`h-[4.65px] md:h-[clamp(6px,0.5556vw,10px)] rounded-full md:rounded-[clamp(14px,1.3889vw,26px)] transition-all duration-300 cursor-pointer ${idx === currentSlide
+                      ? "w-[12.8px] md:w-[clamp(16px,1.5278vw,28px)] bg-[#D9D9D9] md:bg-white"
+                      : "w-[4.65px] md:w-[clamp(6px,0.5556vw,10px)] bg-[#5A5A5A] hover:bg-white/60"
                       }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
