@@ -7377,5 +7377,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Uske WhatsApp ka Pura number aur Pura sms",
     "type": "contact-us",
     "createdAt": "2026-12-13T05:41:46.395Z"
+  },
+  "84ad0e54-d245-4e81-9852-fef427f16725": {
+    "id": "84ad0e54-d245-4e81-9852-fef427f16725",
+    "fullName": "Aastha sharma",
+    "companyName": "School",
+    "email": "madhulikasharma033@gmail.com",
+    "phone": "9617076409",
+    "city": "Bilaspur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMImqX0nr7SmAMVBkAPAh0I2DY9EAEYASAAEgLe2_D_BwE",
+    "message": "Mere ko jana hai",
+    "type": "contact-us",
+    "createdAt": "2026-12-14T08:34:18.952Z"
   }
 };
