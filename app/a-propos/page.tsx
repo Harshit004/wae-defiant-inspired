@@ -947,14 +947,12 @@ const AProposPage: FC = () => {
               Our Green Is Blue.
             </h2>
 
-            <div className="w-full aspect-[1227/489] overflow-hidden bg-[#141414] mb-[clamp(28px,4.3vw,64px)]">
-              <img
-                src={images["a-propos/manifesto-banner.png"]}
-                alt="Aerial view of water treatment infrastructure alongside a forested river"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <CroppedStreamVideo
+              src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/1d389e83fb2d74eea3a16ad53295c292/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F1d389e83fb2d74eea3a16ad53295c292%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+              title="Our Green Is Blue — WAE Manifesto"
+              paddingTop="56.25%"
+              className="w-full aspect-[1227/489] bg-[#141414] mb-[clamp(28px,4.3vw,64px)]"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-[clamp(24px,4.5vw,84px)] font-['Inter_Tight',sans-serif] text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.38] text-[#AEAEAE]">
               <div className="space-y-4">
