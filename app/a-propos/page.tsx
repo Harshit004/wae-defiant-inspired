@@ -1119,43 +1119,44 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 5. THE ACTIVIST ENTERPRISE */}
-      <section className="w-full pb-14 md:pb-[92px]">
+      <section className="w-full pb-[clamp(48px,6.3889vw,112px)]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-14 md:pt-[92px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.2] text-white mb-6 md:mb-10">
-                  The Activist Enterprise
-                </h2>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[506px] mb-8 md:mb-10">
-                  <p>
-                    In contemporary organisational discourse, the notion of corporate activism has evolved
-                    beyond episodic advocacy or reputational positioning. It now represents a structured,
-                    values-driven commitment by enterprises to actively participate in shaping social,
-                    environmental, economic, and institutional outcomes.
-                  </p>
-                  <p>
-                    Within this paradigm, WAE positions itself as an activist company not in the sense of
-                    ideological alignment or performative engagement, but as an organisation that recognises
-                    its agency, responsibility, and influence within the broader ecosystem in which it
-                    operates.
-                  </p>
-                  <p>
-                    WAE’s activism is grounded in principled action, evidence-based decision-making, and
-                    long-term stewardship. It reflects an understanding that corporations today are not merely
-                    economic entities, but institutional actors whose decisions reverberate across
-                    communities, markets, governance structures, and future generations.
-                  </p>
+          <div className="border-t border-white/30 pt-[clamp(48px,6.3889vw,112px)]">
+            <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-8 lg:gap-[clamp(32px,4.1667vw,76px)]">
+              <div className="flex flex-col justify-between gap-8 lg:max-w-[clamp(360px,35.1389vw,680px)]">
+                <div>
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.2] text-white mb-[clamp(24px,3.3333vw,54px)]">
+                    The Activist Enterprise
+                  </h2>
+                  <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
+                    <p>
+                      In contemporary organisational discourse, the notion of corporate activism has evolved
+                      beyond episodic advocacy or reputational positioning. It now represents a structured,
+                      values-driven commitment by enterprises to actively participate in shaping social,
+                      environmental, economic, and institutional outcomes.
+                    </p>
+                    <p>
+                      Within this paradigm, WAE positions itself as an activist company not in the sense of
+                      ideological alignment or performative engagement, but as an organisation that recognises
+                      its agency, responsibility, and influence within the broader ecosystem in which it
+                      operates.
+                    </p>
+                  </div>
                 </div>
-                <DarkActionButton href="/activism">Know More</DarkActionButton>
+
+                <div>
+                  <DarkActionButton href="/activism">Know More</DarkActionButton>
+                </div>
               </div>
 
-              <div className="hidden md:block lg:col-span-7">
-                <CroppedStreamVideo
-                  src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/98ef671785537edc2f15f7b46b18d6bc/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F98ef671785537edc2f15f7b46b18d6bc%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
-                  title="Breaking ocean wave representing WAE corporate activism"
-                  coverAspect="2 / 1"
-                  className="w-full aspect-[643/546] bg-black"
+              <div className="w-full lg:w-[clamp(420px,45.6944vw,1096px)] lg:self-start shrink-0 aspect-[658/430] bg-black overflow-hidden">
+                <iframe
+                  src="https://www.youtube.com/embed/l7fKwtk7G0Q?rel=0"
+                  title="The Activist Enterprise — WAE"
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
                 />
               </div>
             </div>
