@@ -7411,5 +7411,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAxP7YBhDGARIsAGY43cOIl8kni550143xHSIlATy4FXpqamcdxvlRNJpqrxeUKR5dgEm57LsaAs99EALw_wcB",
     "type": "contact-us",
     "createdAt": "2026-12-15T06:01:33.289Z"
+  },
+  "0f67e612-0ccf-47e3-982f-2a3c31bd9534": {
+    "id": "0f67e612-0ccf-47e3-982f-2a3c31bd9534",
+    "fullName": "Shubhanshu Bhardwaj",
+    "companyName": "Swagatama Enterprises",
+    "email": "shubhanshu.bhardwaj@gmail.com",
+    "phone": "9650718866",
+    "city": "Delhi",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Please quote the rate of 10 numbers Water Dispenser IS-17681:2022 WAE Model: NT01 DB.BF.C/50LPH RO/60LPH Chiller",
+    "type": "contact-us",
+    "createdAt": "2026-12-15T08:39:47.095Z"
   }
 };
