@@ -7400,5 +7400,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gclid=Cj0KCQiAxP7YBhDGARIsAGY43cOxdKL1D_YDLdpiQe93Bif4pkLIno3Mf3o9CBtJ50e5EF_sNVRTsnQaAoBUEALw_wcB",
     "type": "product",
     "createdAt": "2026-12-15T05:24:25.017Z"
+  },
+  "34974c63-72ed-4079-aca6-cbd1af055a1c": {
+    "id": "34974c63-72ed-4079-aca6-cbd1af055a1c",
+    "fullName": "Tarana sharma",
+    "companyName": "No job",
+    "email": "lsharma1027@gmail.com",
+    "phone": "9758356128",
+    "city": "Mathura",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAxP7YBhDGARIsAGY43cOIl8kni550143xHSIlATy4FXpqamcdxvlRNJpqrxeUKR5dgEm57LsaAs99EALw_wcB",
+    "type": "contact-us",
+    "createdAt": "2026-12-15T06:01:33.289Z"
   }
 };
