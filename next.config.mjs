@@ -15,6 +15,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    // Bypass Vercel /_next/image (quota exhausted -> 402); Cloudflare Images serves optimized assets directly via CDN.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
