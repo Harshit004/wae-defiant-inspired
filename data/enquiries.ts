@@ -7423,5 +7423,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Please quote the rate of 10 numbers Water Dispenser IS-17681:2022 WAE Model: NT01 DB.BF.C/50LPH RO/60LPH Chiller",
     "type": "contact-us",
     "createdAt": "2026-12-15T08:39:47.095Z"
+  },
+  "cabc7533-878e-4a02-a662-3738941b92ba": {
+    "id": "cabc7533-878e-4a02-a662-3738941b92ba",
+    "fullName": "sandeep pandey",
+    "companyName": "Cromwell industrial supplies pvt ltd",
+    "email": "sandeep.pandey@cromwell.co.uk",
+    "phone": "7977374394",
+    "city": "Thane",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Hi, pls call. need to discuss.",
+    "type": "contact-us",
+    "createdAt": "2026-12-15T08:55:18.455Z"
   }
 };
