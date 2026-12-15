@@ -7389,5 +7389,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Mere ko jana hai",
     "type": "contact-us",
     "createdAt": "2026-12-14T08:34:18.952Z"
+  },
+  "4ba98095-a875-4b36-83e3-7b56f4336a89": {
+    "id": "4ba98095-a875-4b36-83e3-7b56f4336a89",
+    "fullName": "Rajput Gaurav",
+    "companyName": "Gk water supplier",
+    "email": "rajputanagaurav43@gmail.com",
+    "phone": "9716868564",
+    "city": "Delhi",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gclid=Cj0KCQiAxP7YBhDGARIsAGY43cOxdKL1D_YDLdpiQe93Bif4pkLIno3Mf3o9CBtJ50e5EF_sNVRTsnQaAoBUEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-15T05:24:25.017Z"
   }
 };
