@@ -1126,5 +1126,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-12",
     "time": "21:27:18",
     "pageLink": "/portfolio/zvr/nt01"
+  },
+  {
+    "id": "b9332244-c394-4ba3-b401-6973ac78e0fe",
+    "email": "surajnpawar2002@gmail.com",
+    "date": "2026-12-15",
+    "time": "19:55:14",
+    "pageLink": "/join-wae"
   }
 ];
