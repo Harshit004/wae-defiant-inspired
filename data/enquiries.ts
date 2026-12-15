@@ -7435,5 +7435,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Hi, pls call. need to discuss.",
     "type": "contact-us",
     "createdAt": "2026-12-15T08:55:18.455Z"
+  },
+  "97de367d-6083-4b14-8bc2-f8e0a33869c3": {
+    "id": "97de367d-6083-4b14-8bc2-f8e0a33869c3",
+    "fullName": "Kailash",
+    "companyName": "Kumari",
+    "email": "kppataliya074@gmail.com",
+    "phone": "9352315246",
+    "city": "Gudamalani",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Jod",
+    "type": "contact-us",
+    "createdAt": "2026-12-15T10:25:10.606Z"
   }
 };
