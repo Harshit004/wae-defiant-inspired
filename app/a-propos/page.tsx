@@ -147,14 +147,21 @@ const BOARD_OF_DIRECTORS: TeamMember[] = [
     role: "Executive Director - Finance & Operations",
     image: images["a-propos/team-alka-mehta.png"],
     linkedin: "https://www.linkedin.com/in/alka-mehta-8419a02a/",
-    bio: "A founding member of WAE, she leads corporate finance, procurement, and commercial projects, strengthening financial discipline, operational efficiency, and strategic execution across the wider organisation.",
+    bio: "An accomplished fashion designer and business leader, Alka Mehta brings extensive experience in managing large-scale operations, complemented by a nuanced understanding of financial discipline and bottom-line performance. An early-stage investor in WAE, she serves on its Board as Executive Director – Finance & Operations, driving operational excellence, strategic alignment, and sustainable value creation",
   },
   {
     name: "Nayna Swati Dewesar",
     role: "Executive Director",
     image: images["a-propos/team-nayna-dewesar.png"],
     linkedin: "https://www.linkedin.com/in/nayna-swati-dewesar-62414a35",
-    bio: "A founding member of WAE, she leads corporate finance, procurement, and commercial projects, strengthening financial discipline, operational efficiency, and strategic execution across the wider organisation.",
+    bio: "A management graduate and a founding member of WAE, Nayna Swati Dewesar has been instrumental in shaping the organisation’s operational architecture since its inception. With deep institutional knowledge and extensive operational leadership experience, she serves on the Board as Executive Director, contributing to strategic execution, organisational effectiveness and sustainable enterprise growth",
+  },
+  {
+    name: "Meenakshi Bora",
+    role: "VP - Client Relations & Operations",
+    image: images["a-propos/team-meenakshi-bora.png"],
+    linkedin: "https://www.linkedin.com/in/meenakshi-bora-005909aa/",
+    bio: "Aligns client relations and operations at WAE, enabling efficient, responsive service delivery and consistent client satisfaction through strong coordination, cross-functional execution, and operational excellence throughout.",
   },
 ]
 
@@ -164,12 +171,6 @@ const EXECUTIVE_LEADERSHIP: TeamMember[] = [
     role: "Chief Revenue Officer",
     image: images["a-propos/team-satinder-kaur.png"],
     linkedin: "https://www.linkedin.com/in/ksatinder",
-  },
-  {
-    name: "Meenakshi Bora",
-    role: "VP - Client Relations & Operations",
-    image: images["a-propos/team-meenakshi-bora.png"],
-    linkedin: "https://www.linkedin.com/in/meenakshi-bora-005909aa/",
   },
 ]
 
@@ -626,29 +627,36 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
 const AProposPage: FC = () => {
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-clip">
-      <Header transparentBg />
+      <div
+        className="w-full relative"
+        style={{
+          background: "linear-gradient(146.59deg, #004063 4.52%, #0F0F0F 49.04%)",
+        }}
+      >
+        <Header transparentBg />
 
-      {/* 1. HERO / THE IDENTITY */}
-      <section className="w-full pt-[108px] md:pt-[223px] pb-14 md:pb-[130px]">
-        <div className={CONTAINER}>
-          <p className="font-['Inter_Tight',sans-serif] font-medium text-[12px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-9">
-            The Identity
-          </p>
-          <h1
-            className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-6 md:mb-[68px]"
-            style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
-          >
-            Six Hands, One Horizon : The WAE
-            <br className="hidden md:inline" /> Brand Narrative
-          </h1>
-          <CroppedStreamVideo
-            src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
-            title="Six Hands, One Horizon — WAE Brand Narrative"
-            paddingTop="100%"
-            className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
-          />
-        </div>
-      </section>
+        {/* 1. HERO / THE IDENTITY */}
+        <section className="w-full pt-[108px] md:pt-[223px] pb-14 md:pb-[130px]">
+          <div className={CONTAINER}>
+            <p className="font-['Inter_Tight',sans-serif] font-medium text-[12px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-9">
+              The Identity
+            </p>
+            <h1
+              className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-6 md:mb-[68px]"
+              style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
+            >
+              Six Hands, One Horizon : The WAE
+              <br className="hidden md:inline" /> Brand Narrative
+            </h1>
+            <CroppedStreamVideo
+              src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+              title="Six Hands, One Horizon — WAE Brand Narrative"
+              paddingTop="100%"
+              className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
+            />
+          </div>
+        </section>
+      </div>
 
       {/* 2. PROLOGUE : THE GEOMETRY OF SUSTAINABILITY */}
       <section className="w-full pb-14 md:pb-[102px]">
@@ -742,13 +750,8 @@ const AProposPage: FC = () => {
         </div>
       </section>
 
-      {/* 3. THE PILLARS & HEXAGONAL COVENANT (GRADIENT BAND) */}
-      <div
-        className="w-full"
-        style={{
-          background: "linear-gradient(146deg, rgba(0, 64, 99, 1) 5%, rgba(0, 0, 0, 1) 56%)",
-        }}
-      >
+      {/* 3. THE PILLARS & HEXAGONAL COVENANT */}
+      <div className="w-full">
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
         <section className="w-full pb-14 md:pb-[102px]">
           <div className={CONTAINER}>
