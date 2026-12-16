@@ -647,7 +647,10 @@ const ExpandSectionButton: FC<{
         viewBox="0 0 5 10"
         fill="none"
         aria-hidden="true"
-        className={`transition-transform duration-300 ${expanded ? "-rotate-90" : "rotate-90"}`}
+        className={`transition-transform duration-700 ${
+          expanded ? "-rotate-90" : "rotate-90"
+        }`}
+        style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
       >
         <path
           d="M0.75 0.75L4.25 5L0.75 9.25"
@@ -661,9 +664,52 @@ const ExpandSectionButton: FC<{
   </button>
 )
 
+const CollapsibleSection: FC<{
+  id: string
+  expanded: boolean
+  children: ReactNode
+}> = ({ id, expanded, children }) => (
+  <div
+    id={id}
+    aria-hidden={!expanded}
+    inert={!expanded ? true : undefined}
+    className={`grid transition-[grid-template-rows,opacity] duration-700 motion-reduce:transition-none ${
+      expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+    }`}
+    style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+  >
+    <div className="overflow-hidden min-h-0">{children}</div>
+  </div>
+)
+
 const AProposPage: FC = () => {
   const [showPrologueDetails, setShowPrologueDetails] = useState(false)
   const [showEthosDetails, setShowEthosDetails] = useState(false)
+
+  const toggleSection = (
+    currentlyExpanded: boolean,
+    setExpanded: (next: boolean) => void,
+    panelId: string,
+  ) => {
+    const nextExpanded = !currentlyExpanded
+    setExpanded(nextExpanded)
+
+    if (!nextExpanded || typeof window === "undefined") return
+
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(panelId)
+      if (!panel) return
+      const rect = panel.getBoundingClientRect()
+      const desiredTop = Math.min(200, Math.round(window.innerHeight * 0.22))
+      if (rect.top > desiredTop) {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        window.scrollTo({
+          top: window.scrollY + rect.top - desiredTop,
+          behavior: prefersReduced ? "auto" : "smooth",
+        })
+      }
+    })
+  }
 
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-clip">
@@ -785,7 +831,9 @@ const AProposPage: FC = () => {
                 <ExpandSectionButton
                   expanded={showPrologueDetails}
                   controlsId="prologue-pillars-panel"
-                  onToggle={() => setShowPrologueDetails((prev) => !prev)}
+                  onToggle={() =>
+                    toggleSection(showPrologueDetails, setShowPrologueDetails, "prologue-pillars-panel")
+                  }
                   className="mt-[44px]"
                 />
               </div>
@@ -795,8 +843,8 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 3. THE PILLARS & HEXAGONAL COVENANT */}
-      {showPrologueDetails && (
-        <div id="prologue-pillars-panel" className="w-full">
+      <CollapsibleSection id="prologue-pillars-panel" expanded={showPrologueDetails}>
+        <div className="w-full">
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
         <section className="w-full pb-14 md:pb-[102px]">
           <div className={CONTAINER}>
@@ -917,7 +965,7 @@ const AProposPage: FC = () => {
           </div>
         </section>
         </div>
-      )}
+      </CollapsibleSection>
 
       {/* 4. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
       <section className="w-full pb-14 md:pb-[92px]">
@@ -959,7 +1007,9 @@ const AProposPage: FC = () => {
                 <ExpandSectionButton
                   expanded={showEthosDetails}
                   controlsId="ethos-manifesto-panel"
-                  onToggle={() => setShowEthosDetails((prev) => !prev)}
+                  onToggle={() =>
+                    toggleSection(showEthosDetails, setShowEthosDetails, "ethos-manifesto-panel")
+                  }
                   className="mt-[44px]"
                 />
               </div>
@@ -995,8 +1045,8 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 4B–4E. THE MANIFESTO, MISSION 2030, CORE VALUES & VALUE CODE */}
-      {showEthosDetails && (
-        <div id="ethos-manifesto-panel" className="w-full">
+      <CollapsibleSection id="ethos-manifesto-panel" expanded={showEthosDetails}>
+        <div className="w-full">
       {/* 4B. THE MANIFESTO : OUR GREEN IS BLUE. */}
       <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
         <div className={CONTAINER}>
@@ -1179,7 +1229,7 @@ const AProposPage: FC = () => {
         </div>
       </section>
         </div>
-      )}
+      </CollapsibleSection>
 
       {/* 5. THE ACTIVIST ENTERPRISE */}
       <section className="w-full pb-[clamp(48px,6.3889vw,112px)]">
