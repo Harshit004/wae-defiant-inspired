@@ -7469,5 +7469,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAionZBhDdARIsAF_NKo3t7PZMCzWBg2lm8L8PPZIBEGO7Z1l-p9ep9z0e6ruXOuKEUYR46TsaAn5LEALw_wcB",
     "type": "contact-us",
     "createdAt": "2026-12-16T16:54:59.028Z"
+  },
+  "fe39f69f-1259-48bb-9840-bb7f107af498": {
+    "id": "fe39f69f-1259-48bb-9840-bb7f107af498",
+    "fullName": "Anto Ajith",
+    "companyName": "Terv",
+    "email": "anto@terv.pro",
+    "phone": "8428882266",
+    "city": "Chennai",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-12-16T22:52:59.434Z"
   }
 };
