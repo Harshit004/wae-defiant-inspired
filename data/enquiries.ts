@@ -7458,5 +7458,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/lagoon",
     "type": "product",
     "createdAt": "2026-12-16T04:59:13.760Z"
+  },
+  "6f858060-4591-4d0f-a7bd-4bbd66fba3a8": {
+    "id": "6f858060-4591-4d0f-a7bd-4bbd66fba3a8",
+    "fullName": "Ramesh Kumar",
+    "companyName": "Rk",
+    "email": "rk6760370455@gmail.com",
+    "phone": "7398343400",
+    "city": "Ayodhya",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAionZBhDdARIsAF_NKo3t7PZMCzWBg2lm8L8PPZIBEGO7Z1l-p9ep9z0e6ruXOuKEUYR46TsaAn5LEALw_wcB",
+    "type": "contact-us",
+    "createdAt": "2026-12-16T16:54:59.028Z"
   }
 };
