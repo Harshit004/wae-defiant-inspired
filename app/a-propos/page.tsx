@@ -625,6 +625,8 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
 )
 
 const AProposPage: FC = () => {
+  const [showPrologueDetails, setShowPrologueDetails] = useState(false)
+
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-clip">
       <div
@@ -741,6 +743,38 @@ const AProposPage: FC = () => {
                     </p>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  aria-expanded={showPrologueDetails}
+                  aria-controls="prologue-pillars-panel"
+                  onClick={() => setShowPrologueDetails((prev) => !prev)}
+                  className="mt-[44px] group inline-flex items-center gap-3 cursor-pointer w-fit"
+                >
+                  <span className="font-['Manrope',sans-serif] font-normal text-[14px] leading-none tracking-normal text-[#AEAEAE] group-hover:text-white transition-colors duration-200 align-middle">
+                    {showPrologueDetails ? "Less" : "More"}
+                  </span>
+                  <span className="w-8 h-8 rounded-full border border-[#AEAEAE]/70 group-hover:border-white flex items-center justify-center text-[#AEAEAE] group-hover:text-white transition-colors duration-200 shrink-0">
+                    <svg
+                      width="5"
+                      height="10"
+                      viewBox="0 0 5 10"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`transition-transform duration-300 ${
+                        showPrologueDetails ? "-rotate-90" : "rotate-90"
+                      }`}
+                    >
+                      <path
+                        d="M0.75 0.75L4.25 5L0.75 9.25"
+                        stroke="currentColor"
+                        strokeWidth="1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -748,7 +782,8 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 3. THE PILLARS & HEXAGONAL COVENANT */}
-      <div className="w-full">
+      {showPrologueDetails && (
+        <div id="prologue-pillars-panel" className="w-full">
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
         <section className="w-full pb-14 md:pb-[102px]">
           <div className={CONTAINER}>
@@ -868,7 +903,8 @@ const AProposPage: FC = () => {
             </div>
           </div>
         </section>
-      </div>
+        </div>
+      )}
 
       {/* 4. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
       <section className="w-full pb-14 md:pb-[92px]">
