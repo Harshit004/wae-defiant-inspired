@@ -7447,5 +7447,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Jod",
     "type": "contact-us",
     "createdAt": "2026-12-15T10:25:10.606Z"
+  },
+  "5f0ad565-1158-4703-8b97-fdb16c720cd7": {
+    "id": "5f0ad565-1158-4703-8b97-fdb16c720cd7",
+    "fullName": "sandeep pandey",
+    "companyName": "Cromwell industrial supplies pvt ltd",
+    "email": "sandeep.pandey@cromwell.co.uk",
+    "phone": "7977374394",
+    "city": "Thane",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/lagoon",
+    "type": "product",
+    "createdAt": "2026-12-16T04:59:13.760Z"
   }
 };
