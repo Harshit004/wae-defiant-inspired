@@ -624,8 +624,46 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
   </div>
 )
 
+const ExpandSectionButton: FC<{
+  expanded: boolean
+  controlsId: string
+  onToggle: () => void
+  className?: string
+}> = ({ expanded, controlsId, onToggle, className = "" }) => (
+  <button
+    type="button"
+    aria-expanded={expanded}
+    aria-controls={controlsId}
+    onClick={onToggle}
+    className={`group inline-flex items-center gap-3 cursor-pointer w-fit ${className}`}
+  >
+    <span className="font-['Manrope',sans-serif] font-normal text-[14px] leading-none tracking-normal text-[#AEAEAE] group-hover:text-white transition-colors duration-200 align-middle">
+      {expanded ? "Less" : "More"}
+    </span>
+    <span className="w-8 h-8 rounded-full border border-[#AEAEAE]/70 group-hover:border-white flex items-center justify-center text-[#AEAEAE] group-hover:text-white transition-colors duration-200 shrink-0">
+      <svg
+        width="5"
+        height="10"
+        viewBox="0 0 5 10"
+        fill="none"
+        aria-hidden="true"
+        className={`transition-transform duration-300 ${expanded ? "-rotate-90" : "rotate-90"}`}
+      >
+        <path
+          d="M0.75 0.75L4.25 5L0.75 9.25"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  </button>
+)
+
 const AProposPage: FC = () => {
   const [showPrologueDetails, setShowPrologueDetails] = useState(false)
+  const [showEthosDetails, setShowEthosDetails] = useState(false)
 
   return (
     <main className="min-h-screen bg-[#0F0F0F] text-white selection:bg-white/30 selection:text-white overflow-x-clip">
@@ -744,37 +782,12 @@ const AProposPage: FC = () => {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  aria-expanded={showPrologueDetails}
-                  aria-controls="prologue-pillars-panel"
-                  onClick={() => setShowPrologueDetails((prev) => !prev)}
-                  className="mt-[44px] group inline-flex items-center gap-3 cursor-pointer w-fit"
-                >
-                  <span className="font-['Manrope',sans-serif] font-normal text-[14px] leading-none tracking-normal text-[#AEAEAE] group-hover:text-white transition-colors duration-200 align-middle">
-                    {showPrologueDetails ? "Less" : "More"}
-                  </span>
-                  <span className="w-8 h-8 rounded-full border border-[#AEAEAE]/70 group-hover:border-white flex items-center justify-center text-[#AEAEAE] group-hover:text-white transition-colors duration-200 shrink-0">
-                    <svg
-                      width="5"
-                      height="10"
-                      viewBox="0 0 5 10"
-                      fill="none"
-                      aria-hidden="true"
-                      className={`transition-transform duration-300 ${
-                        showPrologueDetails ? "-rotate-90" : "rotate-90"
-                      }`}
-                    >
-                      <path
-                        d="M0.75 0.75L4.25 5L0.75 9.25"
-                        stroke="currentColor"
-                        strokeWidth="1"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
+                <ExpandSectionButton
+                  expanded={showPrologueDetails}
+                  controlsId="prologue-pillars-panel"
+                  onToggle={() => setShowPrologueDetails((prev) => !prev)}
+                  className="mt-[44px]"
+                />
               </div>
             </div>
           </div>
@@ -920,26 +933,35 @@ const AProposPage: FC = () => {
                 </h2>
               </div>
 
-              <div className="lg:col-span-4 lg:px-12 space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
-                <p className="text-white font-bold">
-                  Jean-Paul Sartre wrote that “existence precedes essence.”
-                </p>
-                <p>
-                  We find an institutional truth in that thought: an enterprise is not defined by what it
-                  claims to be, but by what it chooses to become through its actions. It has meaning only when
-                  the value it creates exceeds the resources it consumes and the consequences it leaves
-                  behind.
-                </p>
-                <p>
-                  For WAE, sustainability therefore cannot be a declared identity preceding behaviour. Our
-                  essence must be earned through what we engineer, the materials we choose, the resources we
-                  conserve, the waste we eliminate, the people we advance and the consequences we leave
-                  behind.
-                </p>
-                <p className="text-white font-bold pt-2">
-                  Our purpose is consequently simple, but deliberately demanding:
-                </p>
-                <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
+              <div className="lg:col-span-4 lg:px-12 flex flex-col justify-between">
+                <div className="space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
+                  <p className="text-white font-bold">
+                    Jean-Paul Sartre wrote that “existence precedes essence.”
+                  </p>
+                  <p>
+                    We find an institutional truth in that thought: an enterprise is not defined by what it
+                    claims to be, but by what it chooses to become through its actions. It has meaning only when
+                    the value it creates exceeds the resources it consumes and the consequences it leaves
+                    behind.
+                  </p>
+                  <p>
+                    For WAE, sustainability therefore cannot be a declared identity preceding behaviour. Our
+                    essence must be earned through what we engineer, the materials we choose, the resources we
+                    conserve, the waste we eliminate, the people we advance and the consequences we leave
+                    behind.
+                  </p>
+                  <p className="text-white font-bold pt-2">
+                    Our purpose is consequently simple, but deliberately demanding:
+                  </p>
+                  <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
+                </div>
+
+                <ExpandSectionButton
+                  expanded={showEthosDetails}
+                  controlsId="ethos-manifesto-panel"
+                  onToggle={() => setShowEthosDetails((prev) => !prev)}
+                  className="mt-[44px]"
+                />
               </div>
 
               <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-8 md:gap-10">
@@ -972,6 +994,9 @@ const AProposPage: FC = () => {
         </div>
       </section>
 
+      {/* 4B–4E. THE MANIFESTO, MISSION 2030, CORE VALUES & VALUE CODE */}
+      {showEthosDetails && (
+        <div id="ethos-manifesto-panel" className="w-full">
       {/* 4B. THE MANIFESTO : OUR GREEN IS BLUE. */}
       <section className="w-full pb-[clamp(48px,6.4vw,112px)]">
         <div className={CONTAINER}>
@@ -1153,6 +1178,8 @@ const AProposPage: FC = () => {
           </div>
         </div>
       </section>
+        </div>
+      )}
 
       {/* 5. THE ACTIVIST ENTERPRISE */}
       <section className="w-full pb-[clamp(48px,6.3889vw,112px)]">
