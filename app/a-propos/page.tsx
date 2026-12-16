@@ -487,7 +487,7 @@ const TeamCollectiveSection: FC = () => {
                   <div className="flex-1 min-w-0 flex flex-col">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,1.6667vw,32px)] leading-[1.1] tracking-normal text-white">
+                        <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,1.6667vw,34px)] leading-[1.1] tracking-normal text-white">
                           {member.name}
                         </h3>
                         <p className="mt-[clamp(8px,0.8333vw,16px)] font-['Inter_Tight',sans-serif] font-normal text-[clamp(14px,1.1111vw,22px)] leading-[1.1] tracking-normal text-white">
@@ -498,7 +498,7 @@ const TeamCollectiveSection: FC = () => {
                     </div>
 
                     {member.bio && (
-                      <p className="mt-[clamp(20px,2.2222vw,42px)] font-['Manrope',sans-serif] font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.35] tracking-normal text-[#AEAEAE]">
+                      <p className="mt-[clamp(20px,2.2222vw,42px)] max-w-[clamp(320px,36vw,680px)] font-['Manrope',sans-serif] font-normal text-[clamp(14px,0.9722vw,20px)] leading-[1.45] md:leading-[1.4] tracking-normal text-[#AEAEAE]">
                         {member.bio}
                       </p>
                     )}
@@ -603,7 +603,7 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
     {items.map((item) => (
       <div
         key={item.number}
-        className="border-l border-white/30 pl-4 md:pl-[clamp(24px,3.3333vw,56px)] md:pr-[clamp(20px,2.7778vw,48px)] flex flex-row items-start gap-4 md:flex-col md:gap-0"
+        className="border-l border-white/30 pl-4 md:pl-[clamp(20px,3.3333vw,56px)] md:pr-[clamp(16px,2.7778vw,48px)] flex flex-row items-start gap-4 md:flex-col md:gap-0"
       >
         <span className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(26px,2.7778vw,52px)] leading-none text-white shrink-0 w-9 md:w-auto md:mb-[clamp(20px,2.5vw,44px)]">
           {item.number}
@@ -612,10 +612,10 @@ const CoreValuesGrid: FC<{ items: CoreValueItem[]; className?: string }> = ({
           <h3 className="font-medium text-[clamp(15px,1.1111vw,22px)] leading-[1.25] text-white mb-[clamp(10px,1.1vw,18px)]">
             {item.title}
           </h3>
-          <p className="italic font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.35] text-[#AEAEAE] mb-[clamp(12px,1.25vw,20px)]">
+          <p className="italic font-normal text-[clamp(14px,0.9722vw,20px)] leading-[1.4] md:leading-[1.35] text-[#AEAEAE] mb-[clamp(12px,1.25vw,20px)]">
             {item.motto}
           </p>
-          <p className="font-normal text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
+          <p className="font-normal text-[clamp(14px,0.9722vw,20px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
             {item.description}
           </p>
         </div>
@@ -636,23 +636,20 @@ const AProposPage: FC = () => {
         <Header transparentBg />
 
         {/* 1. HERO / THE IDENTITY */}
-        <section className="w-full pt-[108px] md:pt-[223px] pb-14 md:pb-[130px]">
+        <section className="w-full pt-[clamp(108px,15.4861vw,260px)] pb-[clamp(56px,9.0278vw,150px)]">
           <div className={CONTAINER}>
-            <p className="font-['Inter_Tight',sans-serif] font-medium text-[12px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-9">
+            <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(12px,1.1111vw,22px)] text-[#AEAEAE99] mb-[clamp(12px,2.5vw,44px)]">
               The Identity
             </p>
-            <h1
-              className="font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] max-w-[1203px] mb-6 md:mb-[68px]"
-              style={{ fontSize: "clamp(2rem, 1.15rem + 2.9vw, 3.75rem)" }}
-            >
+            <h1 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(32px,4.1667vw,78px)] text-white leading-[1.1] max-w-[clamp(320px,83.5417vw,1600px)] mb-[clamp(24px,4.7222vw,80px)]">
               Six Hands, One Horizon : The WAE
               <br className="hidden md:inline" /> Brand Narrative
             </h1>
             <CroppedStreamVideo
               src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
               title="Six Hands, One Horizon — WAE Brand Narrative"
-              paddingTop="100%"
-              className="w-full md:w-[clamp(280px,85vw,2040px)] aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
+              paddingTop="56.25%"
+              className="w-full aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
             />
           </div>
         </section>
@@ -791,23 +788,23 @@ const AProposPage: FC = () => {
         </section>
 
         {/* 3C: POLICY LIBRARY / THE HEXAGONAL COVENANT */}
-        <section className="w-full pb-14 md:pb-[96px]">
+        <section className="w-full pb-[clamp(48px,6.6667vw,120px)]">
           <div className={CONTAINER}>
-            <div className="border-t border-white/30 pt-14 md:pt-[94px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="border-t border-white/30 pt-[clamp(48px,6.5278vw,116px)]">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-[clamp(24px,3.3333vw,64px)] items-start">
                 <div className="lg:col-span-5">
-                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[13px] md:text-[16px] text-[#AEAEAE99] mb-3 md:mb-4">
+                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(13px,1.1111vw,22px)] text-[#AEAEAE99] mb-[clamp(12px,1.1111vw,20px)]">
                     Policy Library
                   </p>
-                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white mb-5 md:mb-8">
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white mb-[clamp(20px,2.2222vw,40px)]">
                     The Hexagonal Covenant
                   </h2>
-                  <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[432px] mb-5 md:mb-28">
+                  <p className="font-['Inter_Tight',sans-serif] text-[clamp(14px,0.9722vw,20px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[clamp(300px,30vw,560px)] mb-[clamp(20px,7.7778vw,130px)]">
                     The six pillars are not a list but a system: each is load-bearing, and removing any one
                     collapses the structure.
                   </p>
 
-                  <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[385px]">
+                  <div className="space-y-[clamp(14px,1.1111vw,20px)] font-['Inter_Tight',sans-serif] text-[clamp(14px,0.9722vw,20px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] max-w-[clamp(280px,26.7361vw,500px)]">
                     <p>
                       <span className="text-white font-bold">The WAE hexagon -</span> six pillars around one
                       purpose
@@ -829,8 +826,8 @@ const AProposPage: FC = () => {
                 </div>
 
                 <div className="lg:col-span-7 flex flex-col items-center">
-                  <div className="relative w-full max-w-[700px] md:pt-10 md:pb-16 md:px-24 flex items-center justify-center">
-                    <div className="w-full max-w-[300px] sm:max-w-[340px] md:max-w-[384px] aspect-[384/425]">
+                  <div className="relative w-full max-w-[clamp(460px,48.6111vw,940px)] md:pt-[clamp(28px,2.7778vw,56px)] md:pb-[clamp(40px,4.4444vw,84px)] md:px-[clamp(64px,6.6667vw,140px)] flex items-center justify-center">
+                    <div className="w-full max-w-[300px] sm:max-w-[340px] md:max-w-[clamp(220px,26.6667vw,512px)] aspect-[384/425]">
                       <img
                         src={images["a-propos/hexagonal-covenant.png"]}
                         alt="The WAE Hexagonal Covenant"
@@ -843,12 +840,12 @@ const AProposPage: FC = () => {
                     {HEXAGON_VERTICES.map((vertex) => (
                       <div
                         key={vertex.label}
-                        className={`hidden md:block absolute ${vertex.position} max-w-[165px]`}
+                        className={`hidden md:block absolute ${vertex.position} max-w-[clamp(105px,11.4583vw,220px)]`}
                       >
-                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[14px] leading-[1.3] text-white">
+                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(11px,0.9722vw,18px)] leading-[1.3] text-white">
                           {vertex.label}
                         </p>
-                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[10px] leading-[1.3] text-white/75 mt-1">
+                        <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(9px,0.6944vw,14px)] leading-[1.3] text-white/75 mt-[clamp(2px,0.2778vw,6px)]">
                           {vertex.sub}
                         </p>
                       </div>
@@ -1075,7 +1072,7 @@ const AProposPage: FC = () => {
             <p className="font-normal text-[clamp(13px,1.1111vw,22px)] leading-[1.1] text-white mb-[clamp(14px,2vw,32px)]">
               Core Values
             </p>
-            <h2 className="font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white max-w-[989px] mb-[clamp(40px,8.5vw,132px)]">
+            <h2 className="font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white max-w-[clamp(320px,68.6806vw,1385px)] mb-[clamp(40px,8.5vw,132px)]">
               WAE&apos;s values are the principles by which we engineer, decide, collaborate and grow.
             </h2>
 
