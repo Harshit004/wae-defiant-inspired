@@ -260,7 +260,7 @@ const AVPS: TeamMember[] = [
 const DarkActionButton: FC<{ href: string; children: ReactNode }> = ({ href, children }) => (
   <Link
     href={href}
-    className="group inline-flex items-center gap-2 border border-white px-4 py-2.5 text-[10px] font-['Manrope',sans-serif] font-medium text-white transition-colors duration-300 hover:bg-white hover:text-black"
+    className="group inline-flex items-center gap-[clamp(6px,2vw,8px)] border border-white px-[clamp(14px,4vw,18px)] py-[clamp(9px,2.5vw,11px)] md:px-4 md:py-2.5 text-[clamp(10px,2.6vw,12px)] md:text-[10px] font-['Manrope',sans-serif] font-medium text-white transition-colors duration-300 hover:bg-white hover:text-black"
   >
     <span>{children}</span>
     <svg
@@ -322,7 +322,7 @@ const SixHandsMark: FC = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
-    className="w-[68px] h-[72px] md:w-[125px] md:h-[133px] opacity-75"
+    className="w-[clamp(58px,17.3vw,92px)] h-auto aspect-[125/133] md:w-[clamp(96px,8.68vw,148px)] opacity-75"
   >
     <path
       d="M74.6993 8.45328L112.495 30.7682L112.514 22.3198L74.7138 0L36.8219 22.1531L36.793 36.5296L43.9049 40.7366L81.8692 18.5394L74.6849 14.298L52.2578 27.4094L52.2722 21.5647L74.6993 8.45328Z"
@@ -383,7 +383,7 @@ const TeamPortraitCard: FC<{
   <article data-team-card className={`group flex flex-col ${className}`}>
     <div
       className={`w-full ${aspectClass} bg-[#D7D7D7] overflow-hidden relative ${
-        compact ? "mb-[clamp(20px,2.2917vw,44px)]" : "mb-[clamp(14px,1.5vw,23px)]"
+        compact ? "mb-[clamp(16px,4.5vw,24px)] md:mb-[clamp(20px,2.2917vw,44px)]" : "mb-[clamp(14px,1.5vw,23px)]"
       }`}
     >
       <img
@@ -398,8 +398,8 @@ const TeamPortraitCard: FC<{
         <h3
           className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] tracking-normal ${
             compact
-              ? "text-[clamp(18px,1.5278vw,28px)]"
-              : "text-[clamp(20px,1.6667vw,32px)]"
+              ? "text-[clamp(17px,4.6vw,22px)] md:text-[clamp(18px,1.5278vw,28px)]"
+              : "text-[clamp(18px,5.1vw,24px)] md:text-[clamp(20px,1.6667vw,32px)]"
           }`}
         >
           {member.name}
@@ -407,8 +407,8 @@ const TeamPortraitCard: FC<{
         <p
           className={`font-['Inter_Tight',sans-serif] font-normal text-white leading-[1.1] tracking-normal ${
             compact
-              ? "mt-[clamp(4px,0.4167vw,8px)] text-[clamp(11px,0.8333vw,16px)]"
-              : "mt-[clamp(8px,0.8333vw,16px)] text-[clamp(14px,1.1111vw,22px)]"
+              ? "mt-[clamp(4px,1.2vw,8px)] md:mt-[clamp(4px,0.4167vw,8px)] text-[clamp(12px,3.1vw,14px)] md:text-[clamp(11px,0.8333vw,16px)]"
+              : "mt-[clamp(6px,2vw,10px)] md:mt-[clamp(8px,0.8333vw,16px)] text-[clamp(13px,3.5vw,16px)] md:text-[clamp(14px,1.1111vw,22px)]"
           }`}
         >
           {member.role}
@@ -424,13 +424,13 @@ const TeamCollectiveSection: FC = () => {
 
   return (
     <div className={CONTAINER}>
-      <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-stretch">
+      <div className="flex flex-col lg:flex-row gap-[clamp(28px,8vw,44px)] lg:gap-0 items-stretch">
         <div className="lg:w-[clamp(210px,18.3333vw,320px)] shrink-0 lg:pr-8">
           <div className="lg:sticky lg:top-[clamp(32px,4.5vw,72px)]">
             <div
               role="tablist"
               aria-label="Leadership categories"
-              className="flex flex-row lg:flex-col items-start gap-8 sm:gap-12 lg:gap-[clamp(24px,2.8vw,44px)] overflow-x-auto hide-scrollbar"
+              className="flex flex-row lg:flex-col items-start gap-[clamp(24px,8vw,48px)] lg:gap-[clamp(24px,2.8vw,44px)] overflow-x-auto hide-scrollbar"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {TEAM_TABS.map((tab) => {
@@ -444,7 +444,7 @@ const TeamCollectiveSection: FC = () => {
                     aria-selected={isActive}
                     aria-controls="team-tabpanel"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative pb-[clamp(10px,1.2vw,18px)] whitespace-nowrap shrink-0 text-left font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,1.6667vw,32px)] leading-[1.1] tracking-normal transition-colors duration-200 cursor-pointer ${
+                    className={`relative pb-[clamp(10px,2.8vw,16px)] lg:pb-[clamp(10px,1.2vw,18px)] whitespace-nowrap shrink-0 text-left font-['Inter_Tight',sans-serif] font-normal text-[clamp(16px,4.6vw,22px)] md:text-[clamp(18px,1.6667vw,32px)] leading-[1.1] tracking-normal transition-colors duration-200 cursor-pointer ${
                       isActive ? "text-white" : "text-[#AEAEAE] hover:text-white/80"
                     }`}
                   >
@@ -475,7 +475,7 @@ const TeamCollectiveSection: FC = () => {
                   key={member.name}
                   className="group flex flex-col md:flex-row md:items-end gap-6 md:gap-[clamp(24px,3.4vw,56px)]"
                 >
-                  <div className="w-full max-w-[354px] md:max-w-none md:w-[clamp(240px,24.5833vw,520px)] shrink-0 aspect-[354/334] bg-[#D7D7D7] overflow-hidden relative">
+                  <div className="w-full max-w-[clamp(280px,88vw,380px)] md:max-w-none md:w-[clamp(240px,24.5833vw,520px)] shrink-0 aspect-[354/334] bg-[#D7D7D7] overflow-hidden relative">
                     <img
                       src={member.image}
                       alt={member.name}
@@ -507,14 +507,14 @@ const TeamCollectiveSection: FC = () => {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(20px,2.7778vw,56px)] gap-y-[clamp(44px,5.5556vw,100px)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(20px,2.7778vw,56px)] gap-y-[clamp(36px,9vw,64px)] md:gap-y-[clamp(44px,5.5556vw,100px)]">
               {LEADERSHIP_TEAM.map((member) => (
                 <TeamPortraitCard
                   key={member.name}
                   member={member}
                   aspectClass="aspect-[273/258]"
                   imageClassName={getTeamImageClass(member)}
-                  className="w-full min-w-0"
+                  className="w-full max-w-[clamp(280px,88vw,380px)] sm:max-w-none min-w-0"
                   compact
                 />
               ))}
@@ -533,14 +533,25 @@ const CroppedStreamVideo: FC<{
   coverAspect?: string
   className?: string
 }> = ({ src, title, paddingTop, coverAspect, className = "" }) => (
-  <div className={`relative overflow-hidden ${className}`}>
+  <div
+    className={`relative overflow-hidden ${className}`}
+    style={!coverAspect ? { containerType: "size" } : undefined}
+  >
     <div
       className={
         coverAspect
           ? "absolute inset-y-0 left-1/2 -translate-x-1/2 h-full"
-          : "absolute inset-x-0 top-1/2 -translate-y-1/2 w-full"
+          : "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
       }
-      style={coverAspect ? { aspectRatio: coverAspect } : { paddingTop }}
+      style={
+        coverAspect
+          ? { aspectRatio: coverAspect }
+          : {
+              width: "max(100%, calc(100cqh * 16 / 9))",
+              height: "max(100%, calc(100cqw * 9 / 16))",
+              minHeight: paddingTop ? undefined : "100%",
+            }
+      }
     >
       <iframe
         src={src}
@@ -565,19 +576,19 @@ const PillarGrid: FC<{
   pillars: { number: string; title: string; description: string }[]
   className?: string
 }> = ({ pillars, className = "" }) => (
-  <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 ${className}`}>
+  <div className={`grid grid-cols-1 md:grid-cols-3 gap-[clamp(28px,8vw,44px)] md:gap-0 ${className}`}>
     {pillars.map((pillar) => {
       const cleanTitle = pillar.title.replace(/\s*-\s*$/, "")
       return (
         <div
           key={pillar.number}
-          className="border-l border-white/30 pl-4 md:pl-12 md:pr-10 flex flex-row items-start gap-4 md:flex-col md:gap-0"
+          className="border-l border-white/30 pl-[clamp(14px,4vw,20px)] md:pl-[clamp(24px,3.3333vw,56px)] md:pr-[clamp(18px,2.7778vw,48px)] flex flex-row items-start gap-[clamp(12px,4vw,20px)] md:flex-col md:gap-0"
         >
-          <span className="font-['Inter_Tight',sans-serif] font-medium text-[26px] md:text-[40px] leading-none text-white shrink-0 w-9 md:w-auto md:mb-14">
+          <span className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-none text-white shrink-0 w-[clamp(30px,9.1vw,44px)] md:w-auto md:mb-[clamp(28px,3.8vw,56px)]">
             {pillar.number}
           </span>
-          <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] min-w-0">
-            <span className="block md:inline text-white font-medium text-[15px] md:text-[14px] leading-[1.2] md:leading-[1.35] mb-2 md:mb-0">
+          <p className="font-['Inter_Tight',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] min-w-0">
+            <span className="block md:inline text-white font-medium text-[clamp(14px,3.8vw,17px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.2] md:leading-[1.35] mb-[clamp(6px,2vw,10px)] md:mb-0">
               {cleanTitle}
               <span className="hidden md:inline"> -</span>
             </span>{" "}
@@ -722,12 +733,12 @@ const AProposPage: FC = () => {
         <Header transparentBg />
 
         {/* 1. HERO / THE IDENTITY */}
-        <section className="w-full pt-[clamp(108px,15.4861vw,260px)] pb-[clamp(56px,9.0278vw,150px)]">
+        <section className="w-full pt-[clamp(96px,27.48vw,124px)] md:pt-[clamp(108px,15.4861vw,260px)] pb-[clamp(48px,14.25vw,72px)] md:pb-[clamp(56px,9.0278vw,150px)]">
           <div className={CONTAINER}>
-            <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(12px,1.1111vw,22px)] text-[#AEAEAE99] mb-[clamp(12px,2.5vw,44px)]">
+            <p className="font-['Inter_Tight',sans-serif] font-normal md:font-medium text-[clamp(11px,3.0534vw,14px)] md:text-[clamp(12px,1.1111vw,22px)] leading-[1.5] md:leading-normal tracking-normal text-[#AEAEAE] md:text-[#AEAEAE99] mb-[clamp(18px,5.598vw,26px)] md:mb-[clamp(12px,2.5vw,44px)]">
               The Identity
             </p>
-            <h1 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(32px,4.1667vw,78px)] text-white leading-[1.1] max-w-[clamp(320px,83.5417vw,1600px)] mb-[clamp(24px,4.7222vw,80px)]">
+            <h1 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(34px,10.687vw,48px)] md:text-[clamp(32px,4.1667vw,78px)] text-white leading-none md:leading-[1.1] tracking-normal max-w-[clamp(300px,88vw,680px)] md:max-w-[clamp(320px,83.5417vw,1600px)] mb-[clamp(22px,6.1vw,36px)] md:mb-[clamp(24px,4.7222vw,80px)]">
               Six Hands, One Horizon : The WAE
               <br className="hidden md:inline" /> Brand Narrative
             </h1>
@@ -735,35 +746,35 @@ const AProposPage: FC = () => {
               src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/6e37838e8c940d80037442060806ec00/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F6e37838e8c940d80037442060806ec00%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
               title="Six Hands, One Horizon — WAE Brand Narrative"
               paddingTop="56.25%"
-              className="w-full aspect-[16/9] md:aspect-[1224/505] bg-[#141414]"
+              className="w-full h-[clamp(185px,49.4vw,320px)] md:h-auto md:aspect-[1224/505] bg-[#141414]"
             />
           </div>
         </section>
       </div>
 
       {/* 2. PROLOGUE : THE GEOMETRY OF SUSTAINABILITY */}
-      <section className="w-full pb-14 md:pb-[102px]">
+      <section className="w-full pb-[clamp(44px,12vw,68px)] md:pb-[clamp(68px,7.0833vw,120px)]">
         <div className={CONTAINER}>
-          <p className="hidden md:block font-['Manrope',sans-serif] font-normal text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+          <p className="hidden md:block font-['Manrope',sans-serif] font-normal text-[clamp(13px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(16px,1.3889vw,24px)]">
             The Geometry of Sustainability
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(28px,8vw,40px)] lg:gap-0">
             <div className="lg:col-span-6 lg:pr-12 lg:border-r lg:border-white/30 flex flex-col justify-between">
-              <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[22px] sm:text-[26px] md:text-[40px] leading-[1.1] text-white">
+              <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,5.6vw,30px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
                 Prologue : The Logic of Six.
               </h2>
-              <div className="mt-[150px] lg:mt-24">
+              <div className="mt-[clamp(64px,32vw,150px)] lg:mt-[clamp(64px,6.6667vw,96px)]">
                 <SixHandsMark />
               </div>
             </div>
 
             <div className="lg:col-span-6 lg:pl-12 flex flex-col">
-              <div className="pb-8 md:pb-[58px] border-b border-white/30">
-                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-4 md:mb-6">
+              <div className="pb-[clamp(24px,8vw,40px)] md:pb-[clamp(40px,4.0278vw,68px)] border-b border-white/30">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(18px,5.1vw,24px)] md:text-[clamp(20px,1.6667vw,32px)] leading-[1.2] text-white mb-[clamp(14px,4vw,20px)] md:mb-[clamp(18px,1.6667vw,28px)]">
                   Six. The perfect number
                 </h3>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
+                <div className="space-y-[clamp(12px,3.8vw,18px)] font-['Inter_Tight',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                   <p>
                     Wholesome in form. Freedom in motion. Balance by Design. It needs nothing outside itself
                     to be complete. <span className="text-white font-bold">Pythagoras</span> read in it the
@@ -778,11 +789,11 @@ const AProposPage: FC = () => {
                 </div>
               </div>
 
-              <div className="pt-8 md:pt-[58px]">
-                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[24px] leading-[1.2] text-white mb-4 md:mb-6">
+              <div className="pt-[clamp(24px,8vw,40px)] md:pt-[clamp(40px,4.0278vw,68px)]">
+                <h3 className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(18px,5.1vw,24px)] md:text-[clamp(20px,1.6667vw,32px)] leading-[1.2] text-white mb-[clamp(14px,4vw,20px)] md:mb-[clamp(18px,1.6667vw,28px)]">
                   The Mark: Six Hands, One Covenant
                 </h3>
-                <div className="space-y-4 font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
+                <div className="space-y-[clamp(12px,3.8vw,18px)] font-['Inter_Tight',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                   <p>
                     The new WAE logo joins six hands in a single form: six commitments, one indivisible purpose.
                   </p>
@@ -834,7 +845,7 @@ const AProposPage: FC = () => {
                   onToggle={() =>
                     toggleSection(showPrologueDetails, setShowPrologueDetails, "prologue-pillars-panel")
                   }
-                  className="mt-[44px]"
+                  className="mt-[clamp(28px,9vw,44px)]"
                 />
               </div>
             </div>
@@ -846,18 +857,18 @@ const AProposPage: FC = () => {
       <CollapsibleSection id="prologue-pillars-panel" expanded={showPrologueDetails}>
         <div className="w-full">
         {/* 3A & 3B: RETAINED & ADDED PILLARS */}
-        <section className="w-full pb-14 md:pb-[102px]">
+        <section className="w-full pb-[clamp(44px,12vw,68px)] md:pb-[clamp(68px,7.0833vw,120px)]">
           <div className={CONTAINER}>
-            <div className="md:border-t md:border-white/30 pt-14 md:pt-[92px]">
-              <p className="font-['Manrope',sans-serif] text-[13px] md:text-[16px] leading-[1.1] text-white mb-4 md:mb-5">
+            <div className="md:border-t md:border-white/30 pt-[clamp(44px,12vw,68px)] md:pt-[clamp(60px,6.3889vw,112px)]">
+              <p className="font-['Manrope',sans-serif] text-[clamp(12px,3.3vw,15px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                 The Pillars
               </p>
 
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-6 mb-10 md:mb-[115px]">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white max-w-[820px]">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-[clamp(14px,4vw,24px)] mb-[clamp(32px,9vw,48px)] md:mb-[clamp(72px,7.9861vw,124px)]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white max-w-[clamp(300px,57vw,820px)]">
                   The Foundation : Three Pillars Retained
                 </h2>
-                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                <p className="font-['Inter_Tight',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[clamp(260px,24.5139vw,420px)]">
                   WAE keeps its three original pillars because they remain the load-bearing structure of
                   sustainability, codified in John Elkington&apos;s{" "}
                   <span className="text-white font-medium">
@@ -866,13 +877,13 @@ const AProposPage: FC = () => {
                 </p>
               </div>
 
-              <PillarGrid pillars={RETAINED_PILLARS} className="mb-14 md:mb-[126px]" />
+              <PillarGrid pillars={RETAINED_PILLARS} className="mb-[clamp(44px,12vw,68px)] md:mb-[clamp(78px,8.75vw,136px)]" />
 
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-6 mb-10 md:mb-[125px]">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white max-w-[650px]">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-[clamp(14px,4vw,24px)] mb-[clamp(32px,9vw,48px)] md:mb-[clamp(78px,8.6806vw,132px)]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white max-w-[clamp(300px,45vw,650px)]">
                   The Evolution : Three Pillars Added
                 </h2>
-                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[353px]">
+                <p className="font-['Inter_Tight',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE] md:max-w-[clamp(260px,24.5139vw,420px)]">
                   The first three pillars define what sustainability must achieve; the three new pillars
                   define how it is secured, sustained and given meaning. WAE adds them to create the hexagon.
                 </p>
@@ -923,7 +934,7 @@ const AProposPage: FC = () => {
 
                 <div className="lg:col-span-7 flex flex-col items-center">
                   <div className="relative w-full max-w-[clamp(460px,48.6111vw,940px)] md:pt-[clamp(28px,2.7778vw,56px)] md:pb-[clamp(40px,4.4444vw,84px)] md:px-[clamp(64px,6.6667vw,140px)] flex items-center justify-center">
-                    <div className="w-full max-w-[300px] sm:max-w-[340px] md:max-w-[clamp(220px,26.6667vw,512px)] aspect-[384/425]">
+                    <div className="w-[clamp(240px,76.3vw,360px)] md:w-full md:max-w-[clamp(220px,26.6667vw,512px)] aspect-[384/425]">
                       <img
                         src={images["a-propos/hexagonal-covenant.png"]}
                         alt="The WAE Hexagonal Covenant"
@@ -949,11 +960,11 @@ const AProposPage: FC = () => {
                   </div>
 
                   {/* Mobile legend */}
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 w-full mt-6 md:hidden text-center">
+                  <div className="grid grid-cols-2 gap-x-[clamp(16px,6vw,28px)] gap-y-[clamp(10px,3vw,16px)] w-full mt-[clamp(18px,6vw,28px)] md:hidden text-center">
                     {HEXAGON_VERTICES.map((vertex) => (
                       <p
                         key={vertex.label}
-                        className="font-['Inter_Tight',sans-serif] text-[12px] text-white/90 leading-[1.3]"
+                        className="font-['Inter_Tight',sans-serif] text-[clamp(11px,3.05vw,14px)] text-white/90 leading-[1.3]"
                       >
                         {vertex.label}
                       </p>
@@ -968,21 +979,21 @@ const AProposPage: FC = () => {
       </CollapsibleSection>
 
       {/* 4. THE ETHOS : WHAT WE HOLD TO BE TRUE */}
-      <section className="w-full pb-14 md:pb-[92px]">
+      <section className="w-full pb-[clamp(44px,12vw,68px)] md:pb-[clamp(64px,6.3889vw,112px)]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-14 md:pt-[82px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+          <div className="border-t border-white/30 pt-[clamp(44px,12vw,68px)] md:pt-[clamp(56px,5.6944vw,96px)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(24px,7vw,36px)] lg:gap-0">
               <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
-                <p className="font-['Inter_Tight',sans-serif] text-[13px] md:text-[16px] leading-[1.1] text-white mb-4 md:mb-5">
+                <p className="font-['Inter_Tight',sans-serif] text-[clamp(12px,3.3vw,15px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                   The Ethos
                 </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[26px] md:text-[40px] leading-[1.1] text-white">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
                   What We Hold to Be True.
                 </h2>
               </div>
 
               <div className="lg:col-span-4 lg:px-12 flex flex-col justify-between">
-                <div className="space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
+                <div className="space-y-[clamp(12px,3.8vw,18px)] font-['Manrope',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                   <p className="text-white font-bold">
                     Jean-Paul Sartre wrote that “existence precedes essence.”
                   </p>
@@ -1010,12 +1021,12 @@ const AProposPage: FC = () => {
                   onToggle={() =>
                     toggleSection(showEthosDetails, setShowEthosDetails, "ethos-manifesto-panel")
                   }
-                  className="mt-[44px]"
+                  className="mt-[clamp(28px,9vw,44px)]"
                 />
               </div>
 
-              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-8 md:gap-10">
-                <div className="space-y-4 font-['Manrope',sans-serif] text-[13px] md:text-[14px] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-[clamp(24px,7vw,40px)]">
+                <div className="space-y-[clamp(12px,3.8vw,18px)] font-['Manrope',sans-serif] text-[clamp(12.5px,3.3vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                   <p>
                     Not sustainability as positioning.
                     <br />
@@ -1030,7 +1041,7 @@ const AProposPage: FC = () => {
                   </p>
                 </div>
 
-                <div className="w-full aspect-[445/334] overflow-hidden">
+                <div className="w-full h-[clamp(210px,65.9vw,360px)] lg:h-auto lg:aspect-[445/334] overflow-hidden">
                   <img
                     src={images["a-propos/ethos-visual.png"]}
                     alt="Architectural perspective symbolizing purpose and movement"
@@ -1062,7 +1073,7 @@ const AProposPage: FC = () => {
               src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/1d389e83fb2d74eea3a16ad53295c292/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F1d389e83fb2d74eea3a16ad53295c292%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
               title="Our Green Is Blue — WAE Manifesto"
               paddingTop="56.25%"
-              className="w-full aspect-[1227/489] bg-[#141414] mb-[clamp(28px,4.3vw,64px)]"
+              className="w-full h-[clamp(185px,49.4vw,320px)] md:h-auto md:aspect-[1227/489] bg-[#141414] mb-[clamp(28px,4.3vw,64px)]"
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-[clamp(24px,4.5vw,84px)] font-['Inter_Tight',sans-serif] text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.38] text-[#AEAEAE]">
@@ -1147,7 +1158,7 @@ const AProposPage: FC = () => {
               </p>
             </div>
 
-            <div className="w-full aspect-[383/479] overflow-hidden bg-[#141414]">
+            <div className="w-full max-w-[clamp(280px,87.8vw,440px)] lg:max-w-none aspect-[383/479] overflow-hidden bg-[#141414]">
               <img
                 src={images["a-propos/mission-2030-visual.png"]}
                 alt="Engineer overlooking circular water treatment reservoir at sunrise"
@@ -1217,7 +1228,7 @@ const AProposPage: FC = () => {
               </p>
             </div>
 
-            <div className="w-full aspect-[355/279] overflow-hidden bg-[#141414]">
+            <div className="w-full h-[clamp(210px,69vw,360px)] lg:h-auto lg:aspect-[355/279] overflow-hidden bg-[#141414]">
               <img
                 src={images["a-propos/value-code-visual.png"]}
                 alt="Circular water reservoir nestled among forested mountains at sunrise"
@@ -1262,7 +1273,7 @@ const AProposPage: FC = () => {
                 </div>
               </div>
 
-              <div className="w-full lg:w-[clamp(420px,45.6944vw,1096px)] lg:self-start shrink-0 aspect-[658/430] bg-black overflow-hidden">
+              <div className="w-full h-[clamp(190px,52vw,360px)] lg:h-auto lg:w-[clamp(420px,45.6944vw,1096px)] lg:self-start shrink-0 lg:aspect-[658/430] bg-black overflow-hidden">
                 <iframe
                   src="https://www.youtube.com/embed/l7fKwtk7G0Q?rel=0"
                   title="The Activist Enterprise — WAE"
@@ -1278,24 +1289,24 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 7. THE MAKING : MAKE IN INDIA */}
-      <section className="w-full pb-20 md:pb-[92px]">
+      <section className="w-full pb-[clamp(48px,14vw,80px)] md:pb-[clamp(64px,6.3889vw,112px)]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
-            <p className="font-['Manrope',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-6">
+          <div className="border-t border-white/30 pt-[clamp(48px,14vw,80px)] md:pt-[clamp(64px,6.3889vw,112px)]">
+            <p className="font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,16px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(18px,5.5vw,26px)]">
               The making
             </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-20 md:pb-[92px]">
-              <div className="lg:col-span-4 flex flex-col justify-between gap-10">
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(28px,8vw,44px)] lg:gap-12 pb-[clamp(48px,14vw,80px)] md:pb-[clamp(64px,6.3889vw,112px)]">
+              <div className="lg:col-span-4 flex flex-col justify-between gap-[clamp(28px,8vw,40px)]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(24px,7.1vw,34px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
                   Make in India
                   <br />
-                  <span className="block whitespace-nowrap text-[clamp(19px,6.2vw,40px)] lg:inline lg:whitespace-normal lg:text-[40px]">
+                  <span className="block whitespace-nowrap text-[clamp(19px,6.2vw,32px)] lg:inline lg:whitespace-normal lg:text-[clamp(28px,2.7778vw,52px)]">
                     Measured against <br className="hidden lg:inline" />
                     the world.
                   </span>
                 </h2>
-                <div className="w-[210px] md:w-[242px] aspect-[242/121]">
+                <div className="w-[clamp(170px,53.4vw,242px)] md:w-[clamp(190px,16.8056vw,280px)] aspect-[242/121]">
                   <img
                     src={images["a-propos/make-in-india-badge.png"]}
                     alt="Make in India"
@@ -1305,7 +1316,7 @@ const AProposPage: FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+              <div className="lg:col-span-4 space-y-[clamp(12px,3.8vw,18px)] font-['Inter_Tight',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                 <p>
                   For WAE, Make in India is not merely about the geography of manufacture; it is about
                   engineering sovereignty—the capability to conceptualise, design, manufacture, digitise and
@@ -1329,7 +1340,7 @@ const AProposPage: FC = () => {
                 </p>
               </div>
 
-              <div className="lg:col-span-4 space-y-4 font-['Inter_Tight',sans-serif] text-[14px] leading-[1.35] text-[#AEAEAE]">
+              <div className="lg:col-span-4 space-y-[clamp(12px,3.8vw,18px)] font-['Inter_Tight',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.35] text-[#AEAEAE]">
                 <p>hardware into connected, measurable and continuously optimisable assets.</p>
                 <p>
                   Across water purification, hydration, dispensing, bottling and process systems, WAE
@@ -1359,10 +1370,10 @@ const AProposPage: FC = () => {
                 src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/47c6176f86780013990c4e69903ef685/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F47c6176f86780013990c4e69903ef685%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
                 title="WAE precision metal manufacturing facility"
                 paddingTop="56.25%"
-                className="w-full aspect-[1227/547] mb-10 md:mb-[62px] bg-[#141414]"
+                className="w-full h-[clamp(185px,49.4vw,320px)] md:h-auto md:aspect-[1227/547] mb-[clamp(32px,8vw,48px)] md:mb-[clamp(44px,4.3vw,62px)] bg-[#141414]"
               />
 
-              <p className="font-['Inter_Tight',sans-serif] font-medium text-[20px] md:text-[40px] leading-[1.2] text-right text-[#AEAEAE99]">
+              <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(18px,5.1vw,28px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.2] text-right text-[#AEAEAE99]">
                 “WAE was built as an activist <span className="text-white">organisation</span>, not a
                 product company. That origin shapes everything: material choices, partnerships, pricing
                 philosophy, and where we deploy.
@@ -1378,23 +1389,23 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 8. THE COLLECTIVE & LEADERSHIP */}
-      <section className="w-full pb-20 md:pb-[92px]">
+      <section className="w-full pb-[clamp(48px,14vw,80px)] md:pb-[clamp(64px,6.3889vw,112px)]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
+          <div className="border-t border-white/30 pt-[clamp(48px,14vw,80px)] md:pt-[clamp(64px,6.3889vw,112px)]">
             {/* Collective Intro */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 md:pb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(28px,8vw,44px)] pb-[clamp(44px,12vw,64px)] md:pb-20">
               <div className="lg:col-span-5 flex flex-col items-start">
-                <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                <p className="font-['Inter_Tight',sans-serif] text-[clamp(13px,3.5vw,16px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                   The Collective
                 </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,5.8vw,28px)] md:text-[40px] leading-[1.1] text-white mb-10 whitespace-nowrap md:whitespace-normal">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(18px,5.8vw,28px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white mb-[clamp(24px,8vw,40px)] whitespace-nowrap md:whitespace-normal">
                   Different minds. <br className="hidden md:inline" />
                   One purpose.
                 </h2>
                 <DarkActionButton href="/careers">Join Team</DarkActionButton>
               </div>
 
-              <div className="lg:col-span-7 border-b border-white/30 pb-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:col-span-7 border-b border-white/30 pb-[clamp(32px,9vw,48px)] grid grid-cols-1 md:grid-cols-2 gap-[clamp(20px,6vw,32px)] md:gap-12 font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                 <div className="space-y-4">
                   <p>
                     WAE is not organised around people who simply work together. It is built around people who
@@ -1427,9 +1438,9 @@ const AProposPage: FC = () => {
             </div>
 
             {/* The Founder */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-16 md:pb-[92px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(28px,8vw,48px)] items-start pb-[clamp(44px,12vw,64px)] md:pb-[clamp(64px,6.3889vw,112px)]">
               <div className="lg:col-span-5">
-                <div className="relative w-full aspect-[458/709] bg-white overflow-hidden">
+                <div className="relative w-full max-w-[clamp(280px,87.8vw,458px)] lg:max-w-none aspect-[458/709] bg-white overflow-hidden">
                   <img
                     src={images["a-propos/founder-vikram-joshe.png"]}
                     alt="A. Vikram Joshe, Managing Director & CEO of WAE"
@@ -1437,16 +1448,16 @@ const AProposPage: FC = () => {
                     className="w-full h-full object-cover object-top"
                   />
                   <div
-                    className="absolute inset-x-0 bottom-0 px-8 md:px-14 pb-9 pt-40"
+                    className="absolute inset-x-0 bottom-0 px-[clamp(20px,8.1vw,56px)] pb-[clamp(20px,7vw,36px)] pt-[clamp(96px,32vw,160px)]"
                     style={{
                       background:
                         "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(15, 15, 15, 1) 100%)",
                     }}
                   >
-                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[24px] md:text-[32px] leading-[1.1] text-white">
+                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(20px,6.1vw,32px)] md:text-[clamp(24px,2.2222vw,36px)] leading-[1.1] text-white">
                       A. Vikram Joshe
                     </h3>
-                    <p className="mt-3 font-['Manrope',sans-serif] font-normal text-[15px] md:text-[18px] leading-[1.1] text-[#AEAEAE]">
+                    <p className="mt-[clamp(6px,2.5vw,12px)] font-['Manrope',sans-serif] font-normal text-[clamp(13px,3.8vw,18px)] md:text-[clamp(15px,1.25vw,20px)] leading-[1.1] text-[#AEAEAE]">
                       Managing Director &amp; CEO
                     </p>
                   </div>
@@ -1454,12 +1465,12 @@ const AProposPage: FC = () => {
               </div>
 
               <div className="lg:col-span-7 flex flex-col justify-between h-full">
-                <div className="flex items-start justify-between gap-4 mb-16 md:mb-28">
+                <div className="flex items-start justify-between gap-4 mb-[clamp(36px,12vw,64px)] md:mb-28">
                   <div>
-                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                    <h3 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(24px,7.1vw,34px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
                       The Founder
                     </h3>
-                    <p className="mt-4 font-['Manrope',sans-serif] font-normal text-[16px] md:text-[18px] leading-[1.1] text-[#AEAEAE]">
+                    <p className="mt-[clamp(10px,3vw,16px)] font-['Manrope',sans-serif] font-normal text-[clamp(14px,4vw,18px)] md:text-[clamp(15px,1.25vw,20px)] leading-[1.1] text-[#AEAEAE]">
                       The Territory Ahead
                     </p>
                   </div>
@@ -1470,15 +1481,15 @@ const AProposPage: FC = () => {
                   />
                 </div>
 
-                <div className="border-b border-white/30 pb-14 md:pb-20">
-                  <p className="font-['Manrope',sans-serif] font-bold text-[17px] md:text-[20px] leading-[1.3] text-white mb-9">
+                <div className="border-b border-white/30 pb-[clamp(36px,11vw,56px)] md:pb-20">
+                  <p className="font-['Manrope',sans-serif] font-bold text-[clamp(15px,4.3vw,20px)] md:text-[clamp(17px,1.3889vw,24px)] leading-[1.3] text-white mb-[clamp(22px,7vw,36px)]">
                     Mark Twain ends Huckleberry Finn with an irresistible instinct: “to light out for the
                     Territory ahead of the rest.” I have always found something profoundly entrepreneurial in
                     that thought—the willingness to leave the familiar before certainty has arrived. That, in
                     many ways, is how I see WAE.
                   </p>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(20px,6vw,32px)] md:gap-12 font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                     <div className="space-y-4">
                       <p>
                         Our territory ahead is not geographic. It lies at the unexplored intersections of
@@ -1524,20 +1535,20 @@ const AProposPage: FC = () => {
       </section>
 
       {/* 9. THE CODE : THE ARCHITECTURE OF RESPONSIBILITY */}
-      <section className="w-full pb-20 md:pb-[130px]">
+      <section className="w-full pb-[clamp(56px,15vw,88px)] md:pb-[clamp(88px,9.0278vw,150px)]">
         <div className={CONTAINER}>
-          <div className="border-t border-white/30 pt-20 md:pt-[92px]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
-              <div className="lg:col-span-3 lg:pr-8 flex flex-col justify-between gap-12">
+          <div className="border-t border-white/30 pt-[clamp(48px,14vw,80px)] md:pt-[clamp(64px,6.3889vw,112px)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(32px,9vw,48px)] lg:gap-0">
+              <div className="lg:col-span-3 lg:pr-8 flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
                 <div>
-                  <p className="font-['Inter_Tight',sans-serif] text-[14px] md:text-[16px] leading-[1.1] text-white mb-5">
+                  <p className="font-['Inter_Tight',sans-serif] text-[clamp(13px,3.5vw,16px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                     The Code
                   </p>
-                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[28px] md:text-[40px] leading-[1.1] text-white">
+                  <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(24px,7.1vw,34px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
                     The Architecture of Responsibility
                   </h2>
                 </div>
-                <p className="font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+                <p className="font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                   Governance at WAE is the discipline through which purpose acquires accountability. It
                   defines how authority is exercised, decisions are challenged, risks are governed and
                   commitments are translated into measurable action. Our approach integrates ethical
@@ -1545,8 +1556,8 @@ const AProposPage: FC = () => {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 lg:px-8 flex flex-col justify-between gap-12">
-                <div className="relative w-full max-w-[384px] aspect-[384/445] overflow-hidden">
+              <div className="lg:col-span-5 lg:px-8 flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
+                <div className="relative w-full max-w-[clamp(280px,88vw,420px)] lg:max-w-[clamp(280px,26.6667vw,480px)] aspect-[384/445] overflow-hidden">
                   <img
                     src={images["a-propos/the-code-visual.png"]}
                     alt="Classical philosopher statue representing ethical governance"
@@ -1557,18 +1568,18 @@ const AProposPage: FC = () => {
                 </div>
 
                 <div>
-                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[22px] md:text-[32px] leading-[1.2] text-[#AEAEAE]">
+                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(20px,5.6vw,28px)] md:text-[clamp(24px,2.2222vw,42px)] leading-[1.2] text-[#AEAEAE]">
                     “If it is not <span className="text-white">right</span>, do not{" "}
                     <span className="text-white">do it</span>; if it is not{" "}
                     <span className="text-white">true</span>, do not say it.”
                   </p>
-                  <p className="mt-6 font-['Inter_Tight',sans-serif] font-medium text-[14px] text-white">
+                  <p className="mt-[clamp(16px,4.5vw,24px)] font-['Inter_Tight',sans-serif] font-medium text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] text-white">
                     -Marcus Aurelius, Meditations, XII.17
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 lg:border-l lg:border-white/30 lg:pl-12 space-y-4 font-['Manrope',sans-serif] text-[14px] leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:col-span-4 lg:border-l lg:border-white/30 lg:pl-12 space-y-[clamp(12px,3.8vw,18px)] font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                 <p>
                   regulatory discipline, stakeholder responsibility and long-term stewardship ensuring that
                   growth never outruns accountability.
