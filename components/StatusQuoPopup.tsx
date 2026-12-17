@@ -95,41 +95,40 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
             exit={{ opacity: 0, x: 24 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
             className={`pointer-events-auto
-              w-[calc(100vw-24px)] max-w-[426px] md:w-[clamp(320px,29.58vw,426px)]
+              w-[clamp(280px,calc(100vw-24px),426px)] md:w-[clamp(320px,29.58vw,540px)]
               bg-[#094063]
-              px-[clamp(16px,1.39vw,20px)] py-[clamp(18px,2.76vh,24px)]
+              px-[clamp(14px,3.8vw,20px)] md:px-[clamp(16px,1.39vw,24px)] py-[clamp(14px,2.4svh,24px)]
               shadow-[0_8px_32px_rgba(0,0,0,0.36)]
               ${className}`}
           >
-            <div className="flex items-start gap-[clamp(16px,1.39vw,20px)]">
-              {/* Top-left Circle 36x36 with 24x24 icon */}
-              <div className="w-[36px] h-[36px] min-w-[36px] min-h-[36px] rounded-full bg-[#1D668F] flex items-center justify-center shrink-0">
+            <div className="flex items-start gap-[clamp(12px,3.8vw,20px)] md:gap-[clamp(14px,1.39vw,24px)]">
+              {/* Top-left Circle with icon */}
+              <div className="w-[clamp(30px,9.16vw,38px)] h-[clamp(30px,9.16vw,38px)] md:w-[clamp(32px,2.5vw,44px)] md:h-[clamp(32px,2.5vw,44px)] rounded-full bg-[#1D668F] flex items-center justify-center shrink-0">
                 <Image
                   src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/7e9a75c2-ffd4-400a-08c0-a54aac4a4200/public"
                   alt="Status Quo Announcement"
                   width={24}
                   height={24}
-                  className="w-[24px] h-[24px] object-contain"
+                  className="w-[clamp(20px,6.1vw,25px)] h-[clamp(20px,6.1vw,25px)] md:w-[clamp(20px,1.67vw,28px)] md:h-[clamp(20px,1.67vw,28px)] object-contain"
                   priority
                 />
               </div>
 
               {/* Right Column: Title + Cross, Body Text, Continue Browsing */}
               <div className="flex-1 min-w-0 flex flex-col justify-between">
-                {/* Top Header Row: Headline + 11.3x11.3 Cross */}
-                <div className="flex items-center justify-between gap-2">
+                {/* Top Header Row: Headline + Cross */}
+                <div className="flex items-center justify-between gap-[clamp(6px,2vw,10px)]">
                   <h3
                     style={{
                       fontFamily: "'Manrope', sans-serif",
                       fontWeight: 400,
                       fontStyle: "normal",
-                      fontSize: "12px",
                       lineHeight: "100%",
                       letterSpacing: "0%",
                       verticalAlign: "middle",
                       color: "#FFFFFF",
                     }}
-                    className="text-[12px] font-normal leading-[100%] text-white text-left m-0"
+                    className="text-[clamp(11px,3.05vw,13px)] md:text-[clamp(11px,0.833vw,15px)] font-normal leading-[100%] text-white text-left m-0"
                   >
                     We’re here to disrupt the status quo !
                   </h3>
@@ -138,16 +137,13 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
                     type="button"
                     onClick={handleDismiss}
                     aria-label="Close"
-                    className="text-white hover:opacity-75 transition-opacity p-0 shrink-0 cursor-pointer focus:outline-none flex items-center justify-center"
-                    style={{ width: "11.3px", height: "11.3px" }}
+                    className="w-[clamp(10px,2.88vw,13px)] h-[clamp(10px,2.88vw,13px)] md:w-[clamp(10px,0.785vw,14px)] md:h-[clamp(10px,0.785vw,14px)] text-white hover:opacity-75 transition-opacity p-0 shrink-0 cursor-pointer focus:outline-none flex items-center justify-center"
                   >
                     <svg
-                      width="11.3"
-                      height="11.3"
                       viewBox="0 0 11.3 11.3"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
-                      style={{ width: "11.3px", height: "11.3px" }}
+                      className="w-full h-full"
                     >
                       <path
                         d="M1 1L10.3 10.3M1 10.3L10.3 1"
@@ -165,14 +161,12 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
                     fontFamily: "'Manrope', sans-serif",
                     fontWeight: 400,
                     fontStyle: "normal",
-                    fontSize: "12px",
                     lineHeight: "130%",
                     letterSpacing: "0%",
                     verticalAlign: "middle",
                     color: "#AEAEAE",
-                    maxWidth: "calc(100% - 36.3px)",
                   }}
-                  className="mt-[clamp(8px,1vh,12px)] mb-[clamp(10px,1.2vh,14px)] text-left"
+                  className="text-[clamp(11px,3.05vw,13px)] md:text-[clamp(11px,0.833vw,15px)] max-w-[calc(100%-clamp(28px,9vw,40px))] mt-[clamp(8px,1vh,12px)] mb-[clamp(10px,1.2vh,14px)] text-left"
                 >
                   Our new website traces the origins of WAE’s water activism. We began by challenging how water is treated, delivered and consumed. We’re continuously engineering better ways to do all three.
                   <br />
@@ -187,13 +181,12 @@ export default function StatusQuoPopup({ className = "" }: StatusQuoPopupProps) 
                     fontFamily: "'Manrope', sans-serif",
                     fontWeight: 600,
                     fontStyle: "normal",
-                    fontSize: "12px",
                     lineHeight: "100%",
                     letterSpacing: "0%",
                     verticalAlign: "middle",
                     color: "#FFFFFF",
                   }}
-                  className="text-[12px] font-semibold leading-[100%] text-white text-left hover:underline underline-offset-4 transition-all cursor-pointer w-fit p-0 focus:outline-none"
+                  className="text-[clamp(11px,3.05vw,13px)] md:text-[clamp(11px,0.833vw,15px)] font-semibold leading-[100%] text-white text-left hover:underline underline-offset-4 transition-all cursor-pointer w-fit p-0 focus:outline-none"
                 >
                   Continue browsing...
                 </button>

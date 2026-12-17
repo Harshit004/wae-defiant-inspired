@@ -7,7 +7,8 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 // Shared container class for consistent margins across all screens
-const containerClass = "w-full px-[24px] md:px-[7.5vw]"
+const containerClass = "w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw]"
+const HEADER_LOGO_URL = "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d02a4070-e811-4f3e-1673-29156646d000/public"
 
 interface MenuItem {
     text: string
@@ -85,30 +86,30 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
     return (
         <>
             <div>
-                <header ref={headerRef} className="w-full absolute top-0 left-0 z-50 pb-5 text-white" style={{ backgroundColor: transparentBg ? 'transparent' : '#0D0D0D' }}>
+                <header ref={headerRef} className="w-full absolute top-0 left-0 z-50 pb-[clamp(14px,4vw,20px)] md:pb-[clamp(16px,1.39vw,24px)] text-white" style={{ backgroundColor: transparentBg ? 'transparent' : '#0D0D0D' }}>
                     <div className={containerClass}>
                         {/* Mobile Header */}
-                        <div className="md:hidden flex justify-between items-center pt-[20px] pb-[16px]">
+                        <div className="md:hidden flex justify-between items-center pt-[clamp(14px,5.09vw,22px)] pb-[clamp(12px,4.07vw,18px)]">
                             <Link href="/">
                                 <Image
-                                    src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                    src={HEADER_LOGO_URL}
                                     alt="WAE Logo"
                                     width={37}
                                     height={40}
                                     priority
-                                    className="w-[37px] h-[40px]"
+                                    className="w-[clamp(30px,9.41vw,44px)] h-auto aspect-[37/40] object-contain"
                                 />
                             </Link>
                             <button
                                 type="button"
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                className="text-white p-2 focus:outline-none cursor-pointer"
+                                className="text-white p-[clamp(6px,2vw,10px)] focus:outline-none cursor-pointer"
                                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                             >
                                 {mobileMenuOpen ? (
-                                    <X size={24} strokeWidth={1.5} className="text-white" />
+                                    <X className="w-[clamp(20px,6.1vw,26px)] h-[clamp(20px,6.1vw,26px)] text-white" strokeWidth={1.5} />
                                 ) : (
-                                    <svg width="21.5" height="19.5" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <svg viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[clamp(18px,5.47vw,24px)] h-auto aspect-[22/20]">
                                         <path d="M1 1.5H20.5M1 9.5H20.5M1 17.5H20.5" stroke="white" strokeWidth="2" strokeLinecap="round" />
                                     </svg>
                                 )}
@@ -116,38 +117,38 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                         </div>
                         
                         {/* Mobile Header Full-Width Divider */}
-                        <div className="md:hidden absolute top-[76px] left-0 right-0 border-b border-[#FFFFFF4D]" />
+                        <div className="md:hidden absolute left-0 right-0 border-b border-[#FFFFFF4D]" />
 
                         {/* Mobile Slide-In Full-Screen Menu */}
                         <div
-                            className={`md:hidden fixed inset-0 z-[100] bg-[#000000] text-white overflow-y-auto px-[24px] transition-transform duration-300 ease-in-out ${
+                            className={`md:hidden fixed inset-0 z-[100] bg-[#000000] text-white overflow-y-auto px-[clamp(16px,6.1vw,32px)] transition-transform duration-300 ease-in-out ${
                                 mobileMenuOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
                             }`}
                         >
                             {/* Header Row inside Menu */}
-                            <div className="flex justify-between items-center pt-[20px] pb-[16px]">
+                            <div className="flex justify-between items-center pt-[clamp(14px,5.09vw,22px)] pb-[clamp(12px,4.07vw,18px)]">
                                 <Link href="/" onClick={() => setMobileMenuOpen(false)}>
                                     <Image
-                                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                        src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
                                         width={37}
                                         height={40}
                                         priority
-                                        className="w-[37px] h-[40px]"
+                                        className="w-[clamp(30px,9.41vw,44px)] h-auto aspect-[37/40] object-contain"
                                     />
                                 </Link>
                                 <button
                                     type="button"
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="text-white p-2 focus:outline-none cursor-pointer"
+                                    className="text-white p-[clamp(6px,2vw,10px)] focus:outline-none cursor-pointer"
                                     aria-label="Close menu"
                                 >
-                                    <X size={24} strokeWidth={1.5} className="text-white" />
+                                    <X className="w-[clamp(20px,6.1vw,26px)] h-[clamp(20px,6.1vw,26px)] text-white" strokeWidth={1.5} />
                                 </button>
                             </div>
 
-                            {/* 21px gap under the header */}
-                            <div className="mt-[21px] flex justify-between items-start w-full">
+                            {/* Clamped gap under the header */}
+                            <div className="mt-[clamp(16px,5.34vw,24px)] flex justify-between items-start w-full">
                                 {/* Left Column: ORIGIN */}
                                 <div className="flex flex-col">
                                     <span
@@ -155,7 +156,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 400,
-                                            fontSize: "10.5px",
+                                            fontSize: "clamp(9.5px, 2.67vw, 12px)",
                                             lineHeight: "105%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -164,11 +165,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         ORIGIN
                                     </span>
                                     <div
-                                        className="mt-[8px]"
+                                        className="mt-[clamp(6px,2.04vw,10px)]"
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "12.5px",
+                                            fontSize: "clamp(11px, 3.18vw, 14px)",
                                             lineHeight: "120%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -179,13 +180,13 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 </div>
 
                                 {/* Right Column: OBJECTIVE */}
-                                <div className="flex flex-col items-start" style={{ width: "29.227vw", minWidth: "120px" }}>
+                                <div className="flex flex-col items-start w-[clamp(120px,29.23vw,180px)]">
                                     <span
                                         className="uppercase"
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 400,
-                                            fontSize: "10.5px",
+                                            fontSize: "clamp(9.5px, 2.67vw, 12px)",
                                             lineHeight: "105%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -194,11 +195,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         OBJECTIVE
                                     </span>
                                     <div
-                                        className="mt-[8px]"
+                                        className="mt-[clamp(6px,2.04vw,10px)]"
                                         style={{
                                             fontFamily: "'Inter Tight', sans-serif",
                                             fontWeight: 500,
-                                            fontSize: "12.5px",
+                                            fontSize: "clamp(11px, 3.18vw, 14px)",
                                             lineHeight: "120%",
                                             letterSpacing: "0%",
                                             color: "#FFFFFF",
@@ -209,17 +210,17 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 </div>
                             </div>
 
-                            {/* 47px gap before INSIDE WAE */}
-                            <div className="mt-[47px]">
+                            {/* Clamped gap before INSIDE WAE */}
+                            <div className="mt-[clamp(32px,11.96vw,52px)]">
                                 {mobileMenuSections.map((sec, secIdx) => (
-                                    <div key={secIdx} className="mb-[30px]">
+                                    <div key={secIdx} className="mb-[clamp(22px,7.63vw,34px)]">
                                         {/* Section Header */}
                                         <span
                                             className="uppercase block"
                                             style={{
                                                 fontFamily: "'Inter Tight', sans-serif",
                                                 fontWeight: 400,
-                                                fontSize: "10.5px",
+                                                fontSize: "clamp(9.5px, 2.67vw, 12px)",
                                                 lineHeight: "105%",
                                                 letterSpacing: "0%",
                                                 color: "#FFFFFF",
@@ -228,19 +229,19 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                             {sec.category}
                                         </span>
 
-                                        {/* 12px gap, horizontal divider, 12px gap */}
-                                        <div className="mt-[12px] mb-[12px] w-full h-[1px] bg-white/20" />
+                                        {/* Clamped gap, horizontal divider, clamped gap */}
+                                        <div className="my-[clamp(10px,3.05vw,14px)] w-full h-[1px] bg-white/20" />
 
-                                        {/* Menu Items with 6px gap */}
-                                        <div className="flex flex-col gap-[6px]">
+                                        {/* Menu Items with clamped gap */}
+                                        <div className="flex flex-col gap-[clamp(4px,1.53vw,8px)]">
                                             {sec.items.map((item, itemIdx) => (
                                                 item.isDeadLink ? (
-                                                    <div key={itemIdx} className="flex items-center gap-3 cursor-default select-none">
+                                                    <div key={itemIdx} className="flex items-center gap-[clamp(8px,3.05vw,14px)] cursor-default select-none">
                                                         <span
                                                             style={{
                                                                 fontFamily: "'Inter Tight', sans-serif",
                                                                 fontWeight: 400,
-                                                                fontSize: "20.5px",
+                                                                fontSize: "clamp(18px, 5.22vw, 24px)",
                                                                 lineHeight: "105%",
                                                                 letterSpacing: "0%",
                                                                 color: "#AEAEAE",
@@ -252,7 +253,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                                             src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/18f6211c-9bbc-42d0-5640-8d5589020800/public"
                                                             alt="Coming Soon"
                                                             style={{
-                                                                height: "20px",
+                                                                height: "clamp(16px, 5.09vw, 22px)",
                                                                 aspectRatio: "65 / 14",
                                                                 objectFit: "contain",
                                                                 display: "inline-block",
@@ -267,7 +268,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                                         style={{
                                                             fontFamily: "'Inter Tight', sans-serif",
                                                             fontWeight: 400,
-                                                            fontSize: "20.5px",
+                                                            fontSize: "clamp(18px, 5.22vw, 24px)",
                                                             lineHeight: "105%",
                                                             letterSpacing: "0%",
                                                             color: "#FFFFFF",
@@ -284,32 +285,32 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                             </div>
 
                             {/* Bottom extra padding */}
-                            <div className="pb-[40px]" />
+                            <div className="pb-[clamp(28px,10.18vw,44px)]" />
                         </div>
 
                         {/* Desktop Header */}
-                        <div className="hidden md:grid grid-cols-[auto_minmax(0.75rem,1.1fr)_auto_minmax(0.75rem,1.1fr)_auto_minmax(1rem,1.2fr)_auto_minmax(0.75rem,1fr)_auto_minmax(0.75rem,0.9fr)_auto] items-start pt-[30px]">
+                        <div className="hidden md:grid grid-cols-[auto_minmax(0.75rem,1.1fr)_auto_minmax(0.75rem,1.1fr)_auto_minmax(1rem,1.2fr)_auto_minmax(0.75rem,1fr)_auto_minmax(0.75rem,0.9fr)_auto] items-start pt-[clamp(20px,2.08vw,36px)]">
                             {/* Headings */}
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>PERSONA</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>PERSONA</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ORIGIN</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ORIGIN</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>OBJECTIVE</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>OBJECTIVE</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>INSIDE WAE</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>INSIDE WAE</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>RESPONSIBILITY</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>RESPONSIBILITY</div>
                             <div></div>
-                            <div className="uppercase pb-[10px] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ETCETERA</div>
+                            <div className="uppercase pb-[clamp(6px,0.694vw,12px)] flex items-center" style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: "clamp(12.5px, calc(0.833vw + 0.5px), 20.5px)", lineHeight: "100%" }}>ETCETERA</div>
 
                             {/* Divider */}
-                            <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[10px]" />
+                            <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[clamp(6px,0.694vw,12px)]" />
 
                             {/* Logo */}
-                            <div className="row-span-6 flex flex-col justify-start pt-1 w-[clamp(64px,4.44vw,100px)] relative group z-20">
+                            <div className="row-span-6 flex flex-col justify-start pt-[clamp(2px,0.28vw,6px)] w-[clamp(64px,4.44vw,100px)] relative group z-20">
                                 <Link href="/">
                                     <Image
-                                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                        src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
                                         width={96}
                                         height={100}
@@ -317,9 +318,9 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                         className="w-[clamp(64px,4.44vw,100px)] h-auto object-contain"
                                     />
                                 </Link>
-                                <div className="absolute left-[clamp(32px,2.22vw,50px)] top-[clamp(85px,6vw,130px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[50px] pointer-events-none w-[clamp(240px,18vw,360px)]">
-                                    <div className="w-[1px] bg-[#666666] h-[45px]"></div>
-                                    <div className="ml-[10px] w-max max-w-[clamp(201px,16vw,320px)]" style={{
+                                <div className="absolute left-[clamp(32px,2.22vw,50px)] top-[clamp(85px,6vw,130px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[clamp(40px,3.47vw,56px)] pointer-events-none w-[clamp(240px,18vw,360px)]">
+                                    <div className="w-[1px] bg-[#666666] h-[clamp(36px,3.125vw,50px)]"></div>
+                                    <div className="ml-[clamp(8px,0.694vw,12px)] w-max max-w-[clamp(201px,16vw,320px)]" style={{
                                         fontFamily: "'Manrope', sans-serif",
                                         fontWeight: 500,
                                         fontSize: "clamp(10.5px, calc(0.694vw + 0.5px), 15.5px)",
@@ -387,7 +388,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     >
                                         {productsItems[i] ? (
                                             <Link href={productsItems[i].href || "#"} className="contents">
-                                                <div className="c--anim-btn pb-2">
+                                                <div className="c--anim-btn pb-[clamp(5px,0.556vw,10px)]">
                                                     <div className="text-container">
                                                         <span className="c-anim-btn">{productsItems[i].text}</span>
                                                         <span className="block">{productsItems[i].text}</span>
@@ -439,7 +440,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                                 </div>
                                             ) : (
                                                 <Link href={blueprintItems[i].href || "#"} className="contents">
-                                                    <div className="c--anim-btn pb-2">
+                                                    <div className="c--anim-btn pb-[clamp(5px,0.556vw,10px)]">
                                                         <div className="text-container">
                                                             <span className="c-anim-btn">{blueprintItems[i].text}</span>
                                                             <span className="block">{blueprintItems[i].text}</span>
@@ -475,7 +476,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     >
                                         {etceteraItems[i] ? (
                                             <Link href={etceteraItems[i].href || "#"} className="contents">
-                                                <div className="c--anim-btn pb-2">
+                                                <div className="c--anim-btn pb-[clamp(5px,0.556vw,10px)]">
                                                     <div className="text-container">
                                                         <span className="c-anim-btn">{etceteraItems[i].text}</span>
                                                         <span className="block">{etceteraItems[i].text}</span>
@@ -499,7 +500,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     </div>
 
                                     {/* Spanning border */}
-                                    <div className="col-span-5 border-b border-[#FFFFFF4D] mb-2"></div>
+                                    <div className="col-span-5 border-b border-[#FFFFFF4D] mb-[clamp(5px,0.556vw,10px)]"></div>
                                 </Fragment>
                             ))}
                         </div>

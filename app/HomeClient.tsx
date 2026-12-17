@@ -99,7 +99,7 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", di
       onMouseLeave={() => setHovered(false)}
       className={
         mobileCompact
-          ? "w-fit h-[32px] px-[8px] py-[6px] gap-[8px] text-[12px] md:h-auto md:px-[16px] md:py-[10.5px] md:gap-[0.55vw] md:text-[10px]"
+          ? "w-fit h-[clamp(28px,8.14vw,36px)] px-[clamp(7px,2.04vw,10px)] py-[clamp(5px,1.53vw,8px)] gap-[clamp(6px,2.04vw,10px)] text-[clamp(11px,3.05vw,13px)] md:h-auto md:px-[clamp(12px,1.11vw,20px)] md:py-[clamp(8px,0.73vw,13px)] md:gap-[clamp(6px,0.55vw,10px)] md:text-[clamp(10px,0.694vw,14px)]"
           : "w-fit "
       }
       style={{
@@ -110,9 +110,9 @@ const HoverButton: FC<HoverButtonProps> = ({ children, href, theme = "light", di
         ...(mobileCompact
           ? {}
           : {
-            gap: "0.55vw",
-            padding: "10.5px 16px",
-            fontSize: "10px",
+            gap: "clamp(6px, 0.55vw, 10px)",
+            padding: "clamp(8px, 0.73vw, 13px) clamp(12px, 1.11vw, 20px)",
+            fontSize: "clamp(10px, 0.694vw, 14px)",
           }),
         fontFamily: "'Manrope', sans-serif",
         fontWeight: 500,
@@ -708,7 +708,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
               {currentSlide === 0 ? (
                 <>
                   {/* Art-directed Background: mobile preloads mobile PNG only; desktop loads crisp vector SVG */}
-                  <div className="absolute top-[107px] bottom-0 md:top-[130px] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-40 md:opacity-95">
+                  <div className="absolute top-[clamp(82px,27.2vw,120px)] bottom-0 md:top-[clamp(96px,9.03vw,150px)] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-40 md:opacity-95">
                     <LightweightRipple
                       mobileImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
                       desktopImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
@@ -719,17 +719,17 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[min(22svh,190px)] md:justify-center md:pt-[30px] pb-[30px]">
-                    <div className="w-full px-[24px] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-center md:pt-[clamp(20px,2.08vw,36px)] pb-[clamp(20px,3svh,32px)]">
+                    <div className="w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
                       <div
-                        className="w-[316px] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
+                        className="w-[clamp(260px,80.4vw,380px)] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
                         style={{
                           color: "#FFFFFF",
                           fontFamily: "'Inter Tight', sans-serif",
                         }}
                       >
                         <h1
-                          className="text-[clamp(40px,13.74vw,54px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
+                          className="text-[clamp(38px,13.74vw,58px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -738,9 +738,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         >
                           We&apos;re here <br />to disrupt the <br />status quo!
                         </h1>
-                        <div className="h-[22px] md:h-[clamp(12px,1.5vw,22px)]" />
+                        <div className="h-[clamp(16px,5.6vw,26px)] md:h-[clamp(12px,1.5vw,22px)]" />
                         <p
-                          className="text-[clamp(22px,7.63vw,30px)] md:text-[30px] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
+                          className="text-[clamp(22px,7.63vw,32px)] md:text-[clamp(20px,2.0833vw,38px)] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -824,9 +824,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                   {/* Mobile Slide Content (Figma 13571:3413 / 3705 / 3508 / 3603) */}
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
-                    <div className="px-[24px] w-full pt-[min(22svh,190px)]">
+                    <div className="px-[clamp(16px,6.1vw,32px)] w-full pt-[clamp(120px,22svh,190px)]">
                       <div
-                        className={`flex flex-col gap-[22px] ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[345px]" : "max-w-[316px]"
+                        className={`flex flex-col gap-[clamp(16px,5.6vw,26px)] ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[clamp(280px,87.8vw,420px)]" : "max-w-[clamp(260px,80.4vw,380px)]"
                           }`}
                       >
                         {HERO_SLIDES[currentSlide].headline && (
@@ -835,7 +835,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: 500,
-                              fontSize: "clamp(40px, 13.74vw, 54px)",
+                              fontSize: "clamp(38px, 13.74vw, 58px)",
                               lineHeight: "105%",
                             }}
                           >
@@ -845,10 +845,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                         {HERO_SLIDES[currentSlide].id === 2 ? (
                           <div
-                            className="flex flex-col gap-[16px]"
+                            className="flex flex-col gap-[clamp(12px,4.07vw,20px)]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
-                              fontSize: "16px",
+                              fontSize: "clamp(14px, 4.07vw, 18px)",
                               lineHeight: "115%",
                               color: "#C1C1C1",
                             }}
@@ -869,8 +869,8 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                                 fontWeight: 400,
                                 fontSize:
                                   HERO_SLIDES[currentSlide].id === 3
-                                    ? "clamp(22px, 7.12vw, 28px)"
-                                    : "30px",
+                                    ? "clamp(22px, 7.12vw, 30px)"
+                                    : "clamp(22px, 7.63vw, 32px)",
                                 lineHeight:
                                   HERO_SLIDES[currentSlide].id === 4
                                     ? "100%"
@@ -890,10 +890,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                     {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
                     {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
                       <div
-                        className="absolute left-[28px] bottom-[clamp(48px,8.4svh,72px)] max-w-[288px]"
+                        className="absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(48px,8.4svh,72px)] max-w-[clamp(240px,73.3vw,340px)]"
                         style={{
                           fontFamily: "'Inter Tight', sans-serif",
-                          fontSize: "12px",
+                          fontSize: "clamp(11px, 3.05vw, 13px)",
                           lineHeight: "140%",
                           color: "#FFFFFF",
                         }}
@@ -907,11 +907,11 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                     {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
                     {HERO_SLIDES[currentSlide].id === 3 && (
                       <div
-                        className="absolute left-[24px] bottom-[clamp(40px,5svh,46px)] max-w-[239px]"
+                        className="absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(40px,5svh,46px)] max-w-[clamp(210px,60.8vw,280px)]"
                         style={{
                           fontFamily: "'Inter Tight', sans-serif",
                           fontWeight: 400,
-                          fontSize: "16px",
+                          fontSize: "clamp(14px, 4.07vw, 18px)",
                           lineHeight: "115%",
                           color: "#C1C1C1",
                         }}
@@ -942,7 +942,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           width={88}
                           height={62}
                           unoptimized
-                          className="w-[88px] h-[62px] object-contain"
+                          className="w-[clamp(64px,6.11vw,112px)] h-auto aspect-[88/62] object-contain"
                         />
                       </div>
                     )}
@@ -1041,7 +1041,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 700,
                                 fontStyle: "normal",
-                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                fontSize: "clamp(11px, 0.97vw, 16px)",
                                 lineHeight: "140%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
@@ -1056,7 +1056,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 400,
                                 fontStyle: "normal",
-                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                fontSize: "clamp(11px, 0.97vw, 16px)",
                                 lineHeight: "140%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
@@ -1071,7 +1071,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 400,
                                 fontStyle: "normal",
-                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                fontSize: "clamp(11px, 0.97vw, 16px)",
                                 lineHeight: "140%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
@@ -1091,7 +1091,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 400,
                                 fontStyle: "normal",
-                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                fontSize: "clamp(11px, 0.97vw, 16px)",
                                 lineHeight: "140%",
                                 letterSpacing: "0%",
                                 color: "#B5B5B5",
@@ -1105,12 +1105,12 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             </div>
                             {HERO_SLIDES[currentSlide].footnote!.hashtag && (
                               <p
-                                className="mt-3"
+                                className="mt-[clamp(8px,0.83vw,14px)]"
                                 style={{
                                   fontFamily: "'Inter Tight', sans-serif",
                                   fontWeight: 700,
                                   fontStyle: "normal",
-                                  fontSize: "clamp(12px, 0.97vw, 14px)",
+                                  fontSize: "clamp(11px, 0.97vw, 16px)",
                                   lineHeight: "140%",
                                   letterSpacing: "0%",
                                   color: "#FFFFFF",
@@ -1186,32 +1186,32 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
           <div className="absolute inset-0 pointer-events-none z-[25]">
-            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(168px,22.3svh,190px)] md:pb-8">
-              {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
+            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[clamp(16px,6.1vw,32px)] md:px-0 pb-[clamp(140px,22.3svh,190px)] md:pb-[clamp(24px,2.22vw,40px)]">
+              {/* Left Nav Arrow - clamped from left screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handlePrevNav}
                 aria-label="Previous slide"
-                className="hidden md:block pointer-events-auto absolute left-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute left-[clamp(20px,3.06vw,56px)] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(20px,1.67vw,30px)] h-[clamp(20px,1.67vw,30px)]">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
 
-              {/* Right Nav Arrow - 44px from right screen edge, middle of screen (desktop) */}
+              {/* Right Nav Arrow - clamped from right screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handleNextNav}
                 aria-label="Next slide"
-                className="hidden md:block pointer-events-auto absolute right-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute right-[clamp(20px,3.06vw,56px)] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(20px,1.67vw,30px)] h-[clamp(20px,1.67vw,30px)]">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
 
-              <div className="flex items-center gap-[3px] md:gap-[clamp(2px,0.2083vw,4px)] pointer-events-auto">
+              <div className="flex items-center gap-[clamp(2.5px,0.76vw,4px)] md:gap-[clamp(2px,0.2083vw,4px)] pointer-events-auto">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -1221,9 +1221,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                       setSlideDirection(idx >= currentSlide ? 1 : -1)
                       setCurrentSlide(idx)
                     }}
-                    className={`h-[4.65px] md:h-[clamp(6px,0.5556vw,10px)] rounded-full md:rounded-[clamp(14px,1.3889vw,26px)] transition-all duration-300 cursor-pointer ${idx === currentSlide
-                      ? "w-[12.8px] md:w-[clamp(16px,1.5278vw,28px)] bg-[#D9D9D9] md:bg-white"
-                      : "w-[4.65px] md:w-[clamp(6px,0.5556vw,10px)] bg-[#5A5A5A] hover:bg-white/60"
+                    className={`h-[clamp(4px,1.18vw,6px)] md:h-[clamp(6px,0.5556vw,10px)] rounded-full md:rounded-[clamp(14px,1.3889vw,26px)] transition-all duration-300 cursor-pointer ${idx === currentSlide
+                      ? "w-[clamp(11px,3.26vw,16px)] md:w-[clamp(16px,1.5278vw,28px)] bg-[#D9D9D9] md:bg-white"
+                      : "w-[clamp(4px,1.18vw,6px)] md:w-[clamp(6px,0.5556vw,10px)] bg-[#5A5A5A] hover:bg-white/60"
                       }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
@@ -1237,20 +1237,20 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   const el = document.getElementById("purpose-section")
                   el?.scrollIntoView({ behavior: "smooth" })
                 }}
-                className="md:hidden pointer-events-auto absolute left-[24px] bottom-[20px] flex items-center gap-[4px] bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
+                className="md:hidden pointer-events-auto absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(14px,5.09vw,24px)] flex items-center gap-[clamp(3px,1.02vw,5px)] bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
               >
                 <span
                   style={{
                     fontFamily: "'Inter Tight', sans-serif",
                     fontWeight: 500,
-                    fontSize: "10px",
+                    fontSize: "clamp(9px, 2.54vw, 12px)",
                     lineHeight: "100%",
                     color: "rgba(255, 255, 255, 0.6)",
                   }}
                 >
                   SCROLL FOR MORE
                 </span>
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 12 12" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(10px,3.05vw,14px)] h-[clamp(10px,3.05vw,14px)]">
                   <path d="M2.5 2.5v4.5h7" />
                   <path d="M7 4.5L9.5 7 7 9.5" />
                 </svg>
