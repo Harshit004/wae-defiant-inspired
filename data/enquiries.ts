@@ -7552,5 +7552,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "aaa",
     "type": "aaaaaaa",
     "createdAt": "2026-12-17T08:41:09.889Z"
+  },
+  "2a1d6919-d045-44b2-8580-9f2497378ff3": {
+    "id": "2a1d6919-d045-44b2-8580-9f2497378ff3",
+    "fullName": "ADIL IMAM",
+    "companyName": "AShraay",
+    "email": "adil@ashraayassociates.com",
+    "phone": "9619877114",
+    "city": "goregaon east",
+    "pageLink": "https://www.waecorp.com/portfolio/watermatic/piper",
+    "type": "product",
+    "createdAt": "2026-12-17T10:05:51.526Z"
   }
 };
