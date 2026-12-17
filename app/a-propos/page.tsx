@@ -1579,11 +1579,16 @@ const AProposPage: FC = () => {
                     <div className="absolute inset-0 bg-black/35 pointer-events-none" />
                   </div>
 
-                  <div className="w-full">
-                    <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(20px,5.6vw,28px)] md:text-[clamp(24px,2.2222vw,42px)] leading-[1.2] text-[#AEAEAE]">
-                      “If it is not <span className="text-white">right</span>, do not{" "}
-                      <span className="text-white">do it</span>; if it is not{" "}
-                      <span className="text-white">true</span>, do not say it.”
+                  <div className="w-full" style={{ containerType: "inline-size" }}>
+                    <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(14px,6cqw,30px)] leading-[1.25] text-[#AEAEAE]">
+                      <span className="whitespace-nowrap">
+                        “If it is not <span className="text-white">right</span>, do not{" "}
+                        <span className="text-white">do it</span>;
+                      </span>
+                      <br />
+                      <span className="whitespace-nowrap">
+                        if it is not <span className="text-white">true</span>, do not say it.”
+                      </span>
                     </p>
                     <p className="mt-[clamp(16px,4.5vw,24px)] font-['Inter_Tight',sans-serif] font-medium text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] text-white">
                       -Marcus Aurelius, Meditations, XII.17

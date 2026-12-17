@@ -5,10 +5,11 @@ import { useRef, Fragment, useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import images from "@/data/images.json"
 
 // Shared container class for consistent margins across all screens
 const containerClass = "w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw]"
-const HEADER_LOGO_URL = "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d02a4070-e811-4f3e-1673-29156646d000/public"
+const HEADER_LOGO_URL = images["header/logo-christmas.png"]
 
 interface MenuItem {
     text: string
@@ -94,11 +95,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 <Image
                                     src={HEADER_LOGO_URL}
                                     alt="WAE Logo"
-                                    width={1271}
-                                    height={768}
+                                    width={740}
+                                    height={445}
                                     priority
                                     unoptimized
-                                    className="h-[clamp(32px,10.18vw,46px)] w-auto aspect-[1271/768] object-contain"
+                                    className="h-[clamp(38px,11.8vw,56px)] w-auto aspect-[740/445] object-contain"
                                 />
                             </Link>
                             <button
@@ -132,11 +133,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     <Image
                                         src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={1271}
-                                        height={768}
+                                        width={740}
+                                        height={445}
                                         priority
                                         unoptimized
-                                        className="h-[clamp(32px,10.18vw,46px)] w-auto aspect-[1271/768] object-contain"
+                                        className="h-[clamp(38px,11.8vw,56px)] w-auto aspect-[740/445] object-contain"
                                     />
                                 </Link>
                                 <button
@@ -309,19 +310,22 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                             <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[clamp(6px,0.694vw,12px)]" />
 
                             {/* Logo */}
-                            <div className="row-span-6 flex flex-col justify-start pt-[clamp(2px,0.28vw,6px)] w-[clamp(88px,7.2vw,144px)] relative group z-20">
-                                <Link href="/">
+                            <div className="row-span-6 w-full h-full relative group z-20">
+                                <Link
+                                    href="/"
+                                    className="block absolute top-[clamp(2px,0.28vw,6px)] left-1/2 -translate-x-1/2 w-[clamp(112px,9.44vw,190px)]"
+                                >
                                     <Image
                                         src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={1271}
-                                        height={768}
+                                        width={740}
+                                        height={445}
                                         priority
                                         unoptimized
-                                        className="w-[clamp(88px,7.2vw,144px)] h-auto object-contain"
+                                        className="w-full h-auto object-contain"
                                     />
                                 </Link>
-                                <div className="absolute left-[clamp(32px,2.22vw,50px)] top-[clamp(85px,6vw,130px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[clamp(40px,3.47vw,56px)] pointer-events-none w-[clamp(240px,18vw,360px)]">
+                                <div className="absolute left-1/2 top-[clamp(96px,6.8vw,148px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[clamp(40px,3.47vw,56px)] pointer-events-none w-[clamp(240px,18vw,360px)]">
                                     <div className="w-[1px] bg-[#666666] h-[clamp(36px,3.125vw,50px)]"></div>
                                     <div className="ml-[clamp(8px,0.694vw,12px)] w-max max-w-[clamp(201px,16vw,320px)]" style={{
                                         fontFamily: "'Manrope', sans-serif",
