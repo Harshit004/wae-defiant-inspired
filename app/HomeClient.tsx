@@ -1113,8 +1113,24 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             </motion.div>
           </AnimatePresence>
 
+          {/* Christmas Theme Overlay — static over changing carousel slides, below nav controls & header */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full pointer-events-none select-none z-[10] mix-blend-screen"
+          >
+            <Image
+              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccc83a45-a626-4272-b253-998c7346a900/public"
+              alt=""
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-[92%_100%] md:object-bottom"
+            />
+          </div>
+
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
-          <div className="absolute inset-0 pointer-events-none z-[20]">
+          <div className="absolute inset-0 pointer-events-none z-[25]">
             <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(168px,22.3svh,190px)] md:pb-8">
               {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
               <button
