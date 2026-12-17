@@ -94,10 +94,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                 <Image
                                     src={HEADER_LOGO_URL}
                                     alt="WAE Logo"
-                                    width={37}
-                                    height={40}
+                                    width={1271}
+                                    height={768}
                                     priority
-                                    className="w-[clamp(30px,9.41vw,44px)] h-auto aspect-[37/40] object-contain"
+                                    unoptimized
+                                    className="h-[clamp(32px,10.18vw,46px)] w-auto aspect-[1271/768] object-contain"
                                 />
                             </Link>
                             <button
@@ -131,10 +132,11 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                                     <Image
                                         src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={37}
-                                        height={40}
+                                        width={1271}
+                                        height={768}
                                         priority
-                                        className="w-[clamp(30px,9.41vw,44px)] h-auto aspect-[37/40] object-contain"
+                                        unoptimized
+                                        className="h-[clamp(32px,10.18vw,46px)] w-auto aspect-[1271/768] object-contain"
                                     />
                                 </Link>
                                 <button
@@ -307,15 +309,16 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                             <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[clamp(6px,0.694vw,12px)]" />
 
                             {/* Logo */}
-                            <div className="row-span-6 flex flex-col justify-start pt-[clamp(2px,0.28vw,6px)] w-[clamp(64px,4.44vw,100px)] relative group z-20">
+                            <div className="row-span-6 flex flex-col justify-start pt-[clamp(2px,0.28vw,6px)] w-[clamp(88px,7.2vw,144px)] relative group z-20">
                                 <Link href="/">
                                     <Image
                                         src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={96}
-                                        height={100}
+                                        width={1271}
+                                        height={768}
                                         priority
-                                        className="w-[clamp(64px,4.44vw,100px)] h-auto object-contain"
+                                        unoptimized
+                                        className="w-[clamp(88px,7.2vw,144px)] h-auto object-contain"
                                     />
                                 </Link>
                                 <div className="absolute left-[clamp(32px,2.22vw,50px)] top-[clamp(85px,6vw,130px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[clamp(40px,3.47vw,56px)] pointer-events-none w-[clamp(240px,18vw,360px)]">
