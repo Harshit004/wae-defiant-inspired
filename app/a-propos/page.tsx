@@ -1015,14 +1015,15 @@ const AProposPage: FC = () => {
                   <p>To be sustainable in everything we do, and in every ambition we pursue.</p>
                 </div>
 
-                <ExpandSectionButton
-                  expanded={showEthosDetails}
-                  controlsId="ethos-manifesto-panel"
-                  onToggle={() =>
-                    toggleSection(showEthosDetails, setShowEthosDetails, "ethos-manifesto-panel")
-                  }
-                  className="mt-[clamp(28px,9vw,44px)]"
-                />
+                <div className="hidden lg:block mt-[clamp(28px,9vw,44px)]">
+                  <ExpandSectionButton
+                    expanded={showEthosDetails}
+                    controlsId="ethos-manifesto-panel"
+                    onToggle={() =>
+                      toggleSection(showEthosDetails, setShowEthosDetails, "ethos-manifesto-panel")
+                    }
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between gap-[clamp(24px,7vw,40px)]">
@@ -1047,6 +1048,16 @@ const AProposPage: FC = () => {
                     alt="Architectural perspective symbolizing purpose and movement"
                     loading="lazy"
                     className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="lg:hidden">
+                  <ExpandSectionButton
+                    expanded={showEthosDetails}
+                    controlsId="ethos-manifesto-panel"
+                    onToggle={() =>
+                      toggleSection(showEthosDetails, setShowEthosDetails, "ethos-manifesto-panel")
+                    }
                   />
                 </div>
               </div>
