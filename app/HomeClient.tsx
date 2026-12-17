@@ -1113,20 +1113,22 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             </motion.div>
           </AnimatePresence>
 
-          {/* Christmas Theme Overlay — static over changing carousel slides, below nav controls & header */}
+          {/* Christmas Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full pointer-events-none select-none z-[10] mix-blend-screen"
+            className="absolute inset-0 pointer-events-none select-none z-[10] mix-blend-screen"
           >
-            <Image
-              src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccc83a45-a626-4272-b253-998c7346a900/public"
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes="100vw"
-              className="object-cover object-[92%_100%] md:object-bottom"
-            />
+            <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
+              <Image
+                src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccc83a45-a626-4272-b253-998c7346a900/public"
+                alt=""
+                fill
+                priority
+                unoptimized
+                sizes="100vw"
+                className="object-cover object-[92%_100%] md:object-bottom"
+              />
+            </div>
           </div>
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
