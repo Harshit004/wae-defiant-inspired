@@ -1133,6 +1133,39 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             </motion.div>
           </AnimatePresence>
 
+          {/* Christmas Snow Video Overlay — sits right under the Christmas overlay image, sticky to screen bottom */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none select-none z-[9] mix-blend-screen"
+          >
+            <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full"
+                style={{
+                  aspectRatio: "100 / 60.367170626349896",
+                  width: "max(100%, calc(100svh * 1.656529))",
+                  filter: "brightness(0.92) contrast(1.25)",
+                }}
+              >
+                <iframe
+                  title="Christmas snow overlay"
+                  src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/78e59603145d9231837253e005502791/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F78e59603145d9231837253e005502791%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+                  style={{
+                    border: "none",
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    height: "100%",
+                    width: "100%",
+                    pointerEvents: "none",
+                  }}
+                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                  allowFullScreen={true}
+                />
+              </div>
+            </div>
+          </div>
+
           {/* Christmas Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
           <div
             aria-hidden="true"
