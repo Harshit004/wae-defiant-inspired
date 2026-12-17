@@ -161,7 +161,7 @@ const BOARD_OF_DIRECTORS: TeamMember[] = [
     role: "VP - Client Relations & Operations",
     image: images["a-propos/team-meenakshi-bora.png"],
     linkedin: "https://www.linkedin.com/in/meenakshi-bora-005909aa/",
-    bio: "Aligns client relations and operations at WAE, enabling efficient, responsive service delivery and consistent client satisfaction through strong coordination, cross-functional execution, and operational excellence throughout.",
+    bio: "Meenakshi Bora’s professional trajectory at WAE, from Service Manager to Vice President – CRM, reflects exceptional leadership, customer-centricity and operational acumen. She has been instrumental in strengthening customer relationship management and service delivery capabilities. She serves on the boards of WAE’s subsidiaries, contributing to strategic growth, governance and organisational excellence.",
   },
 ]
 
