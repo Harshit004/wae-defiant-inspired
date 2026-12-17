@@ -1549,8 +1549,8 @@ const AProposPage: FC = () => {
       <section className="w-full pb-[clamp(56px,15vw,88px)] md:pb-[clamp(88px,9.0278vw,150px)]">
         <div className={CONTAINER}>
           <div className="border-t border-white/30 pt-[clamp(48px,14vw,80px)] md:pt-[clamp(64px,6.3889vw,112px)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(32px,9vw,48px)] lg:gap-0">
-              <div className="lg:col-span-3 lg:pr-8 flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,4fr)] gap-[clamp(32px,9vw,48px)] lg:gap-0">
+              <div className="lg:pr-[clamp(24px,2.7778vw,40px)] flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
                 <div>
                   <p className="font-['Inter_Tight',sans-serif] text-[clamp(13px,3.5vw,16px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                     The Code
@@ -1567,30 +1567,32 @@ const AProposPage: FC = () => {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 lg:px-8 flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
-                <div className="relative w-full max-w-[clamp(280px,88vw,420px)] lg:max-w-[clamp(280px,26.6667vw,480px)] aspect-[384/445] overflow-hidden">
-                  <img
-                    src={images["a-propos/the-code-visual.png"]}
-                    alt="Classical philosopher statue representing ethical governance"
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/35 pointer-events-none" />
-                </div>
+              <div className="lg:pr-[clamp(24px,3.3333vw,48px)]">
+                <div className="w-full max-w-[clamp(280px,88vw,420px)] lg:max-w-none lg:w-[clamp(280px,26.6667vw,480px)] h-full flex flex-col justify-between gap-[clamp(28px,8vw,48px)]">
+                  <div className="relative w-full aspect-[384/445] overflow-hidden">
+                    <img
+                      src={images["a-propos/the-code-visual.png"]}
+                      alt="Classical philosopher statue representing ethical governance"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/35 pointer-events-none" />
+                  </div>
 
-                <div>
-                  <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(20px,5.6vw,28px)] md:text-[clamp(24px,2.2222vw,42px)] leading-[1.2] text-[#AEAEAE]">
-                    “If it is not <span className="text-white">right</span>, do not{" "}
-                    <span className="text-white">do it</span>; if it is not{" "}
-                    <span className="text-white">true</span>, do not say it.”
-                  </p>
-                  <p className="mt-[clamp(16px,4.5vw,24px)] font-['Inter_Tight',sans-serif] font-medium text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] text-white">
-                    -Marcus Aurelius, Meditations, XII.17
-                  </p>
+                  <div className="w-full">
+                    <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(20px,5.6vw,28px)] md:text-[clamp(24px,2.2222vw,42px)] leading-[1.2] text-[#AEAEAE]">
+                      “If it is not <span className="text-white">right</span>, do not{" "}
+                      <span className="text-white">do it</span>; if it is not{" "}
+                      <span className="text-white">true</span>, do not say it.”
+                    </p>
+                    <p className="mt-[clamp(16px,4.5vw,24px)] font-['Inter_Tight',sans-serif] font-medium text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] text-white">
+                      -Marcus Aurelius, Meditations, XII.17
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 lg:border-l lg:border-white/30 lg:pl-12 space-y-[clamp(12px,3.8vw,18px)] font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
+              <div className="lg:border-l lg:border-white/30 lg:pl-[clamp(24px,3.3333vw,48px)] space-y-[clamp(12px,3.8vw,18px)] font-['Manrope',sans-serif] text-[clamp(13px,3.5vw,15px)] md:text-[clamp(13px,0.9722vw,18px)] leading-[1.45] md:leading-[1.4] text-[#AEAEAE]">
                 <p>
                   regulatory discipline, stakeholder responsibility and long-term stewardship ensuring that
                   growth never outruns accountability.
