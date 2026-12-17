@@ -7563,5 +7563,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/watermatic/piper",
     "type": "product",
     "createdAt": "2026-12-17T10:05:51.526Z"
+  },
+  "df3e722c-76dd-4186-9ad7-5fca12508f6a": {
+    "id": "df3e722c-76dd-4186-9ad7-5fca12508f6a",
+    "fullName": "Girraj Prasad",
+    "companyName": "Gard",
+    "email": "girrajprasad250470@gmail.com",
+    "phone": "9799892680",
+    "city": "Jhorele",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934556&gbraid=0AAAAABUiSLwKcyDZXBWuCrlkX9tKSYoBJ&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMI59vJnrXbmAMVlMKEAB1mWzQEEAEYASAAEgJ9T_D_BwE",
+    "type": "product",
+    "createdAt": "2026-12-17T21:49:12.265Z"
   }
 };
