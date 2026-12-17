@@ -7480,5 +7480,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-16T22:52:59.434Z"
+  },
+  "9ad77188-79bd-4bf7-bba8-33941e11ddc5": {
+    "id": "9ad77188-79bd-4bf7-bba8-33941e11ddc5",
+    "fullName": "wqw",
+    "companyName": "wqwq",
+    "email": "112121@sdsd.in",
+    "phone": "2121212121",
+    "city": "wqwqwqwqw",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "wqwqwqw",
+    "type": "contact-us",
+    "createdAt": "2026-12-17T06:06:52.667Z"
   }
 };
