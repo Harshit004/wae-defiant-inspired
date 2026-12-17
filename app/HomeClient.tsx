@@ -773,6 +773,26 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                     <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
                   )}
 
+                  {/* Top and bottom gradients for Blugrids desktop banner */}
+                  {HERO_SLIDES[currentSlide].id === 4 && (
+                    <>
+                      <div
+                        className="hidden md:block absolute inset-x-0 top-0 h-[28%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 55%, #000000 100%)",
+                        }}
+                      />
+                      <div
+                        className="hidden md:block absolute inset-x-0 bottom-0 h-[30%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 55%, #000000 100%)",
+                        }}
+                      />
+                    </>
+                  )}
+
                   {/* Top and bottom gradients for Carbon Neutral Water banner */}
                   {HERO_SLIDES[currentSlide].id === 2 && (
                     <>
