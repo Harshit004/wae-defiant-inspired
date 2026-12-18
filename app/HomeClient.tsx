@@ -885,24 +885,24 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           )
                         )}
                       </div>
-                    </div>
 
-                    {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
-                    {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
-                      <div
-                        className="absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(48px,8.4svh,72px)] max-w-[clamp(240px,73.3vw,340px)]"
-                        style={{
-                          fontFamily: "'Inter Tight', sans-serif",
-                          fontSize: "clamp(11px, 3.05vw, 13px)",
-                          lineHeight: "140%",
-                          color: "#FFFFFF",
-                        }}
-                      >
-                        <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
-                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
-                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
-                      </div>
-                    )}
+                      {/* Slide 2 Definition — placed under the main text above the carousel indicator */}
+                      {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
+                        <div
+                          className="mt-[clamp(18px,3.6svh,34px)] max-w-[clamp(260px,80.4vw,380px)]"
+                          style={{
+                            fontFamily: "'Inter Tight', sans-serif",
+                            fontSize: "clamp(11px, 3.05vw, 13px)",
+                            lineHeight: "140%",
+                            color: "#FFFFFF",
+                          }}
+                        >
+                          <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
+                          <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
+                          <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
+                        </div>
+                      )}
+                    </div>
 
                     {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
                     {HERO_SLIDES[currentSlide].id === 3 && (
