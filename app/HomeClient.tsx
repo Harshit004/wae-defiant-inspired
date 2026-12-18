@@ -1169,18 +1169,22 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
           {/* Christmas Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none z-[10] mix-blend-screen"
+            className="absolute inset-0 pointer-events-none select-none z-[10] md:mix-blend-screen"
           >
             <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
-              <Image
-                src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccc83a45-a626-4272-b253-998c7346a900/public"
-                alt=""
-                fill
-                priority
-                unoptimized
-                sizes="100vw"
-                className="object-cover object-[92%_100%] md:object-bottom"
-              />
+              <picture className="block w-full h-full">
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ccc83a45-a626-4272-b253-998c7346a900/public"
+                />
+                <img
+                  src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/a8679484-6e5f-47df-e462-94a97424fa00/public"
+                  alt=""
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover object-bottom"
+                />
+              </picture>
             </div>
           </div>
 
