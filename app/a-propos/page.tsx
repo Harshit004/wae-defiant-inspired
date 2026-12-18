@@ -984,12 +984,12 @@ const AProposPage: FC = () => {
           <div className="border-t border-white/30 pt-[clamp(44px,12vw,68px)] md:pt-[clamp(56px,5.6944vw,96px)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(24px,7vw,36px)] lg:gap-0">
               <div className="lg:col-span-4 lg:pr-10 lg:border-r lg:border-white/30">
-                <p className="font-['Inter_Tight',sans-serif] text-[clamp(12px,3.3vw,15px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
+                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white mb-[clamp(14px,4vw,20px)]">
                   The Ethos
-                </p>
-                <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(22px,6.6vw,32px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.1] text-white">
-                  What We Hold to Be True.
                 </h2>
+                <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(12px,3.3vw,15px)] md:text-[clamp(14px,1.1111vw,20px)] leading-[1.1] text-white">
+                  What We Hold to Be True.
+                </p>
               </div>
 
               <div className="lg:col-span-4 lg:px-12 flex flex-col justify-between">
@@ -1074,10 +1074,10 @@ const AProposPage: FC = () => {
         <div className={CONTAINER}>
           <div className="pt-[clamp(24px,3.2vw,56px)]">
             <p className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(13px,1.1111vw,22px)] leading-[1.1] text-white mb-[clamp(12px,1.4vw,24px)]">
-              The Manifesto
+              Our Green Is Blue<sup className="text-[0.8em] ml-0.5 align-super">®</sup>
             </p>
             <h2 className="font-['Inter_Tight',sans-serif] font-normal text-[clamp(26px,2.7778vw,56px)] leading-[1.1] text-white mb-[clamp(24px,3.3vw,54px)]">
-              Our Green Is Blue.
+              The Manifesto
             </h2>
 
             <CroppedStreamVideo
@@ -1580,7 +1580,7 @@ const AProposPage: FC = () => {
                   </div>
 
                   <div className="w-full" style={{ containerType: "inline-size" }}>
-                    <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(14px,6cqw,30px)] leading-[1.25] text-[#AEAEAE]">
+                    <p className="font-['Inter_Tight',sans-serif] font-normal not-italic text-[8.3cqw] leading-none tracking-normal align-middle text-[#AEAEAE]">
                       <span className="whitespace-nowrap">
                         “If it is not <span className="text-white">right</span>, do not{" "}
                         <span className="text-white">do it</span>;
