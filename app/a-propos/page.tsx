@@ -147,6 +147,7 @@ const BOARD_OF_DIRECTORS: TeamMember[] = [
     role: "Executive Director - Finance & Operations",
     image: images["a-propos/team-alka-mehta.png"],
     linkedin: "https://www.linkedin.com/in/alka-mehta-8419a02a/",
+    precrop: true,
     bio: "An accomplished fashion designer and business leader, Alka Mehta brings extensive experience in managing large-scale operations, complemented by a nuanced understanding of financial discipline and bottom-line performance. An early-stage investor in WAE, she serves on its Board as Executive Director – Finance & Operations, driving operational excellence, strategic alignment, and sustainable value creation",
   },
   {
@@ -154,6 +155,7 @@ const BOARD_OF_DIRECTORS: TeamMember[] = [
     role: "Executive Director",
     image: images["a-propos/team-nayna-dewesar.png"],
     linkedin: "https://www.linkedin.com/in/nayna-swati-dewesar-62414a35",
+    precrop: true,
     bio: "A management graduate and a founding member of WAE, Nayna Swati Dewesar has been instrumental in shaping the organisation’s operational architecture since its inception. With deep institutional knowledge and extensive operational leadership experience, she serves on the Board as Executive Director, contributing to strategic execution, organisational effectiveness and sustainable enterprise growth",
   },
   {
@@ -161,6 +163,7 @@ const BOARD_OF_DIRECTORS: TeamMember[] = [
     role: "VP - Client Relations & Operations",
     image: images["a-propos/team-meenakshi-bora.png"],
     linkedin: "https://www.linkedin.com/in/meenakshi-bora-005909aa/",
+    precrop: true,
     bio: "Meenakshi Bora’s professional trajectory at WAE, from Service Manager to Vice President – CRM, reflects exceptional leadership, customer-centricity and operational acumen. She has been instrumental in strengthening customer relationship management and service delivery capabilities. She serves on the boards of WAE’s subsidiaries, contributing to strategic growth, governance and organisational excellence.",
   },
 ]
