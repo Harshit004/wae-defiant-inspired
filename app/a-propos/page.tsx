@@ -174,6 +174,7 @@ const EXECUTIVE_LEADERSHIP: TeamMember[] = [
     role: "Chief Revenue Officer",
     image: images["a-propos/team-satinder-kaur.png"],
     linkedin: "https://www.linkedin.com/in/ksatinder",
+    precrop: true,
   },
 ]
 
@@ -228,35 +229,41 @@ const AVPS: TeamMember[] = [
     role: "AVP - Operations",
     image: images["a-propos/team-shivani-sharma.png"],
     linkedin: "https://www.linkedin.com/in/shivani-sharma-17b944141/",
+    precrop: true,
   },
   {
     name: "Mamta Gautam",
     role: "AVP - Sales",
     image: images["a-propos/team-mamta-gautam.png"],
     linkedin: "https://www.linkedin.com/in/mamtagautam/",
+    precrop: true,
   },
   {
     name: "Susheta Nailwal",
     role: "AVP - Sales",
     image: images["a-propos/team-susheta-nailwal.png"],
     linkedin: "https://www.linkedin.com/in/susheta-nailwal-6b9a6517/",
+    precrop: true,
   },
   {
     name: "Akash Jain",
     role: "AVP - Sales",
     image: images["a-propos/team-akash-jain.png"],
     linkedin: "https://www.linkedin.com/in/akash-jain-379061b/",
+    precrop: true,
   },
   {
     name: "Ritendra Sharma",
     role: "AVP - Sales",
     image: images["a-propos/team-ritendra-sharma.png"],
     linkedin: "https://www.linkedin.com/in/ritendrasharma/",
+    precrop: true,
   },
   {
     name: "Biswajit Sen Chowdhury",
     role: "AVP - HR",
     image: images["a-propos/team-biswajit-chowdhury.png"],
+    precrop: true,
   },
 ]
 
