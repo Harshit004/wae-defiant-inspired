@@ -7574,5 +7574,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?utm_source=google&utm_medium=display&utm_campaign=zvr_gym_display&utm_content=830200934556&gbraid=0AAAAABUiSLwKcyDZXBWuCrlkX9tKSYoBJ&gad_source=5&gad_campaignid=23735506714&gclid=EAIaIQobChMI59vJnrXbmAMVlMKEAB1mWzQEEAEYASAAEgJ9T_D_BwE",
     "type": "product",
     "createdAt": "2026-12-17T21:49:12.265Z"
+  },
+  "09b5e299-1288-450d-b429-57ada39f6057": {
+    "id": "09b5e299-1288-450d-b429-57ada39f6057",
+    "fullName": "aaaaaaa",
+    "companyName": "aaaaaa",
+    "email": "fdfdf@ddsd.com",
+    "phone": "1111111111",
+    "city": "aaaa",
+    "pageLink": "aaaaa",
+    "message": "aaa",
+    "type": "product",
+    "createdAt": "2026-12-18T09:12:54.379Z"
   }
 };
