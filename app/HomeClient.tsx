@@ -902,23 +902,23 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
                         </div>
                       )}
-                    </div>
 
-                    {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
-                    {HERO_SLIDES[currentSlide].id === 3 && (
-                      <div
-                        className="absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(40px,5svh,46px)] max-w-[clamp(210px,60.8vw,280px)]"
-                        style={{
-                          fontFamily: "'Inter Tight', sans-serif",
-                          fontWeight: 400,
-                          fontSize: "clamp(14px, 4.07vw, 18px)",
-                          lineHeight: "115%",
-                          color: "#C1C1C1",
-                        }}
-                      >
-                        For water resilience, restoration and access for all.
-                      </div>
-                    )}
+                      {/* Slide 3 Copy — placed under the main text above the carousel indicator */}
+                      {HERO_SLIDES[currentSlide].id === 3 && (
+                        <div
+                          className="mt-[clamp(18px,3.6svh,34px)] max-w-[clamp(220px,68vw,320px)]"
+                          style={{
+                            fontFamily: "'Inter Tight', sans-serif",
+                            fontWeight: 400,
+                            fontSize: "clamp(14px, 4.07vw, 18px)",
+                            lineHeight: "115%",
+                            color: "#C1C1C1",
+                          }}
+                        >
+                          For water resilience, restoration and access for all.
+                        </div>
+                      )}
+                    </div>
 
                     {/* Mobile divider at the bottom of the hero section */}
                     <div className="absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
