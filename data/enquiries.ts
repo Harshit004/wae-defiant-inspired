@@ -7598,5 +7598,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "aaa",
     "type": "product",
     "createdAt": "2026-12-18T09:13:17.106Z"
+  },
+  "b82db509-0fbc-4e99-bc84-b2ae348d1ee5": {
+    "id": "b82db509-0fbc-4e99-bc84-b2ae348d1ee5",
+    "fullName": "ALBERT DAVID SOLOMON",
+    "companyName": "ALBERT DAVID SOLOMON",
+    "email": "yedidyaalbert12@gmail.com",
+    "phone": "9150946575",
+    "city": "Chennai",
+    "pageLink": "https://www.waecorp.com/",
+    "message": "I AM ALBERT DAVID SOLOMON +919150946575 All products required for operations price details",
+    "type": "general",
+    "createdAt": "2026-12-19T09:19:49.180Z"
   }
 };
