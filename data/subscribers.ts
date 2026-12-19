@@ -1133,5 +1133,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-15",
     "time": "19:55:14",
     "pageLink": "/join-wae"
+  },
+  {
+    "id": "b32b22b7-b003-47b1-ab6f-be072725be67",
+    "email": "yedidyaalbert12@gmail.com",
+    "date": "2026-12-19",
+    "time": "14:50:13",
+    "pageLink": "/thank-you"
   }
 ];
