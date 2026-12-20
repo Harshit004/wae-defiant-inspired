@@ -7610,5 +7610,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "I AM ALBERT DAVID SOLOMON +919150946575 All products required for operations price details",
     "type": "general",
     "createdAt": "2026-12-19T09:19:49.180Z"
+  },
+  "72664863-1c55-450e-afd2-a9290780ba8e": {
+    "id": "72664863-1c55-450e-afd2-a9290780ba8e",
+    "fullName": "Laxmi Thakur",
+    "companyName": "Teacher",
+    "email": "laxmithakur284403@gmail.com",
+    "phone": "9305973903",
+    "city": "Lalitpur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAlp7ZBhCRARIsANkTOwL31ABD7zrEx4Pik1rMZLZ0NLrKxgMtmVbILiDaRvEZ8Udj1D0rdcAaAsdgEALw_wcB",
+    "type": "contact-us",
+    "createdAt": "2026-12-20T09:04:03.763Z"
   }
 };
