@@ -7621,5 +7621,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAlp7ZBhCRARIsANkTOwL31ABD7zrEx4Pik1rMZLZ0NLrKxgMtmVbILiDaRvEZ8Udj1D0rdcAaAsdgEALw_wcB",
     "type": "contact-us",
     "createdAt": "2026-12-20T09:04:03.763Z"
+  },
+  "f11c6a2c-3244-4d4a-99dc-26f4823086a9": {
+    "id": "f11c6a2c-3244-4d4a-99dc-26f4823086a9",
+    "fullName": "Shikha Chaurasiya",
+    "companyName": "Shikha Chaurasiya",
+    "email": "chaurasiyashikha279@gmail.com",
+    "phone": "9305875351",
+    "city": "Tamboor सीतापुर",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410959&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI-fbqlfnkmAMV1404CB0VdQF3EAEYASAAEgLoIPD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-21T16:46:12.076Z"
   }
 };
