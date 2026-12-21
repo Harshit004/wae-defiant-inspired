@@ -1387,12 +1387,18 @@ const ProfilePage: FC = () => {
             </div>
 
             <div>
-              <CroppedStreamVideo
-                src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/47c6176f86780013990c4e69903ef685/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F47c6176f86780013990c4e69903ef685%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
-                title="WAE precision metal manufacturing facility"
-                paddingTop="56.25%"
-                className="w-full h-[clamp(185px,49.4vw,320px)] md:h-auto md:aspect-[1227/547] mb-[clamp(32px,8vw,48px)] md:mb-[clamp(44px,4.3vw,62px)] bg-[#141414]"
-              />
+              <div
+                style={{ position: "relative", paddingTop: "50%" }}
+                className="mb-[clamp(32px,8vw,48px)] md:mb-[clamp(44px,4.3vw,62px)] bg-[#141414]"
+              >
+                <iframe
+                  src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/a48c112603e5fd423da34aa53181b67e/iframe?muted=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2Fa48c112603e5fd423da34aa53181b67e%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+                  title="WAE precision metal manufacturing facility"
+                  style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
+                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                  allowFullScreen={true}
+                />
+              </div>
 
               <p className="font-['Inter_Tight',sans-serif] font-medium text-[clamp(18px,5.1vw,28px)] md:text-[clamp(28px,2.7778vw,52px)] leading-[1.2] text-right text-[#AEAEAE99]">
                 “WAE was built as an activist <span className="text-white">organisation</span>, not a
