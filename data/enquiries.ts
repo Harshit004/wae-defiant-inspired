@@ -7643,5 +7643,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/bluwae/pos",
     "type": "product",
     "createdAt": "2026-12-22T02:57:11.700Z"
+  },
+  "6803e65c-2b9c-4ea4-aad3-8d894ee49804": {
+    "id": "6803e65c-2b9c-4ea4-aad3-8d894ee49804",
+    "fullName": "Kalpana davi lodhi",
+    "companyName": "Kalpana davi lodhi",
+    "email": "lodhilavkush540@gmail.com",
+    "phone": "9516695093",
+    "city": "Sagar",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI98Cpk8HmmAMVGLTYBR3adgqDEAEYASAAEgKSI_D_BwE",
+    "message": "Krshi",
+    "type": "contact-us",
+    "createdAt": "2026-12-22T07:45:33.314Z"
   }
 };
