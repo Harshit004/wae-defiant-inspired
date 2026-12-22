@@ -708,7 +708,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
               {currentSlide === 0 ? (
                 <>
                   {/* Art-directed Background: mobile preloads mobile PNG only; desktop loads crisp vector SVG */}
-                  <div className="absolute top-[clamp(82px,27.2vw,120px)] bottom-0 md:top-[clamp(96px,9.03vw,150px)] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-40 md:opacity-95">
+                  <div className="absolute top-[clamp(82px,27.2vw,120px)] bottom-0 md:top-[clamp(96px,9.03vw,150px)] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-20 md:opacity-[0.475]">
                     <LightweightRipple
                       mobileImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
                       desktopImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
