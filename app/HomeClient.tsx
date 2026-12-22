@@ -839,7 +839,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
                     <div className="px-[clamp(16px,6.1vw,32px)] w-full pt-[clamp(120px,22svh,190px)]">
                       <div
-                        className={`flex flex-col gap-[clamp(16px,5.6vw,26px)] ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[clamp(280px,87.8vw,420px)]" : "max-w-[clamp(260px,80.4vw,380px)]"
+                        className={`flex flex-col ${HERO_SLIDES[currentSlide].id === 2
+                          ? "gap-[clamp(7px,2.52vw,12px)]"
+                          : "gap-[clamp(16px,5.6vw,26px)]"
+                          } ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[clamp(280px,87.8vw,420px)]" : "max-w-[clamp(260px,80.4vw,380px)]"
                           }`}
                       >
                         {HERO_SLIDES[currentSlide].headline && (
@@ -858,7 +861,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                         {HERO_SLIDES[currentSlide].id === 2 ? (
                           <div
-                            className="flex flex-col gap-[clamp(12px,4.07vw,20px)]"
+                            className="flex flex-col gap-[clamp(5px,1.83vw,9px)]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontSize: "clamp(14px, 4.07vw, 18px)",
@@ -902,7 +905,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                       {/* Slide 2 Definition — placed under the main text above the carousel indicator */}
                       {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
                         <div
-                          className="mt-[clamp(18px,3.6svh,34px)] max-w-[clamp(260px,80.4vw,380px)]"
+                          className="mt-[clamp(8px,1.62svh,15px)] max-w-[clamp(260px,80.4vw,380px)]"
                           style={{
                             fontFamily: "'Inter Tight', sans-serif",
                             fontSize: "clamp(11px, 3.05vw, 13px)",
@@ -934,7 +937,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                       {/* Christmas Season's Greetings (Mobile) */}
                       <p
-                        className="mt-[clamp(16px,2.8svh,26px)] whitespace-nowrap text-[clamp(24px,7.2vw,32px)]"
+                        className={`${HERO_SLIDES[currentSlide].id === 2
+                          ? "mt-[clamp(7px,1.26svh,12px)]"
+                          : "mt-[clamp(16px,2.8svh,26px)]"
+                          } whitespace-nowrap text-[clamp(24px,7.2vw,32px)]`}
                         style={{
                           fontFamily: "var(--font-moontime), cursive",
                           fontWeight: 400,
@@ -1005,7 +1011,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                               ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
                               : HERO_SLIDES[currentSlide].id === 4
                                 ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
-                                : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
+                                : "mt-[10px] md:mt-[clamp(6px,min(0.69vw,0.99svh),10px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
                               }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
@@ -1026,7 +1032,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                         {HERO_SLIDES[currentSlide].highlight && (
                           <p
-                            className="whitespace-pre-line mt-[clamp(16px,min(1.94vw,3svh),28px)]"
+                            className="whitespace-pre-line mt-[clamp(7px,min(0.87vw,1.35svh),13px)]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: 600,
@@ -1063,7 +1069,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         )}
 
                         {HERO_SLIDES[currentSlide].definition && (
-                          <div className="mt-[clamp(20px,min(2.8vw,4.6svh),44px)] max-w-[clamp(280px,34vw,480px)]">
+                          <div className="mt-[clamp(9px,min(1.26vw,2.07svh),20px)] max-w-[clamp(280px,34vw,480px)]">
                             <p
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
@@ -1154,7 +1160,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         {/* Christmas Season's Greetings (Desktop) */}
                         <p
                           className={`whitespace-nowrap text-[clamp(24px,min(2.646vw,4.37svh),46px)] ${HERO_SLIDES[currentSlide].id === 2
-                            ? "mt-[clamp(18px,min(2.1vw,3.4svh),32px)]"
+                            ? "mt-[clamp(8px,min(0.95vw,1.53svh),14px)]"
                             : HERO_SLIDES[currentSlide].id === 3
                               ? "mt-[clamp(20px,min(2.4vw,4svh),40px)]"
                               : "mt-[clamp(24px,min(3.2vw,5.2svh),52px)]"
@@ -1223,7 +1229,8 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
               <picture className="block w-full h-full">
                 <source
                   media="(min-width: 768px)"
-                  srcSet="/hero/christmas-overlay-desktop.png"
+                  srcSet="/hero/christmas-overlay-desktop.webp"
+                  type="image/webp"
                 />
                 <img
                   src="/hero/christmas-overlay-mobile.png"
