@@ -7655,5 +7655,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Krshi",
     "type": "contact-us",
     "createdAt": "2026-12-22T07:45:33.314Z"
+  },
+  "32dc1ca8-2703-48ae-a68a-9371bc322c6a": {
+    "id": "32dc1ca8-2703-48ae-a68a-9371bc322c6a",
+    "fullName": "Priyanka",
+    "companyName": "Vi",
+    "email": "bhupendrasingh3604@gmail.com",
+    "phone": "8865980689",
+    "city": "Etawah",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI9-Hh8MPmmAMVXI04CB0-1jVWEAEYASAAEgKFAfD_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-22T07:53:23.738Z"
   }
 };
