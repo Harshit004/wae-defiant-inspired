@@ -719,8 +719,8 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-center md:pt-[clamp(20px,2.08vw,36px)] pb-[clamp(20px,3svh,32px)]">
-                    <div className="w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-start md:pt-[clamp(140px,min(14.2vw,23.4svh),240px)] pb-[clamp(20px,3svh,32px)]">
+                    <div className="w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw] flex flex-col justify-start">
                       <div
                         className="w-[clamp(260px,80.4vw,380px)] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
                         style={{
@@ -729,7 +729,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         }}
                       >
                         <h1
-                          className="text-[clamp(38px,13.74vw,58px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
+                          className="text-[clamp(38px,13.74vw,58px)] md:text-[clamp(36px,min(5.9vw,9.75svh),85px)] leading-[105%] font-medium"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -738,9 +738,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         >
                           We&apos;re here <br />to disrupt the <br />status quo!
                         </h1>
-                        <div className="h-[clamp(16px,5.6vw,26px)] md:h-[clamp(12px,1.5vw,22px)]" />
+                        <div className="h-[clamp(16px,5.6vw,26px)] md:h-[clamp(12px,min(1.67vw,2.75svh),26px)]" />
                         <p
-                          className="text-[clamp(22px,7.63vw,32px)] md:text-[clamp(20px,2.0833vw,38px)] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
+                          className="text-[clamp(22px,7.63vw,32px)] md:text-[clamp(20px,min(2.0833vw,3.44svh),38px)] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
                           style={{
                             letterSpacing: "0%",
                             verticalAlign: "middle",
@@ -749,6 +749,19 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           }}
                         >
                           Our Green is Blue
+                        </p>
+                        <p
+                          className="mt-[clamp(18px,3.2svh,28px)] md:mt-[clamp(24px,min(3.1vw,5.1svh),52px)] whitespace-nowrap text-[clamp(24px,7.2vw,32px)] md:text-[clamp(24px,min(2.646vw,4.37svh),46px)]"
+                          style={{
+                            fontFamily: "var(--font-moontime), cursive",
+                            fontWeight: 400,
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
+                            color: "#FFFFFF",
+                            marginBottom: 0,
+                          }}
+                        >
+                          Season&apos;s Greetings
                         </p>
                       </div>
                     </div>
@@ -918,6 +931,21 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           For water resilience, restoration and access for all.
                         </div>
                       )}
+
+                      {/* Christmas Season's Greetings (Mobile) */}
+                      <p
+                        className="mt-[clamp(16px,2.8svh,26px)] whitespace-nowrap text-[clamp(24px,7.2vw,32px)]"
+                        style={{
+                          fontFamily: "var(--font-moontime), cursive",
+                          fontWeight: 400,
+                          lineHeight: "100%",
+                          letterSpacing: "0%",
+                          color: "#FFFFFF",
+                          marginBottom: 0,
+                        }}
+                      >
+                        Season&apos;s Greetings
+                      </p>
                     </div>
 
                     {/* Mobile divider at the bottom of the hero section */}
@@ -926,11 +954,11 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                   {/* Desktop Slide Content & Legend positioned statically within hero */}
                   <div
-                    className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
-                      ? "md:pt-[clamp(165px,18.4vw,295px)]"
+                    className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(24px,3.5svh,44px)] ${HERO_SLIDES[currentSlide].id === 2
+                      ? "md:pt-[clamp(120px,min(12.6vw,20.8svh),220px)]"
                       : HERO_SLIDES[currentSlide].id === 3
-                        ? "md:pt-[clamp(150px,16.74vw,270px)]"
-                        : "md:pt-[clamp(170px,20.42vw,320px)]"
+                        ? "md:pt-[clamp(120px,min(12.3vw,20.3svh),215px)]"
+                        : "md:pt-[clamp(160px,min(17.1vw,28.2svh),290px)]"
                       }`}
                   >
                     {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
@@ -957,9 +985,11 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                       >
                         {HERO_SLIDES[currentSlide].headline && (
                           <h1
-                            className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
-                              ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
-                              : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
+                            className={`whitespace-pre-line text-white font-medium m-0 ${HERO_SLIDES[currentSlide].id === 4
+                              ? "leading-[105%] text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
+                              : HERO_SLIDES[currentSlide].id === 2
+                                ? "leading-[110%] text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
+                                : "leading-[105%] text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
                               }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
@@ -974,10 +1004,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         {HERO_SLIDES[currentSlide].subhead && (
                           <p
                             className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
-                              ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
+                              ? "mt-[22px] md:mt-[clamp(14px,min(2vw,3.3svh),32px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
                               : HERO_SLIDES[currentSlide].id === 4
-                                ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
-                                : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
+                                ? "mt-[22px] md:mt-[clamp(14px,min(1.8vw,3svh),28px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
+                                : "mt-[22px] md:mt-[clamp(18px,min(2.6vw,4.3svh),42px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
                               }`}
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
@@ -998,7 +1028,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                         {HERO_SLIDES[currentSlide].highlight && (
                           <p
-                            className="whitespace-pre-line mt-[clamp(16px,min(1.94vw,3svh),28px)]"
+                            className="whitespace-pre-line mt-[clamp(20px,min(2.8vw,4.6svh),44px)]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: 600,
@@ -1017,7 +1047,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                         {HERO_SLIDES[currentSlide].bodyCopy && (
                           <p
-                            className="whitespace-pre-line mt-[clamp(12px,min(1.53vw,2.2svh),22px)] max-w-[clamp(300px,38vw,520px)]"
+                            className="whitespace-pre-line mt-[clamp(14px,min(2.1vw,3.5svh),34px)] max-w-[clamp(300px,38vw,520px)]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
                               fontWeight: 400,
@@ -1035,7 +1065,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         )}
 
                         {HERO_SLIDES[currentSlide].definition && (
-                          <div className="mt-[clamp(24px,min(5.07vw,7svh),73px)] max-w-[clamp(280px,34vw,480px)]">
+                          <div className="mt-[clamp(20px,min(2.8vw,4.6svh),44px)] max-w-[clamp(280px,34vw,480px)]">
                             <p
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
@@ -1085,7 +1115,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                         )}
 
                         {HERO_SLIDES[currentSlide].footnote && (
-                          <div className="mt-[clamp(32px,min(8.68vw,11svh),125px)] max-w-[clamp(260px,28vw,380px)]">
+                          <div className="mt-[clamp(20px,min(2.5vw,4.1svh),40px)] max-w-[clamp(260px,28vw,380px)]">
                             <div
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
@@ -1105,7 +1135,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             </div>
                             {HERO_SLIDES[currentSlide].footnote!.hashtag && (
                               <p
-                                className="mt-[clamp(8px,0.83vw,14px)]"
+                                className="mt-[clamp(14px,min(1.9vw,3.1svh),30px)]"
                                 style={{
                                   fontFamily: "'Inter Tight', sans-serif",
                                   fontWeight: 700,
@@ -1122,6 +1152,26 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             )}
                           </div>
                         )}
+
+                        {/* Christmas Season's Greetings (Desktop) */}
+                        <p
+                          className={`whitespace-nowrap text-[clamp(24px,min(2.646vw,4.37svh),46px)] ${HERO_SLIDES[currentSlide].id === 2
+                            ? "mt-[clamp(24px,min(3.3vw,5.4svh),54px)]"
+                            : HERO_SLIDES[currentSlide].id === 3
+                              ? "mt-[clamp(20px,min(2.4vw,4svh),40px)]"
+                              : "mt-[clamp(24px,min(3.5vw,5.8svh),58px)]"
+                            }`}
+                          style={{
+                            fontFamily: "var(--font-moontime), cursive",
+                            fontWeight: 400,
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
+                            color: "#FFFFFF",
+                            marginBottom: 0,
+                          }}
+                        >
+                          Season&apos;s Greetings
+                        </p>
                       </div>
                     </div>
 
