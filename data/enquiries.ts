@@ -7632,5 +7632,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410959&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI-fbqlfnkmAMV1404CB0VdQF3EAEYASAAEgLoIPD_BwE",
     "type": "product",
     "createdAt": "2026-12-21T16:46:12.076Z"
+  },
+  "a4215281-d6f9-47fa-9efe-5de08e002ae5": {
+    "id": "a4215281-d6f9-47fa-9efe-5de08e002ae5",
+    "fullName": "Anwar Hussain",
+    "companyName": "G R Infraprojects",
+    "email": "anwarhussain.mumbai@gmail.com",
+    "phone": "9892056489",
+    "city": "GURGAON",
+    "pageLink": "https://www.waecorp.com/portfolio/bluwae/pos",
+    "type": "product",
+    "createdAt": "2026-12-22T02:57:11.700Z"
   }
 };
