@@ -719,7 +719,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   </div>
 
                   {/* Hero Content Text */}
-                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-start md:pt-[clamp(180px,18.96vw,364px)] pb-[clamp(20px,3svh,32px)]">
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-start md:pt-[clamp(150px,13.89vw,267px)] pb-[clamp(20px,3svh,32px)]">
                     <div className="w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw] flex flex-col justify-start">
                       <div
                         className="w-[clamp(260px,80.4vw,380px)] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
@@ -955,10 +955,10 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   {/* Desktop Slide Content & Legend positioned statically within hero */}
                   <div
                     className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
-                      ? "md:pt-[clamp(165px,18.4vw,295px)]"
+                      ? "md:pt-[clamp(148px,13.61vw,261px)]"
                       : HERO_SLIDES[currentSlide].id === 3
-                        ? "md:pt-[clamp(150px,16.74vw,270px)]"
-                        : "md:pt-[clamp(170px,20.42vw,320px)]"
+                        ? "md:pt-[clamp(139px,12.78vw,245px)]"
+                        : "md:pt-[clamp(155px,14.62vw,281px)]"
                       }`}
                   >
                     {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
