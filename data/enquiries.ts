@@ -7700,5 +7700,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Request for Quotation – RO Water 50ltr & 150ltr Treatment, WTP & STP System",
     "type": "contact-us",
     "createdAt": "2026-12-23T12:52:21.184Z"
+  },
+  "0bb90ce5-9b41-4abe-8cdf-475c217c02da": {
+    "id": "0bb90ce5-9b41-4abe-8cdf-475c217c02da",
+    "fullName": "Sahid Mondal",
+    "companyName": "Sahid Mondal",
+    "email": "sajidmondal2432@gmail.com",
+    "phone": "9647674837",
+    "city": "Hyderabad",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI6Iz2nqvqmAMVq4Q4CB0WwxeTEAEYASAAEgJsx_D_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-23T20:13:06.466Z"
   }
 };
