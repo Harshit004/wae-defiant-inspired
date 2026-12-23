@@ -7666,5 +7666,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI9-Hh8MPmmAMVXI04CB0-1jVWEAEYASAAEgKFAfD_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-22T07:53:23.738Z"
+  },
+  "aedd65f7-9543-4711-8901-cd7132af8254": {
+    "id": "aedd65f7-9543-4711-8901-cd7132af8254",
+    "fullName": "Sonal",
+    "companyName": "The Trimark",
+    "email": "gm@thetrimark.in",
+    "phone": "8147715183",
+    "city": "Bangalore",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/quantm",
+    "type": "product",
+    "createdAt": "2026-12-23T07:17:15.253Z"
   }
 };
