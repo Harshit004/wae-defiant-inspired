@@ -7711,5 +7711,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI6Iz2nqvqmAMVq4Q4CB0WwxeTEAEYASAAEgJsx_D_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-23T20:13:06.466Z"
+  },
+  "5e09f1be-c49a-4849-aa78-a845219757d7": {
+    "id": "5e09f1be-c49a-4849-aa78-a845219757d7",
+    "fullName": "Neha",
+    "companyName": "Ham Koi bhi company mein kaam nahi karte hai",
+    "email": "alokkushwahaknj58@gmil.com",
+    "phone": "8090472864",
+    "city": "Kannauj",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIu_OWgdDqmAMVpiS3AB3YGxi6EAEYASAAEgKMI_D_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-23T23:03:43.075Z"
   }
 };
