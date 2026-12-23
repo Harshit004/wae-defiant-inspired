@@ -473,10 +473,16 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
   }, [])
 
   useEffect(() => {
-    if (isMobileHero && mobileSnowVideoRef.current) {
-      mobileSnowVideoRef.current.muted = true
-      mobileSnowVideoRef.current.play().catch(() => {})
-    }
+    const video = mobileSnowVideoRef.current
+    if (!isMobileHero || !video) return
+    video.defaultMuted = true
+    video.muted = true
+    video.playsInline = true
+    video.setAttribute("muted", "")
+    video.setAttribute("playsinline", "")
+    video.setAttribute("webkit-playsinline", "")
+    const playPromise = video.play()
+    if (playPromise) playPromise.catch(() => {})
   }, [isMobileHero])
 
   useEffect(() => {
@@ -808,26 +814,34 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
           </div>
 
           {/* Layer 2: Christmas Snow Video Overlay — above banner images, behind hero text */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none z-[5] mix-blend-screen"
-          >
-            <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
-              {isMobileHero === true && (
-                <video
-                  ref={mobileSnowVideoRef}
-                  src="/hero/christmas-snow-mobile.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover object-bottom"
-                  style={{ filter: "brightness(0.92) contrast(1.25)" }}
-                />
-              )}
-              {isMobileHero === false && (
+          {isMobileHero === true && (
+            <video
+              ref={mobileSnowVideoRef}
+              src="/hero/christmas-snow-mobile.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget
+                v.muted = true
+                v.play().catch(() => {})
+              }}
+              onCanPlay={(e) => {
+                const v = e.currentTarget
+                if (v.paused) v.play().catch(() => {})
+              }}
+              aria-hidden="true"
+              className="md:hidden absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none z-[5] mix-blend-screen"
+            />
+          )}
+          {isMobileHero === false && (
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute inset-0 pointer-events-none select-none z-[5] mix-blend-screen"
+            >
+              <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
                 <div
                   className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full"
                   style={{
@@ -852,9 +866,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                     allowFullScreen={true}
                   />
                 </div>
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Layer 3: Sliding Hero Text & Legend — above snow video */}
           <div className="absolute inset-0 w-full h-full z-[8] pointer-events-none">
