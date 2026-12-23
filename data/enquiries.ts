@@ -7677,5 +7677,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/quantm",
     "type": "product",
     "createdAt": "2026-12-23T07:17:15.253Z"
+  },
+  "2ce96511-a475-400c-ad9a-9b7d45c7ec49": {
+    "id": "2ce96511-a475-400c-ad9a-9b7d45c7ec49",
+    "fullName": "Navneet Khatri",
+    "companyName": "BPTP Ltd.",
+    "email": "navneet.kumar@bptp.com",
+    "phone": "9136001505",
+    "city": "Gurugram",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=chatgpt.com&gad_source=1&gad_campaignid=24636053160&gclid=Cj0KCQiA3KjZBhDWARIsAKJESt_7ukijxsbKI7WMMKt8F8mhXTrm33d_iC-Uo1zpUf4zgAFnbfezkecaAmfSEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-23T07:39:02.054Z"
   }
 };
