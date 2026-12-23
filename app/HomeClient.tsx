@@ -459,8 +459,25 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1)
   const [autoScrollStopped, setAutoScrollStopped] = useState(false)
   const [solutionsModalOpen, setSolutionsModalOpen] = useState(false)
+  const [isMobileHero, setIsMobileHero] = useState<boolean | null>(null)
+  const mobileSnowVideoRef = useRef<HTMLVideoElement | null>(null)
   const heroTouchStartX = useRef<number | null>(null)
   const heroTouchStartY = useRef<number | null>(null)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)")
+    const update = () => setIsMobileHero(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
+
+  useEffect(() => {
+    if (isMobileHero && mobileSnowVideoRef.current) {
+      mobileSnowVideoRef.current.muted = true
+      mobileSnowVideoRef.current.play().catch(() => {})
+    }
+  }, [isMobileHero])
 
   useEffect(() => {
     if (autoScrollStopped) return
@@ -1193,37 +1210,53 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
             className="absolute inset-0 pointer-events-none select-none z-[9] mix-blend-screen"
           >
             <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full"
-                style={{
-                  aspectRatio: "100 / 60.367170626349896",
-                  width: "max(100%, calc(100svh * 1.656529))",
-                  filter: "brightness(0.92) contrast(1.25)",
-                }}
-              >
-                <iframe
-                  title="Christmas snow overlay"
-                  src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/78e59603145d9231837253e005502791/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F78e59603145d9231837253e005502791%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
-                  style={{
-                    border: "none",
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    height: "100%",
-                    width: "100%",
-                    pointerEvents: "none",
-                  }}
-                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                  allowFullScreen={true}
+              {isMobileHero === true && (
+                <video
+                  ref={mobileSnowVideoRef}
+                  src="/hero/christmas-snow-mobile.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-bottom"
+                  style={{ filter: "brightness(0.92) contrast(1.25)" }}
                 />
-              </div>
+              )}
+              {isMobileHero === false && (
+                <div
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full"
+                  style={{
+                    aspectRatio: "100 / 60.367170626349896",
+                    width: "max(100%, calc(100svh * 1.656529))",
+                    filter: "brightness(0.92) contrast(1.25)",
+                  }}
+                >
+                  <iframe
+                    title="Christmas snow overlay"
+                    src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/78e59603145d9231837253e005502791/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F78e59603145d9231837253e005502791%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
+                    style={{
+                      border: "none",
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      height: "100%",
+                      width: "100%",
+                      pointerEvents: "none",
+                    }}
+                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                    allowFullScreen={true}
+                  />
+                </div>
+              )}
             </div>
           </div>
 
           {/* Christmas Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none z-[10] mix-blend-screen"
+            className="absolute inset-0 pointer-events-none select-none z-[10] mix-blend-normal md:mix-blend-screen"
           >
             <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
               <picture className="block w-full h-full">
