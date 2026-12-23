@@ -7688,5 +7688,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=chatgpt.com&gad_source=1&gad_campaignid=24636053160&gclid=Cj0KCQiA3KjZBhDWARIsAKJESt_7ukijxsbKI7WMMKt8F8mhXTrm33d_iC-Uo1zpUf4zgAFnbfezkecaAmfSEALw_wcB",
     "type": "product",
     "createdAt": "2026-12-23T07:39:02.054Z"
+  },
+  "c716ec18-eb73-46ad-b36f-4e6cc5ce10da": {
+    "id": "c716ec18-eb73-46ad-b36f-4e6cc5ce10da",
+    "fullName": "Wasif Khan",
+    "companyName": "uwa engineering projects",
+    "email": "uwa.projects01@gmail.com",
+    "phone": "8368937984",
+    "city": "Delhi",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Request for Quotation – RO Water 50ltr & 150ltr Treatment, WTP & STP System",
+    "type": "contact-us",
+    "createdAt": "2026-12-23T12:52:21.184Z"
   }
 };
