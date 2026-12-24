@@ -7745,5 +7745,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "I want need a job",
     "type": "contact-us",
     "createdAt": "2026-12-24T04:16:05.557Z"
+  },
+  "9f31c3e8-1d72-4e50-83b1-589c20c4949e": {
+    "id": "9f31c3e8-1d72-4e50-83b1-589c20c4949e",
+    "fullName": "Rajiv Hanumanthiah",
+    "companyName": "Lateral Reap Online Services Pvt Ltd",
+    "email": "rajiv.ha@lateralreap.com",
+    "phone": "9972207720",
+    "city": "Bengaluru",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "i need a water fountain and bottle filling station for a school , ex Raipur, Chattishgahr. - i need 3 nos. kindly contact me on 9972207720\narchitect Rajiv\nLATLAB",
+    "type": "contact-us",
+    "createdAt": "2026-12-24T04:27:42.712Z"
   }
 };
