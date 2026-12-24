@@ -7733,5 +7733,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-24T04:14:00.432Z"
+  },
+  "c07c437b-9e4b-4666-b2e1-a4f2dbbf9d91": {
+    "id": "c07c437b-9e4b-4666-b2e1-a4f2dbbf9d91",
+    "fullName": "Richa Nishad",
+    "companyName": "Matlab samajh nahi aa raha hai",
+    "email": "richanishad158@gmail.com",
+    "phone": "7522071448",
+    "city": "Uttar Pradesh",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "I want need a job",
+    "type": "contact-us",
+    "createdAt": "2026-12-24T04:16:05.557Z"
   }
 };
