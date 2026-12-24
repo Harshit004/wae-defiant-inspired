@@ -7722,5 +7722,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIu_OWgdDqmAMVpiS3AB3YGxi6EAEYASAAEgKMI_D_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-23T23:03:43.075Z"
+  },
+  "8e957c1b-6ea5-4988-ae9e-1f3bbc5838f7": {
+    "id": "8e957c1b-6ea5-4988-ae9e-1f3bbc5838f7",
+    "fullName": "Richa Nishad",
+    "companyName": "Matlab samajh nahi aa raha hai",
+    "email": "richanishad158@gmail.com",
+    "phone": "7522071448",
+    "city": "Uttar Pradesh",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-12-24T04:14:00.432Z"
   }
 };
