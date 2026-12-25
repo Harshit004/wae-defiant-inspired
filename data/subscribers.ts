@@ -1168,5 +1168,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-25",
     "time": "15:46:15",
     "pageLink": "/thank-you"
+  },
+  {
+    "id": "5c2989ee-d3dc-4f0e-8b3a-39bc44514598",
+    "email": "lindsey.garrison@directsourcesimports.org",
+    "date": "2026-12-25",
+    "time": "23:26:41",
+    "pageLink": "/perspectives/water-conservation/when-groundwater-exists-but-is-no-longer-safe-india-s-aquifer-quality-crisis"
   }
 ];
