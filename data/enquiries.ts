@@ -7757,5 +7757,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "i need a water fountain and bottle filling station for a school , ex Raipur, Chattishgahr. - i need 3 nos. kindly contact me on 9972207720\narchitect Rajiv\nLATLAB",
     "type": "contact-us",
     "createdAt": "2026-12-24T04:27:42.712Z"
+  },
+  "1dd59e2a-48b2-4f8d-bedb-2c71f8a19ecc": {
+    "id": "1dd59e2a-48b2-4f8d-bedb-2c71f8a19ecc",
+    "fullName": "Siddhant Bhose",
+    "companyName": "Suroj Buildcon Pvt Ltd",
+    "email": "planning_dral@suroj.in",
+    "phone": "9260071008",
+    "city": "Nagpur",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01",
+    "type": "product",
+    "createdAt": "2026-12-25T06:21:14.365Z"
   }
 };
