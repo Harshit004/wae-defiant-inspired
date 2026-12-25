@@ -7768,5 +7768,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01",
     "type": "product",
     "createdAt": "2026-12-25T06:21:14.365Z"
+  },
+  "1cbb599e-06f0-4c45-8e13-6caf98441a34": {
+    "id": "1cbb599e-06f0-4c45-8e13-6caf98441a34",
+    "fullName": "Hemant Bansal",
+    "companyName": "SKYLINE BUILDESTATES PRIVATE LIMITED",
+    "email": "skylinebuildestates@gmail.com",
+    "phone": "9784581277",
+    "city": "JAIPUR",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLxB_SXMqnlMrXMDfcUDbd392&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-6DYt_a2g8LISWG72tr32zsDrqypT4b0_oBUFTy4i4IPVJ6pMO-wL4aAmTWEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-25T08:44:21.243Z"
   }
 };
