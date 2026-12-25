@@ -7803,5 +7803,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Sjdhdhdk in",
     "type": "general",
     "createdAt": "2026-12-25T10:16:53.246Z"
+  },
+  "c2d56489-a137-4d11-9a9b-a36ed920443a": {
+    "id": "c2d56489-a137-4d11-9a9b-a36ed920443a",
+    "fullName": "GS",
+    "companyName": "UMT",
+    "email": "studio.undermangotree@gmail.com",
+    "phone": "9873758980",
+    "city": "Gurugram",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Need to procure water dispensers",
+    "type": "contact-us",
+    "createdAt": "2026-12-25T11:08:34.824Z"
   }
 };
