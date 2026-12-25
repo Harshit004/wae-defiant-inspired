@@ -7779,5 +7779,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLxB_SXMqnlMrXMDfcUDbd392&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-6DYt_a2g8LISWG72tr32zsDrqypT4b0_oBUFTy4i4IPVJ6pMO-wL4aAmTWEALw_wcB",
     "type": "product",
     "createdAt": "2026-12-25T08:44:21.243Z"
+  },
+  "eed5024f-e3ac-43e2-a34e-b797fe5cda54": {
+    "id": "eed5024f-e3ac-43e2-a34e-b797fe5cda54",
+    "fullName": "Ajit Megwal",
+    "companyName": "megwal",
+    "email": "megwalajit465@gmail.com",
+    "phone": "7878364446",
+    "city": "Nagour",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-5la7b7aMXjxBjcWTG-UrQ-6of5Bm7MtfqWyxmKmOJ_Jz8e_dFJRCUaAg7qEALw_wcB",
+    "message": "Sir Mar phone m aad aa rha h",
+    "type": "contact-us",
+    "createdAt": "2026-12-25T10:15:48.125Z"
   }
 };
