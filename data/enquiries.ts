@@ -7791,5 +7791,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Sir Mar phone m aad aa rha h",
     "type": "contact-us",
     "createdAt": "2026-12-25T10:15:48.125Z"
+  },
+  "26842a32-2ae3-4ca7-9e07-d6fef12f4b20": {
+    "id": "26842a32-2ae3-4ca7-9e07-d6fef12f4b20",
+    "fullName": "Ajit Megwal",
+    "companyName": "megwal",
+    "email": "megwalajit465@gmail.com",
+    "phone": "7878364446",
+    "city": "Jayal nagour",
+    "pageLink": "https://www.waecorp.com/",
+    "message": "Sjdhdhdk in",
+    "type": "general",
+    "createdAt": "2026-12-25T10:16:53.246Z"
   }
 };
