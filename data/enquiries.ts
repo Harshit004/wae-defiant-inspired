@@ -7826,5 +7826,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-26T03:29:17.590Z"
+  },
+  "d4fae27f-7b89-492a-b763-446021db64e6": {
+    "id": "d4fae27f-7b89-492a-b763-446021db64e6",
+    "fullName": "Arun",
+    "companyName": "Chunking impex",
+    "email": "chunkinggroup@gmail.con",
+    "phone": "9206623456",
+    "city": "Chennai",
+    "pageLink": "https://www.waecorp.com/portfolio/bluwae/var-series?gad_source=1&gad_campaignid=24242484871&gbraid=0AAAAABUiSLxNe9Zob6n2l4KYSwUVsqSXC&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-4oPSSqPHCN4qg1eNKt4edm_Z12M_UF45Snh_JHyPsH3Vm5A3Rnx94aAoArEALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-26T07:38:02.347Z"
   }
 };
