@@ -7815,5 +7815,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Need to procure water dispensers",
     "type": "contact-us",
     "createdAt": "2026-12-25T11:08:34.824Z"
+  },
+  "6ca89455-2bee-4dfa-aced-dcea984b02d7": {
+    "id": "6ca89455-2bee-4dfa-aced-dcea984b02d7",
+    "fullName": "VITRO",
+    "companyName": "VITRO",
+    "email": "nehal@vitrointeriors.com",
+    "phone": "9902333226",
+    "city": "BENGALURU",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-12-26T03:29:17.590Z"
   }
 };
