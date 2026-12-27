@@ -1182,5 +1182,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-27",
     "time": "14:12:59",
     "pageLink": "/thank-you"
+  },
+  {
+    "id": "48839622-1334-4558-a3d7-382615546065",
+    "email": "srivastavanjali295@gmail.com",
+    "date": "2026-12-27",
+    "time": "14:27:07",
+    "pageLink": "/join-wae"
   }
 ];
