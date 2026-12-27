@@ -7860,5 +7860,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "I NEED INFORMATON ON PRICING FOR 100LT AND 150 LT  COLD WATER COOLERS WITH RO FACILITY. PLEASE CONNECT FOR FURTHER PRICING",
     "type": "contact-us",
     "createdAt": "2026-12-27T07:56:55.447Z"
+  },
+  "c7879c18-069b-410e-96a3-f49018d5be62": {
+    "id": "c7879c18-069b-410e-96a3-f49018d5be62",
+    "fullName": "Muskan kumari",
+    "companyName": "Muskan",
+    "email": "udayku5516@gmail.com",
+    "phone": "7718844308",
+    "city": "Bihar",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410953&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI27eIvpjzmAMVCptjBh00YQXyEAEYASAAEgIHvPD_BwE",
+    "type": "product",
+    "createdAt": "2026-12-27T08:42:48.343Z"
   }
 };
