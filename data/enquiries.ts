@@ -7848,5 +7848,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?gad_source=1&gad_campaignid=24248958914&gbraid=0AAAAABUiSLxtVRlOvQrSyreMDU-AzFjr6&gclid=Cj0KCQiA6L3ZBhD_ARIsAPN7R78PlyT_DhKumBR1qMzggUd3akJAYLbtONExwe1q6sGdH5FlBmr8ozgaAq_9EALw_wcB",
     "type": "product",
     "createdAt": "2026-12-27T01:20:02.100Z"
+  },
+  "363105e6-91b9-4e79-9c7d-982ed0e25bc9": {
+    "id": "363105e6-91b9-4e79-9c7d-982ed0e25bc9",
+    "fullName": "LALITHA MATHEW",
+    "companyName": "EMPOWER TRUST",
+    "email": "lalitha@empower-trust.org",
+    "phone": "9910850144",
+    "city": "NOIDA",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "I NEED INFORMATON ON PRICING FOR 100LT AND 150 LT  COLD WATER COOLERS WITH RO FACILITY. PLEASE CONNECT FOR FURTHER PRICING",
+    "type": "contact-us",
+    "createdAt": "2026-12-27T07:56:55.447Z"
   }
 };
