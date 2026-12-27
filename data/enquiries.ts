@@ -7882,5 +7882,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?utm_source=google&utm_medium=display&utm_campaign=gbp_india_display&utm_content=830341410953&gad_source=5&gad_campaignid=22024897670&gclid=EAIaIQobChMI27eIvpjzmAMVCptjBh00YQXyEAEYASAAEgIHvPD_BwE",
     "type": "product",
     "createdAt": "2026-12-27T08:42:50.229Z"
+  },
+  "cff74a46-0f76-4666-be5f-008675294ba3": {
+    "id": "cff74a46-0f76-4666-be5f-008675294ba3",
+    "fullName": "Imran abbas",
+    "companyName": "Magdur",
+    "email": "imranabbas230498@gmail.com",
+    "phone": "8057891179",
+    "city": "Christi nagar firozabad up 283203",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI5q7QysP0mAMVC-RzAR1kdgOXEAEYASAAEgLdWfD_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-27T21:31:08.696Z"
   }
 };
