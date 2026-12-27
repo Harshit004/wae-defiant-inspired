@@ -7837,5 +7837,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/bluwae/var-series?gad_source=1&gad_campaignid=24242484871&gbraid=0AAAAABUiSLxNe9Zob6n2l4KYSwUVsqSXC&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-4oPSSqPHCN4qg1eNKt4edm_Z12M_UF45Snh_JHyPsH3Vm5A3Rnx94aAoArEALw_wcB",
     "type": "product",
     "createdAt": "2026-12-26T07:38:02.347Z"
+  },
+  "5d3166b8-25ed-4a11-b5ac-0c917f08821e": {
+    "id": "5d3166b8-25ed-4a11-b5ac-0c917f08821e",
+    "fullName": "Prashanth",
+    "companyName": "The better inn",
+    "email": "prashanth.kallem.reddy@gmail.com",
+    "phone": "9666879025",
+    "city": "Hyderabad",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/aenon?gad_source=1&gad_campaignid=24248958914&gbraid=0AAAAABUiSLxtVRlOvQrSyreMDU-AzFjr6&gclid=Cj0KCQiA6L3ZBhD_ARIsAPN7R78PlyT_DhKumBR1qMzggUd3akJAYLbtONExwe1q6sGdH5FlBmr8ozgaAq_9EALw_wcB",
+    "type": "product",
+    "createdAt": "2026-12-27T01:20:02.100Z"
   }
 };
