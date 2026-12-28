@@ -459,31 +459,8 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1)
   const [autoScrollStopped, setAutoScrollStopped] = useState(false)
   const [solutionsModalOpen, setSolutionsModalOpen] = useState(false)
-  const [isMobileHero, setIsMobileHero] = useState<boolean | null>(null)
-  const mobileSnowVideoRef = useRef<HTMLVideoElement | null>(null)
   const heroTouchStartX = useRef<number | null>(null)
   const heroTouchStartY = useRef<number | null>(null)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)")
-    const update = () => setIsMobileHero(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
-
-  useEffect(() => {
-    const video = mobileSnowVideoRef.current
-    if (!isMobileHero || !video) return
-    video.defaultMuted = true
-    video.muted = true
-    video.playsInline = true
-    video.setAttribute("muted", "")
-    video.setAttribute("playsinline", "")
-    video.setAttribute("webkit-playsinline", "")
-    const playPromise = video.play()
-    if (playPromise) playPromise.catch(() => {})
-  }, [isMobileHero])
 
   useEffect(() => {
     if (autoScrollStopped) return
@@ -710,640 +687,460 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
       >
         {/* Banner Viewport */}
         <div className="absolute inset-0 w-full h-full">
-          {/* Layer 1: Sliding Banner Background Images & Gradients */}
-          <div className="absolute inset-0 w-full h-full z-0">
-            <AnimatePresence initial={false} custom={slideDirection}>
-              <motion.div
-                key={currentSlide}
-                custom={slideDirection}
-                variants={{
-                  enter: (dir: number) => ({ x: dir >= 0 ? "100%" : "-100%" }),
-                  center: { x: 0 },
-                  exit: (dir: number) => ({ x: dir >= 0 ? "-100%" : "100%" }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
-                className="absolute inset-0 w-full h-full"
-                style={{
-                  backgroundColor: currentSlide === 0 ? "#0D0D0D" : "#000000",
-                }}
-              >
-                {currentSlide === 0 ? (
-                  <>
-                    {/* Art-directed Background: mobile preloads mobile PNG only; desktop loads crisp vector SVG */}
-                    <div className="absolute top-[clamp(82px,27.2vw,120px)] bottom-0 md:top-[clamp(96px,9.03vw,150px)] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-20 md:opacity-[0.475]">
-                      <LightweightRipple
-                        mobileImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
-                        desktopImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
-                        mobileUnoptimized
-                        desktopUnoptimized
-                        priority
-                      />
-                    </div>
-                  </>
-                ) : (
-                  <div className="relative w-full h-full bg-black">
-                    {/* Background image spans full screen width & natural 1440:872 height without bottom cropping */}
-                    {HERO_SLIDES[currentSlide].id === 4 ? (
-                      <>
-                        <div className="md:hidden absolute inset-0">
-                          <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/655ee930-e64c-4344-6bad-600f54bb4e00/public" />
-                        </div>
-                        <div className="hidden md:block absolute inset-0">
-                          <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
-                        </div>
-                      </>
-                    ) : (
-                      <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
-                    )}
-
-                    {/* Top and bottom gradients for Blugrids desktop banner */}
-                    {HERO_SLIDES[currentSlide].id === 4 && (
-                      <>
-                        <div
-                          className="hidden md:block absolute inset-x-0 top-0 h-[28%] pointer-events-none z-[1]"
-                          style={{
-                            background:
-                              "linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 55%, #000000 100%)",
-                          }}
-                        />
-                        <div
-                          className="hidden md:block absolute inset-x-0 bottom-0 h-[30%] pointer-events-none z-[1]"
-                          style={{
-                            background:
-                              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 55%, #000000 100%)",
-                          }}
-                        />
-                      </>
-                    )}
-
-                    {/* Top and bottom gradients for Carbon Neutral Water banner */}
-                    {HERO_SLIDES[currentSlide].id === 2 && (
-                      <>
-                        <div
-                          className="absolute inset-x-0 top-0 h-[35%] pointer-events-none z-[1]"
-                          style={{
-                            background:
-                              "linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
-                          }}
-                        />
-                        <div
-                          className="absolute inset-x-0 bottom-0 h-[35%] pointer-events-none z-[1]"
-                          style={{
-                            background:
-                              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
-                          }}
-                        />
-                      </>
-                    )}
-
-                    {/* Subtle mobile gradient for text legibility */}
-                    <div
-                      className="md:hidden absolute inset-0 pointer-events-none"
-                      style={{
-                        background:
-                          "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.12) 100%)",
-                      }}
+          <AnimatePresence initial={false} custom={slideDirection}>
+            <motion.div
+              key={currentSlide}
+              custom={slideDirection}
+              variants={{
+                enter: (dir: number) => ({ x: dir >= 0 ? "100%" : "-100%" }),
+                center: { x: 0 },
+                exit: (dir: number) => ({ x: dir >= 0 ? "-100%" : "100%" }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
+              className="absolute inset-0 w-full h-full"
+              style={{
+                backgroundColor: currentSlide === 0 ? "#0D0D0D" : "#000000",
+              }}
+            >
+              {currentSlide === 0 ? (
+                <>
+                  {/* Art-directed Background: mobile preloads mobile PNG only; desktop loads crisp vector SVG */}
+                  <div className="absolute top-[107px] bottom-0 md:top-[130px] md:bottom-auto left-0 right-0 w-full md:aspect-[1440/691] opacity-40 md:opacity-95">
+                    <LightweightRipple
+                      mobileImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/531d62fc-56b7-4172-cc36-79a46cada200/public"
+                      desktopImageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/5de3d44a-e3d5-415c-eed0-41108c90c900/public"
+                      mobileUnoptimized
+                      desktopUnoptimized
+                      priority
                     />
                   </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
 
-          {/* Layer 2: Christmas Snow Video Overlay — above banner images, behind hero text */}
-          {isMobileHero === true && (
-            <video
-              ref={mobileSnowVideoRef}
-              src="/hero/christmas-snow-mobile.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedMetadata={(e) => {
-                const v = e.currentTarget
-                v.muted = true
-                v.play().catch(() => {})
-              }}
-              onCanPlay={(e) => {
-                const v = e.currentTarget
-                if (v.paused) v.play().catch(() => {})
-              }}
-              aria-hidden="true"
-              className="md:hidden absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none z-[5] mix-blend-screen"
-            />
-          )}
-          {isMobileHero === false && (
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute inset-0 pointer-events-none select-none z-[5] mix-blend-screen"
-            >
-              <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
-                <div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full"
-                  style={{
-                    aspectRatio: "100 / 60.367170626349896",
-                    width: "max(100%, calc(100svh * 1.656529))",
-                    filter: "brightness(0.92) contrast(1.25)",
-                  }}
-                >
-                  <iframe
-                    title="Christmas snow overlay"
-                    src="https://customer-nqls4utgv1ytiyat.cloudflarestream.com/78e59603145d9231837253e005502791/iframe?muted=true&preload=true&loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-nqls4utgv1ytiyat.cloudflarestream.com%2F78e59603145d9231837253e005502791%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false"
-                    style={{
-                      border: "none",
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      height: "100%",
-                      width: "100%",
-                      pointerEvents: "none",
-                    }}
-                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                    allowFullScreen={true}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Layer 3: Sliding Hero Text & Legend — above snow video */}
-          <div className="absolute inset-0 w-full h-full z-[8] pointer-events-none">
-            <AnimatePresence initial={false} custom={slideDirection}>
-              <motion.div
-                key={currentSlide}
-                custom={slideDirection}
-                variants={{
-                  enter: (dir: number) => ({ x: dir >= 0 ? "100%" : "-100%" }),
-                  center: { x: 0 },
-                  exit: (dir: number) => ({ x: dir >= 0 ? "-100%" : "100%" }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              >
-                {currentSlide === 0 ? (
-                  <>
-                    {/* Hero Content Text */}
-                    <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[clamp(120px,22svh,190px)] md:justify-start md:pt-[clamp(150px,13.89vw,267px)] pb-[clamp(20px,3svh,32px)]">
-                      <div className="w-full px-[clamp(16px,6.1vw,32px)] md:px-[7.5vw] flex flex-col justify-start">
-                        <div
-                          className="w-[clamp(260px,80.4vw,380px)] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
+                  {/* Hero Content Text */}
+                  <div className="absolute inset-0 w-full h-full z-[3] pointer-events-none flex flex-col justify-start pt-[min(22svh,190px)] md:justify-center md:pt-[30px] pb-[30px]">
+                    <div className="w-full px-[24px] md:px-[7.5vw] md:flex-1 flex flex-col justify-center">
+                      <div
+                        className="w-[316px] max-w-full md:w-[clamp(280px,34.79vw,600px)]"
+                        style={{
+                          color: "#FFFFFF",
+                          fontFamily: "'Inter Tight', sans-serif",
+                        }}
+                      >
+                        <h1
+                          className="text-[clamp(40px,13.74vw,54px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
                           style={{
-                            color: "#FFFFFF",
+                            letterSpacing: "0%",
+                            verticalAlign: "middle",
+                            margin: 0,
+                          }}
+                        >
+                          We&apos;re here <br />to disrupt the <br />status quo!
+                        </h1>
+                        <div className="h-[22px] md:h-[clamp(12px,1.5vw,22px)]" />
+                        <p
+                          className="text-[clamp(22px,7.63vw,30px)] md:text-[30px] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
+                          style={{
+                            letterSpacing: "0%",
+                            verticalAlign: "middle",
+                            margin: 0,
                             fontFamily: "'Inter Tight', sans-serif",
                           }}
                         >
-                          <h1
-                            className="text-[clamp(38px,13.74vw,58px)] md:text-[clamp(36px,5.9vw,85px)] leading-[105%] font-medium"
-                            style={{
-                              letterSpacing: "0%",
-                              verticalAlign: "middle",
-                              margin: 0,
-                            }}
-                          >
-                            We&apos;re here <br />to disrupt the <br />status quo!
-                          </h1>
-                          <div className="h-[clamp(16px,5.6vw,26px)] md:h-[clamp(12px,1.5vw,22px)]" />
-                          <p
-                            className="text-[clamp(22px,7.63vw,32px)] md:text-[clamp(20px,2.0833vw,38px)] leading-[115%] font-normal text-[#C1C1C1] md:text-[#AEAEAE]"
-                            style={{
-                              letterSpacing: "0%",
-                              verticalAlign: "middle",
-                              margin: 0,
-                              fontFamily: "'Inter Tight', sans-serif",
-                            }}
-                          >
-                            Our Green is Blue
-                          </p>
-                          <p
-                            className="mt-[clamp(18px,3.2svh,28px)] md:mt-[clamp(24px,min(3.1vw,5.1svh),52px)] whitespace-nowrap text-[clamp(24px,7.2vw,32px)] md:text-[clamp(24px,min(2.646vw,4.37svh),46px)]"
-                            style={{
-                              fontFamily: "var(--font-moontime), cursive",
-                              fontWeight: 400,
-                              lineHeight: "100%",
-                              letterSpacing: "0%",
-                              color: "#FFFFFF",
-                              marginBottom: 0,
-                            }}
-                          >
-                            Season&apos;s Greetings
-                          </p>
-                        </div>
+                          Our Green is Blue
+                        </p>
                       </div>
-
-                      {/* Mobile divider at the bottom of the hero section */}
-                      <div className="md:hidden absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
                     </div>
-                  </>
-                ) : (
-                  <div className="relative w-full h-full">
-                    {/* Mobile Slide Content (Figma 13571:3413 / 3705 / 3508 / 3603) */}
-                    <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
-                      <div className="px-[clamp(16px,6.1vw,32px)] w-full pt-[clamp(120px,22svh,190px)]">
-                        <div
-                          className={`flex flex-col ${HERO_SLIDES[currentSlide].id === 2
-                            ? "gap-[clamp(7px,2.52vw,12px)]"
-                            : "gap-[clamp(16px,5.6vw,26px)]"
-                            } ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[clamp(280px,87.8vw,420px)]" : "max-w-[clamp(260px,80.4vw,380px)]"
-                            }`}
-                        >
-                          {HERO_SLIDES[currentSlide].headline && (
-                            <h1
-                              className="whitespace-pre-line text-white m-0"
-                              style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: 500,
-                                fontSize: "clamp(38px, 13.74vw, 58px)",
-                                lineHeight: "105%",
-                              }}
-                            >
-                              {HERO_SLIDES[currentSlide].headline}
-                            </h1>
-                          )}
 
-                          {HERO_SLIDES[currentSlide].id === 2 ? (
-                            <div
-                              className="flex flex-col gap-[clamp(5px,1.83vw,9px)]"
-                              style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                fontSize: "clamp(14px, 4.07vw, 18px)",
-                                lineHeight: "115%",
-                                color: "#C1C1C1",
-                              }}
-                            >
-                              <p className="whitespace-pre-line m-0 font-normal">
-                                {HERO_SLIDES[currentSlide].subhead}
-                              </p>
-                              <p className="whitespace-pre-line m-0 font-bold">
-                                {HERO_SLIDES[currentSlide].highlight}
-                              </p>
-                            </div>
-                          ) : (
-                            HERO_SLIDES[currentSlide].subhead && (
-                              <p
-                                className="whitespace-pre-line m-0"
-                                style={{
-                                  fontFamily: "'Inter Tight', sans-serif",
-                                  fontWeight: 400,
-                                  fontSize:
-                                    HERO_SLIDES[currentSlide].id === 3
-                                      ? "clamp(22px, 7.12vw, 30px)"
-                                      : "clamp(22px, 7.63vw, 32px)",
-                                  lineHeight:
-                                    HERO_SLIDES[currentSlide].id === 4
-                                      ? "100%"
-                                      : "115%",
-                                  letterSpacing: "0%",
-                                  verticalAlign: "middle",
-                                  color: "#C1C1C1",
-                                }}
-                              >
-                                {HERO_SLIDES[currentSlide].subhead}
-                              </p>
-                            )
-                          )}
-                        </div>
+                    {/* Mobile divider at the bottom of the hero section */}
+                    <div className="md:hidden absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
+                  </div>
+                </>
+              ) : (
+                <div className="relative w-full h-full bg-black">
+                  {/* Background image spans full screen width & natural 1440:872 height without bottom cropping */}
+                  {HERO_SLIDES[currentSlide].id === 4 ? (
+                    <>
+                      <div className="md:hidden absolute inset-0">
+                        <LightweightRipple imageUrl="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/655ee930-e64c-4344-6bad-600f54bb4e00/public" />
+                      </div>
+                      <div className="hidden md:block absolute inset-0">
+                        <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
+                      </div>
+                    </>
+                  ) : (
+                    <LightweightRipple imageUrl={HERO_SLIDES[currentSlide].image!} />
+                  )}
 
-                        {/* Slide 2 Definition — placed under the main text above the carousel indicator */}
-                        {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
-                          <div
-                            className="mt-[clamp(8px,1.62svh,15px)] max-w-[clamp(260px,80.4vw,380px)]"
+                  {/* Top and bottom gradients for Carbon Neutral Water banner */}
+                  {HERO_SLIDES[currentSlide].id === 2 && (
+                    <>
+                      <div
+                        className="absolute inset-x-0 top-0 h-[35%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
+                        }}
+                      />
+                      <div
+                        className="absolute inset-x-0 bottom-0 h-[35%] pointer-events-none z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%)",
+                        }}
+                      />
+                    </>
+                  )}
+
+                  {/* Subtle mobile gradient for text legibility */}
+                  <div
+                    className="md:hidden absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.12) 100%)",
+                    }}
+                  />
+
+                  {/* Mobile Slide Content (Figma 13571:3413 / 3705 / 3508 / 3603) */}
+                  <div className="md:hidden absolute inset-0 w-full h-full z-[3] pointer-events-none">
+                    <div className="px-[24px] w-full pt-[min(22svh,190px)]">
+                      <div
+                        className={`flex flex-col gap-[22px] ${HERO_SLIDES[currentSlide].id === 4 ? "max-w-[345px]" : "max-w-[316px]"
+                          }`}
+                      >
+                        {HERO_SLIDES[currentSlide].headline && (
+                          <h1
+                            className="whitespace-pre-line text-white m-0"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
-                              fontSize: "clamp(11px, 3.05vw, 13px)",
-                              lineHeight: "140%",
-                              color: "#FFFFFF",
+                              fontWeight: 500,
+                              fontSize: "clamp(40px, 13.74vw, 54px)",
+                              lineHeight: "105%",
                             }}
                           >
-                            <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
-                            <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
-                            <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
-                          </div>
+                            {HERO_SLIDES[currentSlide].headline}
+                          </h1>
                         )}
 
-                        {/* Slide 3 Copy — placed under the main text above the carousel indicator */}
-                        {HERO_SLIDES[currentSlide].id === 3 && (
+                        {HERO_SLIDES[currentSlide].id === 2 ? (
                           <div
-                            className="mt-[clamp(18px,3.6svh,34px)] max-w-[clamp(220px,68vw,320px)]"
+                            className="flex flex-col gap-[16px]"
                             style={{
                               fontFamily: "'Inter Tight', sans-serif",
-                              fontWeight: 400,
-                              fontSize: "clamp(14px, 4.07vw, 18px)",
+                              fontSize: "16px",
                               lineHeight: "115%",
                               color: "#C1C1C1",
                             }}
                           >
-                            For water resilience, restoration and access for all.
+                            <p className="whitespace-pre-line m-0 font-normal">
+                              {HERO_SLIDES[currentSlide].subhead}
+                            </p>
+                            <p className="whitespace-pre-line m-0 font-bold">
+                              {HERO_SLIDES[currentSlide].highlight}
+                            </p>
                           </div>
-                        )}
-
-                        {/* Christmas Season's Greetings (Mobile) */}
-                        <p
-                          className={`${HERO_SLIDES[currentSlide].id === 2
-                            ? "mt-[clamp(7px,1.26svh,12px)]"
-                            : "mt-[clamp(16px,2.8svh,26px)]"
-                            } whitespace-nowrap text-[clamp(24px,7.2vw,32px)]`}
-                          style={{
-                            fontFamily: "var(--font-moontime), cursive",
-                            fontWeight: 400,
-                            lineHeight: "100%",
-                            letterSpacing: "0%",
-                            color: "#FFFFFF",
-                            marginBottom: 0,
-                          }}
-                        >
-                          Season&apos;s Greetings
-                        </p>
-                      </div>
-
-                      {/* Mobile divider at the bottom of the hero section */}
-                      <div className="absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
-                    </div>
-
-                    {/* Desktop Slide Content & Legend positioned statically within hero */}
-                    <div
-                      className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
-                        ? "md:pt-[clamp(148px,13.61vw,261px)]"
-                        : HERO_SLIDES[currentSlide].id === 3
-                          ? "md:pt-[clamp(139px,12.78vw,245px)]"
-                          : "md:pt-[clamp(155px,14.62vw,281px)]"
-                        }`}
-                    >
-                      {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
-                      {HERO_SLIDES[currentSlide].legendImage && (
-                        <div className="hidden md:block absolute top-[clamp(130px,11.11vw,175px)] right-[7.5vw] translate-x-1/2 z-[4]">
-                          <Image
-                            src={HERO_SLIDES[currentSlide].legendImage!}
-                            alt="Water availability legend"
-                            width={88}
-                            height={62}
-                            unoptimized
-                            className="w-[clamp(64px,6.11vw,112px)] h-auto aspect-[88/62] object-contain"
-                          />
-                        </div>
-                      )}
-
-                      <div className={`${containerClass} flex-1 flex flex-col justify-center md:justify-start`}>
-                        <div
-                          className={
-                            HERO_SLIDES[currentSlide].id === 4
-                              ? "max-w-[92vw] md:max-w-[52vw]"
-                              : "max-w-[92vw] md:max-w-[56vw]"
-                          }
-                        >
-                          {HERO_SLIDES[currentSlide].headline && (
-                            <h1
-                              className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
-                                ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
-                                : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
-                                }`}
-                              style={{
-                                fontFamily: "'Inter Tight', sans-serif",
-                                letterSpacing: "0%",
-                                verticalAlign: "middle",
-                              }}
-                            >
-                              {HERO_SLIDES[currentSlide].headline}
-                            </h1>
-                          )}
-
-                          {HERO_SLIDES[currentSlide].subhead && (
+                        ) : (
+                          HERO_SLIDES[currentSlide].subhead && (
                             <p
-                              className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
-                                ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
-                                : HERO_SLIDES[currentSlide].id === 4
-                                  ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
-                                  : "mt-[10px] md:mt-[clamp(6px,min(0.69vw,0.99svh),10px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
-                                }`}
+                              className="whitespace-pre-line m-0"
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: HERO_SLIDES[currentSlide].id === 3 ? 500 : 400,
-                                fontStyle: "normal",
+                                fontWeight: 400,
+                                fontSize:
+                                  HERO_SLIDES[currentSlide].id === 3
+                                    ? "clamp(22px, 7.12vw, 28px)"
+                                    : "30px",
+                                lineHeight:
+                                  HERO_SLIDES[currentSlide].id === 4
+                                    ? "100%"
+                                    : "115%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
                                 color: "#C1C1C1",
-                                marginBottom: 0,
                               }}
                             >
                               {HERO_SLIDES[currentSlide].subhead}
                             </p>
-                          )}
+                          )
+                        )}
+                      </div>
+                    </div>
 
-                          {HERO_SLIDES[currentSlide].highlight && (
+                    {/* Slide 2 Bottom Definition (y: 678 / bottom: 72px) */}
+                    {HERO_SLIDES[currentSlide].id === 2 && HERO_SLIDES[currentSlide].definition && (
+                      <div
+                        className="absolute left-[28px] bottom-[clamp(48px,8.4svh,72px)] max-w-[288px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontSize: "12px",
+                          lineHeight: "140%",
+                          color: "#FFFFFF",
+                        }}
+                      >
+                        <p className="m-0 font-bold">{HERO_SLIDES[currentSlide].definition!.word}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.phonetic}</p>
+                        <p className="m-0 font-normal">{HERO_SLIDES[currentSlide].definition!.meaning}</p>
+                      </div>
+                    )}
+
+                    {/* Slide 3 Bottom Copy (y: 773 / bottom: 43px) */}
+                    {HERO_SLIDES[currentSlide].id === 3 && (
+                      <div
+                        className="absolute left-[24px] bottom-[clamp(40px,5svh,46px)] max-w-[239px]"
+                        style={{
+                          fontFamily: "'Inter Tight', sans-serif",
+                          fontWeight: 400,
+                          fontSize: "16px",
+                          lineHeight: "115%",
+                          color: "#C1C1C1",
+                        }}
+                      >
+                        For water resilience, restoration and access for all.
+                      </div>
+                    )}
+
+                    {/* Mobile divider at the bottom of the hero section */}
+                    <div className="absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
+                  </div>
+
+                  {/* Desktop Slide Content & Legend positioned statically within hero */}
+                  <div
+                    className={`hidden md:flex absolute inset-0 w-full h-full z-[3] pointer-events-none flex-col justify-start pb-[clamp(56px,6.5svh,76px)] ${HERO_SLIDES[currentSlide].id === 2
+                      ? "md:pt-[clamp(165px,18.4vw,295px)]"
+                      : HERO_SLIDES[currentSlide].id === 3
+                        ? "md:pt-[clamp(150px,16.74vw,270px)]"
+                        : "md:pt-[clamp(170px,20.42vw,320px)]"
+                      }`}
+                  >
+                    {/* Slide-specific Legend Image (Slide 3 Map Legend: 88x62, 30px under header, centered on header line end) */}
+                    {HERO_SLIDES[currentSlide].legendImage && (
+                      <div className="hidden md:block absolute top-[clamp(130px,11.11vw,175px)] right-[7.5vw] translate-x-1/2 z-[4]">
+                        <Image
+                          src={HERO_SLIDES[currentSlide].legendImage!}
+                          alt="Water availability legend"
+                          width={88}
+                          height={62}
+                          unoptimized
+                          className="w-[88px] h-[62px] object-contain"
+                        />
+                      </div>
+                    )}
+
+                    <div className={`${containerClass} flex-1 flex flex-col justify-center md:justify-start`}>
+                      <div
+                        className={
+                          HERO_SLIDES[currentSlide].id === 4
+                            ? "max-w-[92vw] md:max-w-[52vw]"
+                            : "max-w-[92vw] md:max-w-[56vw]"
+                        }
+                      >
+                        {HERO_SLIDES[currentSlide].headline && (
+                          <h1
+                            className={`whitespace-pre-line text-white font-medium leading-[105%] m-0 ${HERO_SLIDES[currentSlide].id === 4
+                              ? "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(32px,min(4.86vw,8.2svh),72px)]"
+                              : "text-[clamp(40px,13.74vw,54px)] md:text-[clamp(30px,min(4.72vw,8svh),72px)]"
+                              }`}
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              letterSpacing: "0%",
+                              verticalAlign: "middle",
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].headline}
+                          </h1>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].subhead && (
+                          <p
+                            className={`whitespace-pre-line ${HERO_SLIDES[currentSlide].id === 3
+                              ? "mt-[22px] md:mt-[clamp(10px,1.2vw,16px)] text-[clamp(22px,7.12vw,28px)] md:text-[clamp(18px,min(2.5vw,4svh),36px)] leading-[110%]"
+                              : HERO_SLIDES[currentSlide].id === 4
+                                ? "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[clamp(22px,7.63vw,30px)] md:text-[clamp(18px,min(3.05vw,5svh),44px)] leading-[115%]"
+                                : "mt-[22px] md:mt-[clamp(14px,min(1.53vw,2.2svh),22px)] text-[16px] md:text-[clamp(15px,min(1.67vw,2.8svh),26px)] leading-[115%]"
+                              }`}
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontWeight: HERO_SLIDES[currentSlide].id === 3 ? 500 : 400,
+                              fontStyle: "normal",
+                              letterSpacing: "0%",
+                              verticalAlign: "middle",
+                              color:
+                                HERO_SLIDES[currentSlide].id === 3
+                                  ? "#C1C1C1"
+                                  : "#C1C1C1",
+                              marginBottom: 0,
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].subhead}
+                          </p>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].highlight && (
+                          <p
+                            className="whitespace-pre-line mt-[clamp(16px,min(1.94vw,3svh),28px)]"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontWeight: 600,
+                              fontStyle: "normal",
+                              fontSize: "clamp(16px, min(1.94vw, 3.2svh), 28px)",
+                              lineHeight: "115%",
+                              letterSpacing: "0%",
+                              verticalAlign: "middle",
+                              color: "#C5C5C5",
+                              marginBottom: 0,
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].highlight}
+                          </p>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].bodyCopy && (
+                          <p
+                            className="whitespace-pre-line mt-[clamp(12px,min(1.53vw,2.2svh),22px)] max-w-[clamp(300px,38vw,520px)]"
+                            style={{
+                              fontFamily: "'Inter Tight', sans-serif",
+                              fontWeight: 400,
+                              fontStyle: "normal",
+                              fontSize: "clamp(14px, min(1.53vw, 2.6svh), 24px)",
+                              lineHeight: "120%",
+                              letterSpacing: "0%",
+                              verticalAlign: "middle",
+                              color: "#C1C1C1",
+                              marginBottom: 0,
+                            }}
+                          >
+                            {HERO_SLIDES[currentSlide].bodyCopy}
+                          </p>
+                        )}
+
+                        {HERO_SLIDES[currentSlide].definition && (
+                          <div className="mt-[clamp(24px,min(5.07vw,7svh),73px)] max-w-[clamp(280px,34vw,480px)]">
                             <p
-                              className="whitespace-pre-line mt-[clamp(7px,min(0.87vw,1.35svh),13px)]"
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
-                                fontWeight: 600,
+                                fontWeight: 700,
                                 fontStyle: "normal",
-                                fontSize: "clamp(16px, min(1.94vw, 3.2svh), 28px)",
-                                lineHeight: "115%",
+                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                lineHeight: "140%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
-                                color: "#C5C5C5",
-                                marginBottom: 0,
+                                color: "#FFFFFF",
+                                margin: 0,
                               }}
                             >
-                              {HERO_SLIDES[currentSlide].highlight}
+                              {HERO_SLIDES[currentSlide].definition!.word}
                             </p>
-                          )}
-
-                          {HERO_SLIDES[currentSlide].bodyCopy && (
                             <p
-                              className="whitespace-pre-line mt-[clamp(12px,min(1.53vw,2.2svh),22px)] max-w-[clamp(300px,38vw,520px)]"
                               style={{
                                 fontFamily: "'Inter Tight', sans-serif",
                                 fontWeight: 400,
                                 fontStyle: "normal",
-                                fontSize: "clamp(14px, min(1.53vw, 2.6svh), 24px)",
-                                lineHeight: "120%",
+                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                lineHeight: "140%",
                                 letterSpacing: "0%",
                                 verticalAlign: "middle",
                                 color: "#C1C1C1",
-                                marginBottom: 0,
+                                margin: 0,
                               }}
                             >
-                              {HERO_SLIDES[currentSlide].bodyCopy}
+                              {HERO_SLIDES[currentSlide].definition!.phonetic}
                             </p>
-                          )}
+                            <p
+                              style={{
+                                fontFamily: "'Inter Tight', sans-serif",
+                                fontWeight: 400,
+                                fontStyle: "normal",
+                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                lineHeight: "140%",
+                                letterSpacing: "0%",
+                                verticalAlign: "middle",
+                                color: "#C1C1C1",
+                                margin: 0,
+                              }}
+                            >
+                              {HERO_SLIDES[currentSlide].definition!.meaning}
+                            </p>
+                          </div>
+                        )}
 
-                          {HERO_SLIDES[currentSlide].definition && (
-                            <div className="mt-[clamp(9px,min(1.26vw,2.07svh),20px)] max-w-[clamp(280px,34vw,480px)]">
+                        {HERO_SLIDES[currentSlide].footnote && (
+                          <div className="mt-[clamp(32px,min(8.68vw,11svh),125px)] max-w-[clamp(260px,28vw,380px)]">
+                            <div
+                              style={{
+                                fontFamily: "'Inter Tight', sans-serif",
+                                fontWeight: 400,
+                                fontStyle: "normal",
+                                fontSize: "clamp(12px, 0.97vw, 14px)",
+                                lineHeight: "140%",
+                                letterSpacing: "0%",
+                                color: "#B5B5B5",
+                              }}
+                            >
+                              {HERO_SLIDES[currentSlide].footnote!.lines.map((line, i) => (
+                                <p key={i} style={{ margin: 0 }}>
+                                  {line}
+                                </p>
+                              ))}
+                            </div>
+                            {HERO_SLIDES[currentSlide].footnote!.hashtag && (
                               <p
+                                className="mt-3"
                                 style={{
                                   fontFamily: "'Inter Tight', sans-serif",
                                   fontWeight: 700,
                                   fontStyle: "normal",
-                                  fontSize: "clamp(11px, 0.97vw, 16px)",
+                                  fontSize: "clamp(12px, 0.97vw, 14px)",
                                   lineHeight: "140%",
                                   letterSpacing: "0%",
-                                  verticalAlign: "middle",
                                   color: "#FFFFFF",
-                                  margin: 0,
+                                  marginBottom: 0,
                                 }}
                               >
-                                {HERO_SLIDES[currentSlide].definition!.word}
+                                {HERO_SLIDES[currentSlide].footnote!.hashtag}
                               </p>
-                              <p
-                                style={{
-                                  fontFamily: "'Inter Tight', sans-serif",
-                                  fontWeight: 400,
-                                  fontStyle: "normal",
-                                  fontSize: "clamp(11px, 0.97vw, 16px)",
-                                  lineHeight: "140%",
-                                  letterSpacing: "0%",
-                                  verticalAlign: "middle",
-                                  color: "#C1C1C1",
-                                  margin: 0,
-                                }}
-                              >
-                                {HERO_SLIDES[currentSlide].definition!.phonetic}
-                              </p>
-                              <p
-                                style={{
-                                  fontFamily: "'Inter Tight', sans-serif",
-                                  fontWeight: 400,
-                                  fontStyle: "normal",
-                                  fontSize: "clamp(11px, 0.97vw, 16px)",
-                                  lineHeight: "140%",
-                                  letterSpacing: "0%",
-                                  verticalAlign: "middle",
-                                  color: "#C1C1C1",
-                                  margin: 0,
-                                }}
-                              >
-                                {HERO_SLIDES[currentSlide].definition!.meaning}
-                              </p>
-                            </div>
-                          )}
-
-                          {HERO_SLIDES[currentSlide].footnote && (
-                            <div className="mt-[clamp(20px,min(2.5vw,4.1svh),40px)] max-w-[clamp(260px,28vw,380px)]">
-                              <div
-                                style={{
-                                  fontFamily: "'Inter Tight', sans-serif",
-                                  fontWeight: 400,
-                                  fontStyle: "normal",
-                                  fontSize: "clamp(11px, 0.97vw, 16px)",
-                                  lineHeight: "140%",
-                                  letterSpacing: "0%",
-                                  color: "#B5B5B5",
-                                }}
-                              >
-                                {HERO_SLIDES[currentSlide].footnote!.lines.map((line, i) => (
-                                  <p key={i} style={{ margin: 0 }}>
-                                    {line}
-                                  </p>
-                                ))}
-                              </div>
-                              {HERO_SLIDES[currentSlide].footnote!.hashtag && (
-                                <p
-                                  className="mt-[clamp(14px,min(1.9vw,3.1svh),30px)]"
-                                  style={{
-                                    fontFamily: "'Inter Tight', sans-serif",
-                                    fontWeight: 700,
-                                    fontStyle: "normal",
-                                    fontSize: "clamp(11px, 0.97vw, 16px)",
-                                    lineHeight: "140%",
-                                    letterSpacing: "0%",
-                                    color: "#FFFFFF",
-                                    marginBottom: 0,
-                                  }}
-                                >
-                                  {HERO_SLIDES[currentSlide].footnote!.hashtag}
-                                </p>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Christmas Season's Greetings (Desktop) */}
-                          <p
-                            className={`whitespace-nowrap text-[clamp(24px,min(2.646vw,4.37svh),46px)] ${HERO_SLIDES[currentSlide].id === 2
-                              ? "mt-[clamp(8px,min(0.95vw,1.53svh),14px)]"
-                              : HERO_SLIDES[currentSlide].id === 3
-                                ? "mt-[clamp(20px,min(2.4vw,4svh),40px)]"
-                                : "mt-[clamp(24px,min(3.2vw,5.2svh),52px)]"
-                              }`}
-                            style={{
-                              fontFamily: "var(--font-moontime), cursive",
-                              fontWeight: 400,
-                              lineHeight: "100%",
-                              letterSpacing: "0%",
-                              color: "#FFFFFF",
-                              marginBottom: 0,
-                            }}
-                          >
-                            Season&apos;s Greetings
-                          </p>
-                        </div>
+                            )}
+                          </div>
+                        )}
                       </div>
-
-                      {/* Mobile divider at the bottom of the hero section */}
-                      <div className="md:hidden absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
                     </div>
-                  </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
 
-          {/* Layer 4: Christmas Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none select-none z-[10] mix-blend-normal md:mix-blend-screen"
-          >
-            <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
-              <picture className="block w-full h-full">
-                <source
-                  media="(min-width: 768px)"
-                  srcSet="/hero/christmas-overlay-desktop.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/hero/christmas-overlay-mobile.png"
-                  alt=""
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover object-bottom"
-                />
-              </picture>
-            </div>
-          </div>
+                    {/* Mobile divider at the bottom of the hero section */}
+                    <div className="md:hidden absolute bottom-0 left-0 right-0 border-b border-[#FFFFFF4D] z-[5]" />
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}
-          <div className="absolute inset-0 pointer-events-none z-[25]">
-            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[clamp(16px,6.1vw,32px)] md:px-0 pb-[clamp(140px,22.3svh,190px)] md:pb-[clamp(24px,2.22vw,40px)]">
-              {/* Left Nav Arrow - clamped from left screen edge, middle of screen (desktop) */}
+          <div className="absolute inset-0 pointer-events-none z-[20]">
+            <div className="sticky top-0 h-[100svh] max-h-full w-full flex items-end justify-start md:justify-center px-[28px] md:px-0 pb-[clamp(168px,22.3svh,190px)] md:pb-8">
+              {/* Left Nav Arrow - 44px from left screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handlePrevNav}
                 aria-label="Previous slide"
-                className="hidden md:block pointer-events-auto absolute left-[clamp(20px,3.06vw,56px)] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute left-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(20px,1.67vw,30px)] h-[clamp(20px,1.67vw,30px)]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
 
-              {/* Right Nav Arrow - clamped from right screen edge, middle of screen (desktop) */}
+              {/* Right Nav Arrow - 44px from right screen edge, middle of screen (desktop) */}
               <button
                 type="button"
                 onClick={handleNextNav}
                 aria-label="Next slide"
-                className="hidden md:block pointer-events-auto absolute right-[clamp(20px,3.06vw,56px)] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
+                className="hidden md:block pointer-events-auto absolute right-[44px] top-1/2 -translate-y-1/2 bg-transparent border-0 p-0 text-white cursor-pointer focus:outline-none"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(20px,1.67vw,30px)] h-[clamp(20px,1.67vw,30px)]">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
 
-              <div className="flex items-center gap-[clamp(2.5px,0.76vw,4px)] md:gap-[clamp(2px,0.2083vw,4px)] pointer-events-auto">
+              <div className="flex items-center gap-[3px] md:gap-[clamp(2px,0.2083vw,4px)] pointer-events-auto">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -1353,9 +1150,9 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                       setSlideDirection(idx >= currentSlide ? 1 : -1)
                       setCurrentSlide(idx)
                     }}
-                    className={`h-[clamp(4px,1.18vw,6px)] md:h-[clamp(6px,0.5556vw,10px)] rounded-full md:rounded-[clamp(14px,1.3889vw,26px)] transition-all duration-300 cursor-pointer ${idx === currentSlide
-                      ? "w-[clamp(11px,3.26vw,16px)] md:w-[clamp(16px,1.5278vw,28px)] bg-[#D9D9D9] md:bg-white"
-                      : "w-[clamp(4px,1.18vw,6px)] md:w-[clamp(6px,0.5556vw,10px)] bg-[#5A5A5A] hover:bg-white/60"
+                    className={`h-[4.65px] md:h-[clamp(6px,0.5556vw,10px)] rounded-full md:rounded-[clamp(14px,1.3889vw,26px)] transition-all duration-300 cursor-pointer ${idx === currentSlide
+                      ? "w-[12.8px] md:w-[clamp(16px,1.5278vw,28px)] bg-[#D9D9D9] md:bg-white"
+                      : "w-[4.65px] md:w-[clamp(6px,0.5556vw,10px)] bg-[#5A5A5A] hover:bg-white/60"
                       }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
@@ -1369,20 +1166,20 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                   const el = document.getElementById("purpose-section")
                   el?.scrollIntoView({ behavior: "smooth" })
                 }}
-                className="md:hidden pointer-events-auto absolute left-[clamp(16px,6.1vw,32px)] bottom-[clamp(14px,5.09vw,24px)] flex items-center gap-[clamp(3px,1.02vw,5px)] bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
+                className="md:hidden pointer-events-auto absolute left-[24px] bottom-[20px] flex items-center gap-[4px] bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
               >
                 <span
                   style={{
                     fontFamily: "'Inter Tight', sans-serif",
                     fontWeight: 500,
-                    fontSize: "clamp(9px, 2.54vw, 12px)",
+                    fontSize: "10px",
                     lineHeight: "100%",
                     color: "rgba(255, 255, 255, 0.6)",
                   }}
                 >
                   SCROLL FOR MORE
                 </span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="w-[clamp(10px,3.05vw,14px)] h-[clamp(10px,3.05vw,14px)]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M2.5 2.5v4.5h7" />
                   <path d="M7 4.5L9.5 7 7 9.5" />
                 </svg>
