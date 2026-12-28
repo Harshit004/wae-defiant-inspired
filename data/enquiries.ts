@@ -7893,5 +7893,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI5q7QysP0mAMVC-RzAR1kdgOXEAEYASAAEgLdWfD_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-27T21:31:08.696Z"
+  },
+  "5dedbca4-8877-48ad-b972-1a3b776a0173": {
+    "id": "5dedbca4-8877-48ad-b972-1a3b776a0173",
+    "fullName": "Nehal Gowda",
+    "companyName": "VITRO",
+    "email": "nehal@vitrointeriors.com",
+    "phone": "9902333226",
+    "city": "BENGALURU",
+    "pageLink": "https://www.waecorp.com/portfolio/watermatic/moses",
+    "type": "product",
+    "createdAt": "2026-12-28T04:15:31.496Z"
   }
 };
