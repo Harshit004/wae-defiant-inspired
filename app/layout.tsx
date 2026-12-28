@@ -1,6 +1,7 @@
 import type React from "react"
 import "./globals.css"
 import { Inter, Manrope, Inter_Tight } from "next/font/google"
+import localFont from "next/font/local"
 import type { Metadata } from "next"
 import CookieConsent from "@/components/cookie-consent"
 import AnalyticsTracker from "@/components/analytics-tracker"
@@ -13,6 +14,13 @@ import Script from "next/script"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" })
+const moonTime = localFont({
+  src: "../public/fonts/MoonTime.woff2",
+  variable: "--font-moontime",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.waecorp.com"),
@@ -91,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${manrope.variable} ${interTight.variable}`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${manrope.variable} ${interTight.variable} ${moonTime.variable}`}>
       <head>
         {/* Organization Structured Data (JSON-LD) */}
         <script
