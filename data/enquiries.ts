@@ -7904,5 +7904,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/watermatic/moses",
     "type": "product",
     "createdAt": "2026-12-28T04:15:31.496Z"
+  },
+  "28d8c71f-fa4a-42e2-ac0c-e5d37ee04bc4": {
+    "id": "28d8c71f-fa4a-42e2-ac0c-e5d37ee04bc4",
+    "fullName": "Kokkula Venkateswarlu",
+    "companyName": "oohitha aagency",
+    "email": "oohitha.aagency@gmail.com",
+    "phone": "9701904444",
+    "city": "KHAMMAM",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
+    "type": "product",
+    "createdAt": "2026-12-28T15:51:33.035Z"
   }
 };
