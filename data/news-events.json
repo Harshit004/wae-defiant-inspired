@@ -163,9 +163,20 @@
       "date": "8 December 2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/18dabc60-f44b-4660-395d-7cd6d4435f00/public",
       "link": "https://hospibuz.com/opinion/the-coffee-that-took-seventy-years-to-get-noticed-12877306",
-      "displayOnHomepage": true,
+      "displayOnHomepage": false,
       "rank": 1,
       "id": "item-1797330067428-953"
+    },
+    {
+      "type": "news",
+      "title": "Indian Manufacturing in 2027: Key Growth Drivers and Emerging Opportunities",
+      "description": "In his feature for Manufacturing Today India, A Vikram Joshe, Managing Director, WAE Ltd., examines India’s manufacturing outlook for 2027, highlighting how automation, supply-chain resilience, domestic value creation, and resource efficiency will shape long-term industrial competitiveness.",
+      "date": "22/12/2026",
+      "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/d281de20-9fb5-4ae9-68ed-a53e61b3ae00/public",
+      "link": "https://www.manufacturingtodayindia.com/manufacturing-growth-opportunities",
+      "displayOnHomepage": true,
+      "rank": 1,
+      "id": "item-1798434726474-648"
     }
   ]
 }
