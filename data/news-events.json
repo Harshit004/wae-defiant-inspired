@@ -53,7 +53,7 @@
       "date": "Aug-05/2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/2867474c-e8ce-4ad7-3c86-d3e0eb4c1c00/public",
       "link": "https://www.tribuneindia.com/news/business/wae-showcases-next-generation-sustainable-water-technologies-at-the-india-international-hospitality-expo-2026/",
-      "displayOnHomepage": true,
+      "displayOnHomepage": false,
       "rank": 2,
       "id": "item-1782885606879-866"
     },
@@ -177,6 +177,17 @@
       "displayOnHomepage": true,
       "rank": 1,
       "id": "item-1798434726474-648"
+    },
+    {
+      "type": "news",
+      "title": "What 2027 Holds for Sustainability",
+      "description": "The sustainability agenda for 2027 places resource availability at the heart of business decisions. The article explores the economic implications of water scarcity, the limitations of environmental reporting, and the need for practical investment in climate preparedness and dependable water infrastructure.",
+      "date": "24/12/2026",
+      "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/0fb0ecd1-501a-4e16-956b-7e7a38546100/public",
+      "link": "https://www.cxodigitalpulse.com/what-2027-holds-for-sustainability/",
+      "displayOnHomepage": true,
+      "rank": 2,
+      "id": "item-1798448769266-469"
     }
   ]
 }
