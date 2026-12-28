@@ -31,7 +31,7 @@
       "date": "February-26/2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/4560d384-a297-4a14-b4be-c5740ebec700/public",
       "link": "https://thewire.in/ptiprnews/wae-earns-ecovadis-committed-badge-launching-a-structured-journey-towards-platinum-sustainability-certification",
-      "displayOnHomepage": false,
+      "displayOnHomepage": true,
       "rank": 3,
       "id": "item-1782884917018-197"
     },
@@ -42,7 +42,7 @@
       "date": "January-14/2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/373134ab-28a9-4e2a-3964-81dd37de0c00/public",
       "link": "https://themachinemaker.com/news/wae-drinking-water-coolers-certified-by-bis-under-is-14752024/",
-      "displayOnHomepage": true,
+      "displayOnHomepage": false,
       "rank": 4,
       "id": "item-1782885002428-799"
     },
@@ -152,8 +152,8 @@
       "date": "25 November 2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/f3c5f648-da0f-4ca9-b017-039331f97c00/public",
       "link": "https://www.business-standard.com/content/press-releases-ani/wae-earns-great-place-to-work-certification-for-the-fourth-consecutive-year-126112400529_1.html",
-      "displayOnHomepage": false,
-      "rank": 1,
+      "displayOnHomepage": true,
+      "rank": 4,
       "id": "item-1795760170167-87"
     },
     {
@@ -163,8 +163,8 @@
       "date": "8 December 2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/18dabc60-f44b-4660-395d-7cd6d4435f00/public",
       "link": "https://hospibuz.com/opinion/the-coffee-that-took-seventy-years-to-get-noticed-12877306",
-      "displayOnHomepage": true,
-      "rank": 3,
+      "displayOnHomepage": false,
+      "rank": 1,
       "id": "item-1797330067428-953"
     },
     {
