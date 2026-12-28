@@ -31,7 +31,7 @@
       "date": "February-26/2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/4560d384-a297-4a14-b4be-c5740ebec700/public",
       "link": "https://thewire.in/ptiprnews/wae-earns-ecovadis-committed-badge-launching-a-structured-journey-towards-platinum-sustainability-certification",
-      "displayOnHomepage": true,
+      "displayOnHomepage": false,
       "rank": 3,
       "id": "item-1782884917018-197"
     },
@@ -163,8 +163,8 @@
       "date": "8 December 2026",
       "imageUrl": "https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/18dabc60-f44b-4660-395d-7cd6d4435f00/public",
       "link": "https://hospibuz.com/opinion/the-coffee-that-took-seventy-years-to-get-noticed-12877306",
-      "displayOnHomepage": false,
-      "rank": 1,
+      "displayOnHomepage": true,
+      "rank": 3,
       "id": "item-1797330067428-953"
     },
     {
