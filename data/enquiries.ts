@@ -7915,5 +7915,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
     "type": "product",
     "createdAt": "2026-12-28T15:51:33.035Z"
+  },
+  "ec915f3b-b3fe-459e-82e1-3a3c275d85dc": {
+    "id": "ec915f3b-b3fe-459e-82e1-3a3c275d85dc",
+    "fullName": "Rasineni Kiran",
+    "companyName": "Tirupati enterprises",
+    "email": "rasinenikiran@gmail.com",
+    "phone": "9704224443",
+    "city": "Tirupati",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "We have wae water cooler...required service  in the location Tirupati...issue is not getting hot water....",
+    "type": "contact-us",
+    "createdAt": "2026-12-29T08:00:18.420Z"
   }
 };
