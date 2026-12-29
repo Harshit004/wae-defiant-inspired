@@ -7927,5 +7927,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We have wae water cooler...required service  in the location Tirupati...issue is not getting hot water....",
     "type": "contact-us",
     "createdAt": "2026-12-29T08:00:18.420Z"
+  },
+  "61237a05-06be-488a-b2f1-443706a86b78": {
+    "id": "61237a05-06be-488a-b2f1-443706a86b78",
+    "fullName": "Kokkula Venkateswarlu",
+    "companyName": "oohitha aagency",
+    "email": "oohitha.aagency@gmail.com",
+    "phone": "9701904444",
+    "city": "KHAMMAM",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
+    "type": "product",
+    "createdAt": "2026-12-29T11:51:11.533Z"
   }
 };
