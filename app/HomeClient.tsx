@@ -10,8 +10,10 @@ import Footer from "@/components/footer"
 import Link from "next/link"
 import LightweightRipple from "@/components/LightweightRipple"
 import ContactSectionDark from "@/components/contact-section-dark"
+import images from "@/data/images.json"
 
 const StatusQuoPopup = dynamic(() => import("@/components/StatusQuoPopup"), { ssr: false })
+const NEW_YEAR_GLASSES_URL = images["hero/new-year-glasses.png"]
 
 export interface HomepageBlogItem {
   id: string
@@ -899,7 +901,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           Our Green is Blue
                         </p>
                         <p
-                          className="mt-[clamp(18px,3.2svh,28px)] md:mt-[clamp(24px,min(3.1vw,5.1svh),52px)] whitespace-nowrap text-[clamp(24px,7.2vw,32px)] md:text-[clamp(24px,min(2.646vw,4.37svh),46px)]"
+                          className="mt-[clamp(18px,3.2svh,28px)] md:mt-[clamp(24px,min(3.1vw,5.1svh),52px)] inline-flex items-center gap-[0.25em] whitespace-nowrap text-[clamp(24px,7.2vw,32px)] md:text-[clamp(24px,min(2.646vw,4.37svh),46px)]"
                           style={{
                             fontFamily: "var(--font-moontime), cursive",
                             fontWeight: 400,
@@ -909,7 +911,15 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             marginBottom: 0,
                           }}
                         >
-                          Season&apos;s Greetings
+                          <span>Season&apos;s Greetings</span>
+                          <img
+                            src={NEW_YEAR_GLASSES_URL}
+                            alt=""
+                            aria-hidden="true"
+                            width={253}
+                            height={303}
+                            className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                          />
                         </p>
                       </div>
                     </div>
@@ -1024,7 +1034,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           className={`${HERO_SLIDES[currentSlide].id === 2
                             ? "mt-[clamp(10px,1.6svh,16px)]"
                             : "mt-[clamp(16px,2.8svh,26px)]"
-                            } whitespace-nowrap text-[clamp(24px,7.2vw,32px)]`}
+                            } inline-flex items-center gap-[0.25em] whitespace-nowrap text-[clamp(24px,7.2vw,32px)]`}
                           style={{
                             fontFamily: "var(--font-moontime), cursive",
                             fontWeight: 400,
@@ -1034,7 +1044,15 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             marginBottom: 0,
                           }}
                         >
-                          Season&apos;s Greetings
+                          <span>Season&apos;s Greetings</span>
+                          <img
+                            src={NEW_YEAR_GLASSES_URL}
+                            alt=""
+                            aria-hidden="true"
+                            width={253}
+                            height={303}
+                            className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                          />
                         </p>
                       </div>
 
@@ -1240,7 +1258,7 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
 
                           {/* Season's Greetings (Desktop) */}
                           <p
-                            className={`whitespace-nowrap text-[clamp(24px,min(2.646vw,4.37svh),46px)] ${HERO_SLIDES[currentSlide].id === 2
+                            className={`inline-flex items-center gap-[0.25em] whitespace-nowrap text-[clamp(24px,min(2.646vw,4.37svh),46px)] ${HERO_SLIDES[currentSlide].id === 2
                               ? "mt-[clamp(10px,min(1.2vw,1.8svh),18px)]"
                               : HERO_SLIDES[currentSlide].id === 3
                                 ? "mt-[clamp(20px,min(2.4vw,4svh),40px)]"
@@ -1255,7 +1273,15 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                               marginBottom: 0,
                             }}
                           >
-                            Season&apos;s Greetings
+                            <span>Season&apos;s Greetings</span>
+                            <img
+                              src={NEW_YEAR_GLASSES_URL}
+                              alt=""
+                              aria-hidden="true"
+                              width={253}
+                              height={303}
+                              className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                            />
                           </p>
                         </div>
                       </div>
@@ -1267,6 +1293,29 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                 )}
               </motion.div>
             </AnimatePresence>
+          </div>
+
+          {/* New Year Theme Overlay — sticky to screen bottom while hero overflows, static over changing slides */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none select-none z-[10]"
+          >
+            <div className="sticky top-0 h-[100svh] max-h-full w-full overflow-hidden">
+              <picture className="block w-full h-full">
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="/hero/new-year-overlay-desktop.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="/hero/new-year-overlay-mobile.webp"
+                  alt=""
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover object-bottom"
+                />
+              </picture>
+            </div>
           </div>
 
           {/* Slide Nav Arrows & Indicators - sticky within visible screen while hero is in view */}

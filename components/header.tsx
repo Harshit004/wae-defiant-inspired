@@ -5,9 +5,11 @@ import { useRef, Fragment, useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import images from "@/data/images.json"
 
 // Shared container class for consistent margins across all screens
 const containerClass = "w-full px-[24px] md:px-[7.5vw]"
+const HEADER_LOGO_URL = images["header/logo-new-year.png"]
 
 interface MenuItem {
     text: string
@@ -91,12 +93,13 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                         <div className="md:hidden flex justify-between items-center pt-[20px] pb-[16px]">
                             <Link href="/">
                                 <Image
-                                    src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                    src={HEADER_LOGO_URL}
                                     alt="WAE Logo"
-                                    width={37}
-                                    height={40}
+                                    width={475}
+                                    height={269}
                                     priority
-                                    className="w-[37px] h-[40px]"
+                                    unoptimized
+                                    className="h-[clamp(38px,11.8vw,56px)] w-auto aspect-[475/269] object-contain"
                                 />
                             </Link>
                             <button
@@ -116,7 +119,7 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                         </div>
                         
                         {/* Mobile Header Full-Width Divider */}
-                        <div className="md:hidden absolute top-[76px] left-0 right-0 border-b border-[#FFFFFF4D]" />
+                        <div className="md:hidden absolute left-0 right-0 border-b border-[#FFFFFF4D]" />
 
                         {/* Mobile Slide-In Full-Screen Menu */}
                         <div
@@ -128,12 +131,13 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                             <div className="flex justify-between items-center pt-[20px] pb-[16px]">
                                 <Link href="/" onClick={() => setMobileMenuOpen(false)}>
                                     <Image
-                                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                        src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={37}
-                                        height={40}
+                                        width={475}
+                                        height={269}
                                         priority
-                                        className="w-[37px] h-[40px]"
+                                        unoptimized
+                                        className="h-[clamp(38px,11.8vw,56px)] w-auto aspect-[475/269] object-contain"
                                     />
                                 </Link>
                                 <button
@@ -306,20 +310,24 @@ const Header: FC<{ transparentBg?: boolean }> = ({ transparentBg = false }) => {
                             <div className="col-span-11 w-full h-px bg-[#FFFFFF4D] mb-[10px]" />
 
                             {/* Logo */}
-                            <div className="row-span-6 flex flex-col justify-start pt-1 w-[clamp(64px,4.44vw,100px)] relative group z-20">
-                                <Link href="/">
+                            <div className="row-span-6 w-full h-full relative group z-20">
+                                <Link
+                                    href="/"
+                                    className="block absolute top-[clamp(2px,0.28vw,6px)] left-1/2 -translate-x-1/2 w-[clamp(112px,9.44vw,190px)]"
+                                >
                                     <Image
-                                        src="https://imagedelivery.net/R9aLuI8McL_Ccm6jM8FkvA/ee8763d3-899e-45e6-10b2-d3da584da400/public"
+                                        src={HEADER_LOGO_URL}
                                         alt="WAE Logo"
-                                        width={96}
-                                        height={100}
+                                        width={475}
+                                        height={269}
                                         priority
-                                        className="w-[clamp(64px,4.44vw,100px)] h-auto object-contain"
+                                        unoptimized
+                                        className="w-full h-auto object-contain"
                                     />
                                 </Link>
-                                <div className="absolute left-[clamp(32px,2.22vw,50px)] top-[clamp(85px,6vw,130px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[50px] pointer-events-none w-[clamp(240px,18vw,360px)]">
-                                    <div className="w-[1px] bg-[#666666] h-[45px]"></div>
-                                    <div className="ml-[10px] w-max max-w-[clamp(201px,16vw,320px)]" style={{
+                                <div className="absolute left-1/2 top-[clamp(96px,6.8vw,148px)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center h-[clamp(40px,3.47vw,56px)] pointer-events-none w-[clamp(240px,18vw,360px)]">
+                                    <div className="w-[1px] bg-[#666666] h-[clamp(36px,3.125vw,50px)]"></div>
+                                    <div className="ml-[clamp(8px,0.694vw,12px)] w-max max-w-[clamp(201px,16vw,320px)]" style={{
                                         fontFamily: "'Manrope', sans-serif",
                                         fontWeight: 500,
                                         fontSize: "clamp(10.5px, calc(0.694vw + 0.5px), 15.5px)",
