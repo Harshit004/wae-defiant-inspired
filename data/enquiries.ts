@@ -7938,5 +7938,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
     "type": "product",
     "createdAt": "2026-12-29T11:51:11.533Z"
+  },
+  "47200923-6dc4-4efe-b853-7745e4dcf0fd": {
+    "id": "47200923-6dc4-4efe-b853-7745e4dcf0fd",
+    "fullName": "Siddharatha Rana",
+    "companyName": "United Breweries Limted",
+    "email": "siddhartha.rana@ubmail.com",
+    "phone": "8130635500",
+    "city": "Bangalore",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Urgent Request for Quotation – 2 Nos. WAE RO Water Dispenser Machines\nDear Sales Team,\n\nWe are interested in purchasing 2 Nos. of WAE RO Water Dispenser Machines.\nWe request you to treat this enquiry as URGENT and share your quotation as soon as possible.",
+    "type": "contact-us",
+    "createdAt": "2026-12-30T05:20:36.697Z"
   }
 };
