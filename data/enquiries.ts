@@ -7961,5 +7961,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIlofL-ev6mAMV1AtmBB2nngDeEAEYASAAEgJpTPD_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-30T09:44:58.191Z"
+  },
+  "cf9bc6cb-0b0d-4ce9-8aaf-5b9e1f724adb": {
+    "id": "cf9bc6cb-0b0d-4ce9-8aaf-5b9e1f724adb",
+    "fullName": "Tahira",
+    "companyName": "Gorakhpur",
+    "email": "nuruddinkhan0298@gmail.com",
+    "phone": "9696654252",
+    "city": "Gorakhpur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMI8vb41ej7mAMV7NyEAB3RDS-JEAEYASAAEgJ3-vD_BwE",
+    "message": "Bahut beautiful bahut khubsurat Ho Maulana gaon near Uttar Pradesh",
+    "type": "contact-us",
+    "createdAt": "2026-12-30T19:14:21.446Z"
   }
 };
