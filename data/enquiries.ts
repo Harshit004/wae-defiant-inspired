@@ -7950,5 +7950,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Urgent Request for Quotation – 2 Nos. WAE RO Water Dispenser Machines\nDear Sales Team,\n\nWe are interested in purchasing 2 Nos. of WAE RO Water Dispenser Machines.\nWe request you to treat this enquiry as URGENT and share your quotation as soon as possible.",
     "type": "contact-us",
     "createdAt": "2026-12-30T05:20:36.697Z"
+  },
+  "cfa259a7-3261-4880-bdae-19455a8c1740": {
+    "id": "cfa259a7-3261-4880-bdae-19455a8c1740",
+    "fullName": "Lalit",
+    "companyName": "Lalit",
+    "email": "lalitmaravi047@gmail.com",
+    "phone": "6260161289",
+    "city": "Bhopal",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIlofL-ev6mAMV1AtmBB2nngDeEAEYASAAEgJpTPD_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-30T09:44:58.191Z"
   }
 };
