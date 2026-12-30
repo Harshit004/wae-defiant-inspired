@@ -1189,5 +1189,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-27",
     "time": "14:27:07",
     "pageLink": "/join-wae"
+  },
+  {
+    "id": "ad4c55fb-64d4-4f1b-be9f-a7a178aa75b8",
+    "email": "dineshgangwar8707@gmail.com",
+    "date": "2026-12-30",
+    "time": "12:52:22",
+    "pageLink": "/portfolio/bluwae"
   }
 ];
