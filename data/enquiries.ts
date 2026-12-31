@@ -7984,5 +7984,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIgfmRgYv9mAMVD-GEAB2tThVcEAEYASAAEgJ_5fD_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-31T07:12:14.891Z"
+  },
+  "dd1e2605-8c26-4e88-a3bc-585d33aaf469": {
+    "id": "dd1e2605-8c26-4e88-a3bc-585d33aaf469",
+    "fullName": "rahul yadav",
+    "companyName": "sitoil",
+    "email": "ru2191712@gmail.com",
+    "phone": "9236716933",
+    "city": "pars",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=CjwKCAiA9NLZBhBGEiwAQgKKcnj1IEj1y7j5MP6qhCMUAC9faAc2NJ0NblZojtPRk_xeLTVg-FLK9xoCkRQQAvD_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-31T07:25:45.980Z"
   }
 };
