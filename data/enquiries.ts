@@ -7995,5 +7995,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=CjwKCAiA9NLZBhBGEiwAQgKKcnj1IEj1y7j5MP6qhCMUAC9faAc2NJ0NblZojtPRk_xeLTVg-FLK9xoCkRQQAvD_BwE",
     "type": "contact-us",
     "createdAt": "2026-12-31T07:25:45.980Z"
+  },
+  "32f5d035-764f-4304-91f5-f634fb7ce717": {
+    "id": "32f5d035-764f-4304-91f5-f634fb7ce717",
+    "fullName": "SAMYEL SAGAR",
+    "companyName": "VR SAGAR INDUSTRIES",
+    "email": "sagar1998777@gmail.com",
+    "phone": "7569483918",
+    "city": "Salur",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "Machinery",
+    "type": "contact-us",
+    "createdAt": "2026-12-31T08:54:56.754Z"
   }
 };
