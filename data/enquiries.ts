@@ -7973,5 +7973,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Bahut beautiful bahut khubsurat Ho Maulana gaon near Uttar Pradesh",
     "type": "contact-us",
     "createdAt": "2026-12-30T19:14:21.446Z"
+  },
+  "8783f026-314b-403b-9a5e-1497fc10014a": {
+    "id": "8783f026-314b-403b-9a5e-1497fc10014a",
+    "fullName": "Raman",
+    "companyName": "Raman shukla",
+    "email": "nanhu0244@gmail.com",
+    "phone": "8009695827",
+    "city": "Raman shukla",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIgfmRgYv9mAMVD-GEAB2tThVcEAEYASAAEgJ_5fD_BwE",
+    "type": "contact-us",
+    "createdAt": "2026-12-31T07:12:14.891Z"
   }
 };
