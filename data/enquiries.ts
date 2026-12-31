@@ -8007,5 +8007,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "Machinery",
     "type": "contact-us",
     "createdAt": "2026-12-31T08:54:56.754Z"
+  },
+  "de28a1ff-58dc-4b28-9fb7-d7c826aa17e2": {
+    "id": "de28a1ff-58dc-4b28-9fb7-d7c826aa17e2",
+    "fullName": "Ankit Rav",
+    "companyName": "Kalyan jewellers",
+    "email": "ankittapur7035@gmail.com",
+    "phone": "9549624472",
+    "city": "Jaipur",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "type": "contact-us",
+    "createdAt": "2026-12-31T17:40:15.952Z"
   }
 };
