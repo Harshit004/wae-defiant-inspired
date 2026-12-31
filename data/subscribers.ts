@@ -1203,5 +1203,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-31",
     "time": "06:41:02",
     "pageLink": "/"
+  },
+  {
+    "id": "91ced21f-aa95-4f3e-b2fe-a4e276548abc",
+    "email": "vrsagarindustries@gmail.com",
+    "date": "2026-12-31",
+    "time": "14:20:34",
+    "pageLink": "/portfolio/glass-bottling/primus"
   }
 ];
