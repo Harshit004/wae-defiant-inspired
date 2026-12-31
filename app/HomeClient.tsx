@@ -912,14 +912,26 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           }}
                         >
                           <span>Season&apos;s Greetings</span>
-                          <img
-                            src={NEW_YEAR_GLASSES_URL}
-                            alt=""
-                            aria-hidden="true"
-                            width={253}
-                            height={303}
-                            className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
-                          />
+                          <span className="relative inline-flex items-center justify-center shrink-0">
+                            <span
+                              aria-hidden="true"
+                              className="absolute -inset-[0.2em] rounded-full pointer-events-none"
+                              style={{
+                                backdropFilter: "blur(4px)",
+                                WebkitBackdropFilter: "blur(4px)",
+                                maskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                                WebkitMaskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                              }}
+                            />
+                            <img
+                              src={NEW_YEAR_GLASSES_URL}
+                              alt=""
+                              aria-hidden="true"
+                              width={253}
+                              height={303}
+                              className="relative h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                            />
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -1045,14 +1057,26 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                           }}
                         >
                           <span>Season&apos;s Greetings</span>
-                          <img
-                            src={NEW_YEAR_GLASSES_URL}
-                            alt=""
-                            aria-hidden="true"
-                            width={253}
-                            height={303}
-                            className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
-                          />
+                          <span className="relative inline-flex items-center justify-center shrink-0">
+                            <span
+                              aria-hidden="true"
+                              className="absolute -inset-[0.2em] rounded-full pointer-events-none"
+                              style={{
+                                backdropFilter: "blur(4px)",
+                                WebkitBackdropFilter: "blur(4px)",
+                                maskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                                WebkitMaskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                              }}
+                            />
+                            <img
+                              src={NEW_YEAR_GLASSES_URL}
+                              alt=""
+                              aria-hidden="true"
+                              width={253}
+                              height={303}
+                              className="relative h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                            />
+                          </span>
                         </p>
                       </div>
 
@@ -1274,14 +1298,26 @@ export default function Home({ initialBlogs = [] }: { initialBlogs?: HomepageBlo
                             }}
                           >
                             <span>Season&apos;s Greetings</span>
-                            <img
-                              src={NEW_YEAR_GLASSES_URL}
-                              alt=""
-                              aria-hidden="true"
-                              width={253}
-                              height={303}
-                              className="h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
-                            />
+                            <span className="relative inline-flex items-center justify-center shrink-0">
+                              <span
+                                aria-hidden="true"
+                                className="absolute -inset-[0.2em] rounded-full pointer-events-none"
+                                style={{
+                                  backdropFilter: "blur(4px)",
+                                  WebkitBackdropFilter: "blur(4px)",
+                                  maskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                                  WebkitMaskImage: "radial-gradient(closest-side, #000 50%, transparent 100%)",
+                                }}
+                              />
+                              <img
+                                src={NEW_YEAR_GLASSES_URL}
+                                alt=""
+                                aria-hidden="true"
+                                width={253}
+                                height={303}
+                                className="relative h-[1.5em] w-auto object-contain shrink-0 pointer-events-none select-none"
+                              />
+                            </span>
                           </p>
                         </div>
                       </div>
