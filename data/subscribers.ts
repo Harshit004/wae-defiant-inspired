@@ -1196,5 +1196,12 @@ export const SUBSCRIBERS: Subscriber[] = [
     "date": "2026-12-30",
     "time": "12:52:22",
     "pageLink": "/portfolio/bluwae"
+  },
+  {
+    "id": "a9696a0d-a3c5-4cb4-946a-a20f20696d3f",
+    "email": "nitudevi17363@gmail.com",
+    "date": "2026-12-31",
+    "time": "06:41:02",
+    "pageLink": "/"
   }
 ];
