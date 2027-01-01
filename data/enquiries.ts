@@ -8018,5 +8018,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us",
     "type": "contact-us",
     "createdAt": "2026-12-31T17:40:15.952Z"
+  },
+  "48ab3967-ce43-4932-a492-43322c5a3a57": {
+    "id": "48ab3967-ce43-4932-a492-43322c5a3a57",
+    "fullName": "Deepanshu yadav",
+    "companyName": "No",
+    "email": "devyadav2738@gmail.com",
+    "phone": "9953072626",
+    "city": "",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIpJ_EroD_mAMVjYU4CB33ihbtEAEYASAAEgL8Z_D_BwE",
+    "type": "contact-us",
+    "createdAt": "2027-01-01T01:27:08.627Z"
   }
 };
