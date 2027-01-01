@@ -8029,5 +8029,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMIpJ_EroD_mAMVjYU4CB33ihbtEAEYASAAEgL8Z_D_BwE",
     "type": "contact-us",
     "createdAt": "2027-01-01T01:27:08.627Z"
+  },
+  "0f3676fd-93c0-41e3-b36e-716fc3a72bbb": {
+    "id": "0f3676fd-93c0-41e3-b36e-716fc3a72bbb",
+    "fullName": "Rajesh",
+    "companyName": "Archance",
+    "email": "rajeshreddy989@gmail.com",
+    "phone": "9886882499",
+    "city": "Bangalore",
+    "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
+    "type": "product",
+    "createdAt": "2027-01-01T02:30:06.662Z"
   }
 };
