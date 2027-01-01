@@ -8040,5 +8040,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/trublu/alfa-100",
     "type": "product",
     "createdAt": "2027-01-01T02:30:06.662Z"
+  },
+  "5812b875-9334-4aae-bdcf-b7946c311834": {
+    "id": "5812b875-9334-4aae-bdcf-b7946c311834",
+    "fullName": "ATANU JANA",
+    "companyName": "BORSHA WATER DROP",
+    "email": "atanujana789@gmail.com",
+    "phone": "8670297503",
+    "city": "Paschim Medinipur",
+    "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLwC0qblPpxul2E-Zj5agDvGf&gclid=Cj0KCQiAut3ZBhDrARIsAKkrg67hzezGfP_3dT7lWVFjL29ScGQdIE7YLVZhd9tdhH9YzZGnPFdllpkaAqfIEALw_wcB",
+    "type": "product",
+    "createdAt": "2027-01-01T10:58:30.561Z"
   }
 };
