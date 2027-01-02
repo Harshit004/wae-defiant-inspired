@@ -8063,5 +8063,16 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "message": "We are looking for water dispenser(RO,purification etc) for our new school project.",
     "type": "contact-us",
     "createdAt": "2027-01-02T06:43:07.160Z"
+  },
+  "b40c0267-4ca4-4cb9-bfa3-10c4ec06756f": {
+    "id": "b40c0267-4ca4-4cb9-bfa3-10c4ec06756f",
+    "fullName": "VENKATESWARLU KOKKULA",
+    "companyName": "SLAM GYM",
+    "email": "slam.khammam@gmail.com",
+    "phone": "9701904444",
+    "city": "Khammam",
+    "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?gad_source=1&gad_campaignid=24244197975&gbraid=0AAAAABUiSLwkZdsjIHfxTWjZ20sLflHh4&gclid=Cj0KCQiA3eLZBhCOARIsALiLcIcUfL7D-ok-ppm8CUcTgDu0lHNhtFCfKaF_UwP6B2xNVdY-Z0MBqtQaAoQsEALw_wcB",
+    "type": "product",
+    "createdAt": "2027-01-02T16:09:08.558Z"
   }
 };
