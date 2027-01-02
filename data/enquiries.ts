@@ -8051,5 +8051,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/glass-bottling/aquarius-series?gad_source=1&gad_campaignid=24259570723&gbraid=0AAAAABUiSLwC0qblPpxul2E-Zj5agDvGf&gclid=Cj0KCQiAut3ZBhDrARIsAKkrg67hzezGfP_3dT7lWVFjL29ScGQdIE7YLVZhd9tdhH9YzZGnPFdllpkaAqfIEALw_wcB",
     "type": "product",
     "createdAt": "2027-01-01T10:58:30.561Z"
+  },
+  "fe2ac491-dd81-417e-b4cb-d26a1038a865": {
+    "id": "fe2ac491-dd81-417e-b4cb-d26a1038a865",
+    "fullName": "Nachiket Parulekar",
+    "companyName": "Omkar Group of Schools",
+    "email": "nachiketp5649@gmail.com",
+    "phone": "7077102022",
+    "city": "Dombivli, Mumbai",
+    "pageLink": "https://www.waecorp.com/contact-us",
+    "message": "We are looking for water dispenser(RO,purification etc) for our new school project.",
+    "type": "contact-us",
+    "createdAt": "2027-01-02T06:43:07.160Z"
   }
 };
