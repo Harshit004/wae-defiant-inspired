@@ -8074,5 +8074,17 @@ export const ENQUIRIES: Record<string, Enquiry> = {
     "pageLink": "https://www.waecorp.com/portfolio/zvr/nt01?gad_source=1&gad_campaignid=24244197975&gbraid=0AAAAABUiSLwkZdsjIHfxTWjZ20sLflHh4&gclid=Cj0KCQiA3eLZBhCOARIsALiLcIcUfL7D-ok-ppm8CUcTgDu0lHNhtFCfKaF_UwP6B2xNVdY-Z0MBqtQaAoQsEALw_wcB",
     "type": "product",
     "createdAt": "2027-01-02T16:09:08.558Z"
+  },
+  "99b007c6-0016-4f14-b81a-27f9836a9363": {
+    "id": "99b007c6-0016-4f14-b81a-27f9836a9363",
+    "fullName": "Asfhhuu",
+    "companyName": "Vvhjgtv fg",
+    "email": "acs@gmail.com",
+    "phone": "8725438966",
+    "city": "Kanpur",
+    "pageLink": "https://www.waecorp.com/contact-us?gad_source=5&gad_campaignid=24392375667&gclid=EAIaIQobChMItaSK-LaDmQMVhlEqCR236hHREAEYASAAEgIddvD_BwE",
+    "message": "Gudthl",
+    "type": "contact-us",
+    "createdAt": "2027-01-02T19:42:31.171Z"
   }
 };
